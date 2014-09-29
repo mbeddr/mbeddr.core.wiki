@@ -1,6 +1,6 @@
 # How to package RCP version of languages
 
-This how-to explains how to package your languages into a custom MPS packaging that doesn't contain any "meta stuff". So you get a specialized just for your languages an nothing more.
+This how-to explains how to package your languages into a custom MPS packaging that doesn't contain any "meta stuff". So you get a specialized just for your languages an nothing more. This tutorial assumes that you already know the basics of building and packaging languages/solutions with MPS and ANT.
 
 ## Terminology
 
@@ -18,4 +18,6 @@ A Idea plugin definition created in a build script. A plugin contains several la
 
 ## Setting up the build project
 
-First of all you need a build solution which contains the 
+First of all you need a build solution in your model. Now you have this open the ``com.mbeddr.mpsutil.rcpconfig.template`` solution and copy the content of the ``template`` build solution into your own. While you do this you will be asked to add some dependencies, you don't need all of them. The dependency on ``jetbrains.mps.ide.build`` is enough. Once you have finished it should look like this: **todo: add screenshot**
+
+## Adding your own plugins

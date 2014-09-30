@@ -86,6 +86,9 @@ The about screen used to show when the user clicks on "About {Full Name}" in som
 Image used for popup dialogs. Those appear rarely in MPS. Most likely in fatal error situations where IDE crashes completely.
 
 ##### Welcome Screen
+
+![welcome screen](welcome_screen.png "welcome screen")
+
 In the left upper corner is the **logo**, the text in the middle is the **caption** and right upper corner the **slogan**. All of these have to be images.
 
 

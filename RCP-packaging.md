@@ -91,7 +91,21 @@ Image used for popup dialogs. Those appear rarely in MPS. Most likely in fatal e
 
 In the left upper corner is the **logo**, the text in the middle is the **caption** and right upper corner the **slogan**. All of these have to be images.
 
+##### Update Website
 
+There is no official documentation availabe for this. All of these information is based on observation ann reading the MPS sources.
+
+###### Check Url
+
+The check url must point to a update.xml file which contains the update informations. The xml should look like [this](https://www.jetbrains.com/mps/update.xml). You will find references to the other values in the branding there. If you plan to use this for notifying your users about updates you need to create a update.xml with similar information adapted for your RCP.
+
+###### Update Url
+
+The Url your RCP opens when it notices that there is an update though the check url.
+
+###### Channel
+
+The channel chosen from the update.xml.
 
 ## Additional information
 

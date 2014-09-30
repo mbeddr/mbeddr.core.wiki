@@ -1,6 +1,6 @@
 # How to package RCP version of languages
 
-This how-to explains how to package your languages into a custom MPS packaging that doesn't contain any "meta stuff". So you get a specialized just for your languages an nothing more. This tutorial assumes that you already know the basics of building and packaging languages/solutions with MPS and ANT.
+This how-to explains how to package your languages into a custom MPS packaging that doesn't contain any "meta stuff". So you get a specialized just for your languages and nothing more. This tutorial assumes that you already know the basics of building and packaging languages/solutions with MPS and ANT.
 
 ## Terminology
 
@@ -11,13 +11,13 @@ Is the generic MPS distribution that can be download from jetbrains [here](https
 A solution primarily used for building plugins and languages. There is nothing special about it in MPS. Its more a convention that it is only used for build languages and plugins.
 
 #### Build Project
-A special root node the in the model which is needed to generate a XML build script from it. It contains all information needed for the build process. For instance languages that are build, dependencies on other build script and information about how to package the build artifacts.
+A special root node the in the model which is needed to generate an XML build script from it. It contains all information needed for the build process. For instance languages that are build, dependencies on other build script and information about how to package the build artifacts.
 
 #### Build Script
-A XML file containing the actual steps executed by ANT. This is generated from the **Build Solution**.
+An XML file containing the actual steps executed by ANT. This is generated from the **Build Solution**.
 
 #### Plugin
-A Idea plugin definition created in a build script. A plugin contains several languages an solutions.
+An Idea plugin definition created in a build script. A plugin contains several languages and solutions.
 
 #### Build Layout
 The Build Layout is a part of the build solution. It specifies the information how the plugins and languages should be packaged. It is used to create zip files for a single plugin or to bundle multiple plugins into a single zip file. Like any other content of a build solution these parts can be reused by other build solutions.
@@ -35,7 +35,7 @@ First of all you need a build solution in your model. Now you have this open the
 The template has two macros, the first one ``version`` is used to name the zips and later in the optional branding. The second one ``mps.home`` is a path macro that should point to your MPS distribution.
 
 ##### Dependencies
-There is only on dependency need for the MPS files: ``mpsStandalone``. This is the place where you add the dependencies on your own build scripts to include your files.
+There is only one dependency needed for the MPS files: ``mpsStandalone``. This is the place where you add the dependencies on your own build scripts to include your files.
 
 ##### Project Structure
 There is no content here. But the optional Branding will be placed here.
@@ -45,7 +45,7 @@ The build layout contains 3 files, one for each platform. Beside the platform sp
 
 
 ## Adding your own plugins
-Now you have a skeleton in which you can insert your plugins. The plugins reside in the ``plugins`` folder of the RCP. In this case it is easy because mbeddr already provides a complete package of its plugins. So I can directly include the contend of the zip file. To do so we need a dependency on the build solution that creates the mbeddr zip file. It is named ``com.mbeddr.allInOne``. Then we put the content of the ``plugins`` folder to the plugins folder of our RCP build. If you have such a zip file you can do the same. If you don't you have to package you plugins manually (don't forget to include your dependencies, likes jars or other resources).
+Now you have a skeleton in which you can insert your plugins. The plugins reside in the ``plugins`` folder of the RCP. In this case it is easy because mbeddr already provides a complete package of its plugins. So I can directly include the contend of the zip file. To do so we need a dependency on the build solution that creates the mbeddr zip file. It is named ``com.mbeddr.allInOne``. Then we put the content of the ``plugins`` folder to the plugins folder of our RCP build. If you have such a zip file you can do the same. If you don't, you have to package you plugins manually (don't forget to include your dependencies, likes jars or other resources).
 The RCP Layout should looks like this: 
 
 ![mbeddr plugins](mbeddr_plugins.png "mbeddr plugins")

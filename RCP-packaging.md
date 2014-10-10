@@ -107,7 +107,44 @@ The Url your RCP opens when it notices that there is an update though the check 
 
 The channel chosen from the update.xml.
 
+## Custom file locations
+
+Once you have your custom RCP build of MPS you will notice that it will still inference with a normal MPS. For instance plugins, settings and cache are stored in the same location as for a normal MPS.  You can control the location of these with a idea.properties files which has to be placed in the `bin` directory of your RCP. A sample file might look like this:
+
+```INI
+#---------------------------------------------------------------------
+# Uncomment this option if you want to customize path to MPS config folder
+#---------------------------------------------------------------------
+idea.config.path=${user.home}/.mbeddr/config
+
+#---------------------------------------------------------------------
+# Uncomment this option if you want to customize path to MPS system folder
+#---------------------------------------------------------------------
+idea.system.path=${user.home}/.mbeddr/system
+
+#---------------------------------------------------------------------
+# Uncomment this option if you want to customize path to user installed plugins folder
+#---------------------------------------------------------------------
+idea.plugins.path=${user.home}/.mbeddr/config/plugins
+
+#---------------------------------------------------------------------
+# Uncomment this option if you want to customize path to MPS logs folder. Make sure you are using forward slashes
+#---------------------------------------------------------------------
+idea.log.path=${user.home}/.mbeddr/system/log
+```
+
+For your RCP you should replace the `.mbeddr` in the paths with something that fits your product.
+Once you have created a `idea.properties` file you have to place it in the bin folder of your RCP by adding a new copy rule to the build solution. First you need to remove the original `idea.properties` file from the zip:
+
+![exclude original idea.properties](exclude.idea.properties.png "exclude original idea.properties")
+
+Then you copy your custom file:
+
+![copy idea.properties](idea.properties.png "copy idea.properties")
+
 ## Additional information
 
 ## Troubleshooting
+
+
 

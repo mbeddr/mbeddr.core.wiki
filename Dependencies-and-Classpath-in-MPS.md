@@ -2,6 +2,48 @@
 
 In this document, we describe the meaning and effect of different types of dependencies within MPS, including the effects on the applicable Java classpath. We describe both the expected state and all bugs deviating from the expectations, as of MPS version 3.1.4 (build #MPS-135.1441). We mention expected changes for version 3.2.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Overview](#overview)
+- [Terminology and UI for Access](#terminology-and-ui-for-access)
+  - [Settings](#settings)
+    - [IDE Settings (aka Global Settings)](#ide-settings-aka-global-settings)
+      - [Path Variables](#path-variables)
+      - [Global Libraries](#global-libraries)
+      - [Plugins](#plugins)
+    - [Project Settings](#project-settings)
+      - [Project Libraries](#project-libraries)
+  - [Modules Pool](#modules-pool)
+  - [MPS Window](#mps-window)
+  - [Project](#project)
+  - [Module](#module)
+    - [Types of Modules](#types-of-modules)
+      - [Solution](#solution)
+      - [Language](#language)
+      - [Generator](#generator)
+      - [DevKit](#devkit)
+    - [Module Settings](#module-settings)
+      - [Common Module Settings](#common-module-settings)
+      - [Dependencies Module Settings](#dependencies-module-settings)
+      - [Used Languages Module Settings](#used-languages-module-settings)
+      - [Java Module Settings](#java-module-settings)
+      - [Facets Module Settings](#facets-module-settings)
+      - [Idea Plugin Module Settings](#idea-plugin-module-settings)
+      - [Runtime Language Settings](#runtime-language-settings)
+      - [Generators priorities Generator Settings](#generators-priorities-generator-settings)
+  - [Model](#model)
+    - [Aspects](#aspects)
+    - [Model Stereotype](#model-stereotype)
+    - [Model Settings](#model-settings)
+      - [Dependencies Model Settings](#dependencies-model-settings)
+      - [Used Languages Model Settings](#used-languages-model-settings)
+      - [Advanced Model Settings](#advanced-model-settings)
+- [Non-Project Sources](#non-project-sources)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Overview
 
 All content known to MPS is contained in its *Modules Pool*.
@@ -126,7 +168,7 @@ TODO: Extend
 
 Settings applicable to the Module.
 
-##### <a name="common_module_settings"></a>Common Module Settings
+##### Common Module Settings
 **UI:** Tab in Module Properties dialog
 
 Sources of model contents. For all of them, we select or add the source type on the left-hand side and set its source on the right-hand side. The selected directory and all sub-directories are scanned for appropriate content.
@@ -226,7 +268,7 @@ Settings concerning Java compilation of this Module.
 	
 	When we add something here, a dialog pops up asking about Model Roots.
 	This dialog should add the appropriate entry to the
-	[Common Module Settings](#common_module_settings). However, this is currently
+	[Common Module Settings](#common-module-settings). However, this is currently
 	broken ([bug](https://youtrack.jetbrains.com/issue/MPS-20544)). Therefore,
 	we need to create the [java_classes](#java_class_stub) entry on our own.
 

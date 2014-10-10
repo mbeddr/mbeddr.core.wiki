@@ -1,0 +1,374 @@
+# Dependencies and Classpath in MPS
+
+In this document, we describe the meaning and effect of different types of dependencies within MPS, including the effects on the applicable Java classpath. We describe both the expected state and all bugs deviating from the expectations, as of MPS version 3.1.4 (build #MPS-135.1441). We mention expected changes for version 3.2.
+
+## Overview
+
+All content known to MPS is contained in its *Modules Pool*.
+
+The Modules Pool is filled from *Modules* in the current *Project* and all *Non-Project Sources*.
+
+MPS in general cares about dependencies between Modules. The dependencies on *Models* only constrain further the dependencies of the Modules.
+
+There are two main types of *Relations*: *Dependencies* are needed for any reference to something in another Module. *Used Languages* are needed to use something defined in a language. We refer to Relations if we address both types.
+
+Other types of dependencies on Modules include *Java Stubs* (in combination with *Java Libraries*), *Java Source Stubs* (in combination with *Java Source Paths*), *Runtime Solutions* and *Accessory Models* (only available for Languages), and *Languages Engaged on Generation*.
+
+*Build Models* abstract [Ant](https://ant.apache.org/) files to build and package Modules and *IDEA Plugins*. They contain a copy of the Relations defined in the Modules, and dependencies to other Build Models and IDEA Plugins.
+
+## Terminology and UI for Access
+
+This section lists the main terms used in this document, including a brief description, their relation to other terms (via document structure), and the place in the MPS IDE where to access it.
+
+### Settings
+**UI:**  File menu
+All global and project settings.
+
+#### IDE Settings (aka Global Settings)
+Settings applied to all projects opened with this MPS installation. Stored in
+
+	Windows:
+	C:\Users\«username»\Application Settings\MPS31
+		
+	Linux:
+	~«username»/MPS31
+	
+	Mac:
+	~«username»/Library/Application Support/MPS31
+	~«username»/Library/Caches/MPS31
+	~«username»/Library/Logs/MPS31
+	~«username»/Library/Preferences/MPS31
+
+##### Path Variables
+Variables pointing to some place in the file system. For any path selected in MPS contained within one of these Path Variables, the path is stored relative to the variable.
+
+Known pre-defined Path Variables:
+
+* `${module}` Containing Module
+* `${user.home}` Current user home directory ???
+* `${language_descriptor}` Directory containing the Language Module ?
+* `${solution_descriptor}` Directory containing the Solution Module ?
+* `${project}` Directory containing the Project
+* `${mps_home}` Installation directory of this MPS installation
+
+Do **not** point Path Variables to a sub-path of another Path Variable, as MPS will always apply the first one matching.
+
+	INVALID example:
+	Path Variable a --> /some/dir
+	Path Variable b --> /some/dir/below
+
+##### Global Libraries
+Paths recursively scanned for Modules and IDEA Plugins.
+
+##### Plugins
+*IDEA Plugins* contained in one of the following places:
+
+* `${mps_home}/plugins`
+* `«GlobalSettingsDir»/plugins` ?
+
+There are also other kinds of plugins, known as MPS Plugins, bearing no special relationship to IDEA Plugins.
+
+#### Project Settings
+Settings applied to one project. Stored in `${project}/.mps/`.
+
+##### Project Libraries
+Paths recursively scanned for Modules and IDEA Plugins.
+
+### Modules Pool
+**UI:** Second root entry in Logical View
+
+All content known to MPS is contained in its *Modules Pool*. This Modules Pool is shared between all windows of the same MPS installation. In MPS 3.2, every window should have its independent Modules Pool.
+
+If a Module is contained more than once in the Modules Pool (eg. present both in the current Project and in a Global Library), the behavior is undefined (ie. will mess up badly, don't do this).
+
+### MPS Window
+**UI:** *If already open:* Window menu; *New:* File menu, Open..., New Window
+
+Every Project is contained in its own window.
+
+### Project
+**UI:** First root entry in Logical View
+
+Collection of Modules. A Module can be part of more than one Project.
+
+Modules can be nested in folders. These folders are stored in the project, ie. the same Module can be in different folders inside different Projects. Folders are only for visual organization, they don't have any effect on storage location, generation or anything else.
+
+### Module
+Container for model contents with defined relations to other Modules.
+
+#### Types of Modules
+
+##### Solution
+**UI:** Entry below Project in Logical View; may be nested in folders
+
+Standard container for model contents.
+
+##### Language
+**UI:** Entry below Project in Logical View; may be nested in folders
+
+Container for defining a new language within MPS.
+
+##### Generator
+**UI:** Entry below Language in Logical View
+
+Container for defining how to translate one kind of model content into
+another kind of model content.
+
+##### DevKit
+**UI:** TODO
+
+Collection of Solutions and Languages to be used in combination.
+
+TODO: Extend
+
+#### Module Settings
+**UI:** Context menu of Module, Module Properties
+
+Settings applicable to the Module.
+
+##### <a name="common_module_settings"></a>Common Module Settings
+**UI:** Tab in Module Properties dialog
+
+Sources of model contents. For all of them, we select or add the source type on the left-hand side and set its source on the right-hand side. The selected directory and all sub-directories are scanned for appropriate content.
+
+* **(default)**  
+	Model files edited in MPS
+	
+* <a name="java_class_stub"></a>**java_classes**  
+	External contents of Java Classpath; contents of jar files are considered.
+	MPS builds Java Model Stubs for all Java class files found
+	in order to reference them inside MPS.
+	
+	To be able to compile code against these stubs, we need to add the jars
+	to the [Java Libraries](#java_class_path) as well.
+	
+* **obsolete**  
+	As named. Don't use it.
+	
+* <a name="java_source_stub"></a>**java_source_stubs**  
+	External Java source files.
+	MPS should build Java Model Stubs from these, but does not do so currently
+	(Bug)[TODO: Report]
+	
+	In order to make MPS compile this code and compile other code against
+	these stubs, we need to add the path to the
+	[Java Source Paths](#java_source_path) as well.
+	
+##### Dependencies Module Settings
+**UI:** Tab in Module Properties dialog
+
+Other Modules this Module has a reference to.
+
+* **export**  
+	Whether this Dependency should be re-exported.
+	
+	Available only for Dependencies in Default Scope.
+
+* **Scope**
+	Scope of the Dependency.
+	
+	* **Default**  
+		Standard Scope. Only Option available for Solutions.
+		
+	* **Extends**  
+		Extends Scope. Only available for Languages and Generators.
+		
+		See below for a discussion of the meaning of Extends Scope.
+
+##### Used Languages Module Settings
+**UI:** Tab in Module Properties dialog
+
+Languages used in this Module.
+
+See below for a discussion of the meaning of language used.
+
+##### Java Module Settings
+**UI:** Tab in Module Properties dialog
+
+Settings concerning Java compilation of this Module.
+
+* **Solution Kind**  
+	Whether and when this Module should be loaded automatically.
+	
+	If a Module is loaded automatically, it's scanned for MPS plugins
+	to be started at their defined event.
+	
+	* **None**  
+		Module will not be loaded automatically.
+	
+	* **Core plugin**  
+		Module will be loaded automatically.
+		
+		The module should not contain any references to the MPS editor, MPS UI,
+		or MPS platform, as it's started before these are available.
+	
+	* **Editor plugin**
+		Module will be loaded automatically.
+		
+		The module should not contain any references to the (MPS UI ??),
+		or MPS platform, as it's started before these are available.
+	
+	* **Other plugin**
+		Module will be loaded automatically.
+		
+		The module should not add anything to MPS Editors, this might break
+		Editor tests on the build server.
+
+* <a name="java_source_path"></a>**Source Paths**  
+	Paths containing Java source files to be compiled by MPS.
+	
+	The Path also needs to be added to [java_source_stubs](#java_source_stub)
+	in order to be available within MPS.
+
+* <a name="java_class_path"></a>**Libraries**  
+	Paths containing Java classes and other resources available on the
+	Java classpath during compilation.
+	
+	When we add something here, a dialog pops up asking about Model Roots.
+	This dialog should add the appropriate entry to the
+	[Common Module Settings](#common_module_settings). However, this is currently
+	broken ([bug](https://youtrack.jetbrains.com/issue/MPS-20544)). Therefore,
+	we need to create the [java_classes](#java_class_stub) entry on our own.
+
+##### Facets Module Settings
+**UI:** Tab in Module Properties dialog
+
+Extensible list of facets available for a Module.
+
+* <a name="idea_plugin_checkbox"></a>**Idea Plugin**  
+	Sets the parent Java classloader for this Module to the classloader of the
+	IDEA Plugin referenced on the [Idea Plugin tab](#idea_plugin_tab).
+
+* **Java**  
+	Unused marker facet.
+
+* **tests**  
+	Unused marker facet.
+
+##### Idea Plugin Module Settings
+**UI:** Optional tab in Module Properties dialog
+
+Settings for parent IDEA plugin of this Module.
+
+Needs to be activated on the [Facets tab](#idea_plugin_checkbox).
+
+* <a name="idea_plugin_tab"></a>**Plugin ID**  
+	ID of the parent IDEA plugin.
+
+##### Runtime Language Settings
+**UI:** Tab in Module Properties dialog of Language
+
+Settings for Solutions and Models with special meaning for the Language.
+
+* **Runtime Solutions**  
+	Solutions implicitly loaded into the Java classpath of any Module using this Language.
+	
+	These Solutions are also implicitly added to the dependencies of the Generator
+	contained in this Language.
+
+* **Accessories Models**  
+	Models implicitly loaded into the Java classpath and the Dependencies of any
+	Model using this Language.
+
+##### Generators priorities Generator Settings
+**UI:** Tab in Module Properties dialog of Generator
+
+The general mechanism of these settings is out of scope of this document. In our scope, we note that any other generator referenced in these settings needs to be added to the Dependencies tab with Extends scope.
+
+### Model
+**UI:** Entry below Module in Logical View; may be nested in folders
+
+Container for model contents limiting dependencies to other Models
+within the boundaries of the containing Module.
+
+Models can be nested in folders. Folders are only for visual organization, they don't have any effect on storage location, generation or any other aspect.
+
+#### Aspects
+**UI:** Entry below Language in Logical View
+
+Aspects are Models within a Language with a special meaning. They are recognized
+by their name.
+
+#### Model Stereotype
+**UI:** Attached to the Model name, separated by "@"
+
+A Model may have a Stereotype. To change, add, or remove a Stereotype, use the
+Rename Model Refactoring in the context menu of a Model.
+
+MPS knows some predefined Stereotypes with special meaning:
+
+* **@tests**  
+	**UI:** Entry below Solution in a special folder named "tests" with special icon in Logical View
+	
+	Model containing tests.
+	
+	Enables the "Run Tests" entry in Solution and Model context menu.
+	
+	Enables Build Model test instruction to search the Model for tests.
+
+* **@generator**  
+	**UI:** Entry with special icon below Generator in Logical View
+	
+	Model containing generators.
+
+* **@transient«someNumber» or @«someNumber»**  
+	**UI:** Last entry below Project in Logical View
+	
+	Temporary Models produced during generation.
+
+Using custom Stereotypes has been reported to interfere with lots of MPS internals and thus is not advised to do.
+
+#### Model Settings
+**UI:** Context menu of Model, Model Properties
+
+For both Dependencies and Used Languages, the settings on Models only limit the settings from the containing Module.
+
+##### Dependencies Model Settings
+**UI:** Tab in Model Properties dialog
+
+Other Models this Model contains references to.
+
+Other Models listed here need to be contained within Modules listed in the Dependencies (including transitive entries, see below) of the Module containing this Model. Example:
+
+	Module: ModuleA
+		Model: ModelA.one
+			Node: ModelA.one.alpha
+		Model: ModelA.two
+			Node: ModelA.two.alpha
+		
+	Module: ModuleB [depends: ModuleA]
+		Model: ModelB.one [depends: ModelA.one]
+			Node: ModelB.one.alpha
+				references: ModelA.one.alpha
+				references: ModelA.two.alpha !!out of scope,
+				                             !!as ModelB.one has
+				                             !!no Dependency on 
+				                             !!ModelA.two
+	Module: ModuleC
+		Model: ModelB.one [depends: ModelA.one] !!out of scope,
+		                                        !!as ModuleC has
+		                                        !!no Dependency on
+		                                        !!ModuleA
+
+There is no way to mark a Model *internal* and hide it from outside access.
+
+##### Used Languages Model Settings
+**UI:** Tab in Model Properties dialog
+
+Languages used in this Model.
+
+See below for a discussion of the meaning of language used.
+
+Any Used Language listed in a Model needs to be in the list of Used Languages of the containing Module.
+
+##### Advanced Model Settings
+**UI:** Tab in Model Properties dialog
+
+Other settings for a Model.
+
+* **Languages engaged on generation**  
+	Generators contained in Languages listed here will be executed on this Model
+	in any case.
+	TODO: Only Generators or also other Language aspects (which)?
+
+## Non-Project Sources

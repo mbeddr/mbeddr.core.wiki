@@ -12,7 +12,7 @@ In this document, we describe the meaning and effect of different types of depen
     - [IDE Settings (aka Global Settings)](#ide-settings-aka-global-settings)
       - [Path Variables](#path-variables)
       - [Global Libraries](#global-libraries)
-      - [Plugins](#plugins)
+      - [(IDEA) Plugins](#idea-plugins)
     - [Project Settings](#project-settings)
       - [Project Libraries](#project-libraries)
   - [Modules Pool](#modules-pool)
@@ -35,11 +35,21 @@ In this document, we describe the meaning and effect of different types of depen
       - [Generators priorities Generator Settings](#generators-priorities-generator-settings)
   - [Model](#model)
     - [Aspects](#aspects)
+      - [Plugin Aspect](#plugin-aspect)
     - [Model Stereotype](#model-stereotype)
     - [Model Settings](#model-settings)
       - [Dependencies Model Settings](#dependencies-model-settings)
       - [Used Languages Model Settings](#used-languages-model-settings)
       - [Advanced Model Settings](#advanced-model-settings)
+  - [Build Models](#build-models)
+    - [Use Plugins](#use-plugins)
+    - [Dependencies](#dependencies)
+    - [IDEA Plugin Dependencies](#idea-plugin-dependencies)
+    - [Module Dependencies](#module-dependencies)
+    - [Runtime](#runtime)
+    - [Jars](#jars)
+  - [MPS Plugins](#mps-plugins)
+    - [StandalonePluginDescriptor](#standaloneplugindescriptor)
 - [Non-Project Sources](#non-project-sources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -56,7 +66,7 @@ There are two main types of *Relations*: *Dependencies* are needed for any refer
 
 Other types of dependencies on Modules include *Java Stubs* (in combination with *Java Libraries*), *Java Source Stubs* (in combination with *Java Source Paths*), *Runtime Solutions* and *Accessory Models* (only available for Languages), and *Languages Engaged on Generation*.
 
-*Build Models* abstract [Ant](https://ant.apache.org/) files to build and package Modules and *IDEA Plugins*. They contain a copy of the Relations defined in the Modules, and dependencies to other Build Models and IDEA Plugins.
+*Build Models* abstract Ant files to build and package Modules and *IDEA Plugins*. They contain a copy of the Relations defined in the Modules, and dependencies to other Build Models and IDEA Plugins.
 
 ## Terminology and UI for Access
 
@@ -102,13 +112,13 @@ Do **not** point Path Variables to a sub-path of another Path Variable, as MPS w
 ##### Global Libraries
 Paths recursively scanned for Modules and IDEA Plugins.
 
-##### Plugins
+##### (IDEA) Plugins
 *IDEA Plugins* contained in one of the following places:
 
 * `${mps_home}/plugins`
 * `«GlobalSettingsDir»/plugins` ?
 
-There are also other kinds of plugins, known as MPS Plugins, bearing no special relationship to IDEA Plugins.
+There are also other kinds of plugins, known as [MPS Plugins](#mps-plugins), bearing no special relationship to IDEA Plugins.
 
 #### Project Settings
 Settings applied to one project. Stored in `${project}/.mps/`.
@@ -331,6 +341,10 @@ Models can be nested in folders. Folders are only for visual organization, they 
 Aspects are Models within a Language with a special meaning. They are recognized
 by their name.
 
+##### Plugin Aspect
+Although this Aspect adheres to the [MPS Plugin](#mps-plugin) naming convention, it should not be used as such. It should only be used to define MPS Extention Points (from Language `jetbrains.mps.lang.extension`).
+
+
 #### Model Stereotype
 **UI:** Attached to the Model name, separated by "@"
 
@@ -347,6 +361,8 @@ MPS knows some predefined Stereotypes with special meaning:
 	Enables the "Run Tests" entry in Solution and Model context menu.
 	
 	Enables Build Model test instruction to search the Model for tests.
+	
+	As soon as we're using any concepts from language `jetbrains.mps.lang.test`, we need to have a `TestInfo` root node in the same model. The TestInfo node needs to refer to a Project to be used to execute the tests. This reference may *not* use a `${module}`, `${language_descriptor}`, `${solution_descriptor}`, or `${project}` default macro. It does not need to refer to the project containing the test (TODO: true?)
 
 * **@generator**  
 	**UI:** Entry with special icon below Generator in Logical View
@@ -412,5 +428,76 @@ Other settings for a Model.
 	Generators contained in Languages listed here will be executed on this Model
 	in any case.
 	TODO: Only Generators or also other Language aspects (which)?
+
+
+### Build Models
+**UI:** Root node in Model in Solution in Logical View
+
+Abstracted [Apache Ant](https://ant.apache.org/) files used to build and package MPS Modules outside the IDE.
+
+#### Use Plugins
+**UI:** Section within Build Model
+
+Plugins to the Build Model language providing new entries for Build Models (eg. "generator options", "idea plugin"). These are *not* regular MPS Generators, but non-extendable plugins outputting Apache Ant XML.
+
+Users may provide their own plugins.
+
+Built-in plugins are:
+
+* **java**  
+	Support for pure Java
+
+* **mps**  
+	Support for MPS Modules
+
+* **module-test**
+	Support for running tests including MPS Modules
+
+#### Dependencies
+**UI:** Section within Build Model
+
+Scope import for all references to other Build Models.
+
+Provides access to resulting artifacts of other Build Models.
+
+#### IDEA Plugin Dependencies
+**UI:** Section "project structure" in Build Model, subsection "idea plugin", subsection "dependencies"
+
+Contents of [IDEA plugin.xml](https://confluence.jetbrains.com/display/IDEADEV/IntelliJ+IDEA+Plugin+Structure#IntelliJIDEAPluginStructure-PluginConf) `depends` tags.
+
+This plugin will only be loaded if all dependencies listed here could be loaded before. The contents of dependencies are available for this IDEA plugin.
+
+#### Module Dependencies
+**UI:** Section "mps group" in Build Model, subsection "solution"/"module", Inspector section "dependencies"
+
+Copy of Relations of described Module.
+
+#### Runtime
+Same as [Module Dependencies](#module-dependencies).
+
+#### Jars
+**UI:** Section "default layout" un Build Model
+
+All jars included in any [Java Module Settings](#java-module-settings) need to be included somewhere in this section.
+
+TODO: What about .java files?
+
+
+### MPS Plugins
+**UI:** Model within a Solution in Logical View
+
+MPS Plugins are automatically loaded according to the Solution Kind set in [Java Module Settings](#java-module-settings).
+
+MPS Plugins do not relate to [IDEA Plugins](#idea-plugins) in any special way.
+
+The model name needs to adhere to the following naming convention:
+
+	«moduleName».plugin
+
+#### StandalonePluginDescriptor
+**UI:** Root node within an MPS Plugin Model
+
+We need to add a StandalonePluginDescriptor (defined in Language `jetbrains.mps.lang.plugin.standalone`) to any MPS Plugin Model using a concept from Language `jetbrains.mps.lang.plugin`. Other concepts from Language `jetbrains.mps.lang.plugin.standalone` don't need a StandalonePluginDescriptor.
+
 
 ## Non-Project Sources

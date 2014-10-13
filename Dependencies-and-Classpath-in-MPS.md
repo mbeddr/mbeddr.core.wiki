@@ -30,7 +30,7 @@ In this document, we describe the meaning and effect of different types of depen
       - [Used Languages Module Settings](#used-languages-module-settings)
       - [Java Module Settings](#java-module-settings)
       - [Facets Module Settings](#facets-module-settings)
-      - [Idea Plugin Module Settings](#idea-plugin-module-settings)
+      - [IDEA Plugin Module Settings](#idea-plugin-module-settings)
       - [Runtime Language Settings](#runtime-language-settings)
       - [Generators priorities Generator Settings](#generators-priorities-generator-settings)
   - [Model](#model)
@@ -51,8 +51,17 @@ In this document, we describe the meaning and effect of different types of depen
   - [MPS Plugins](#mps-plugins)
     - [StandalonePluginDescriptor](#standaloneplugindescriptor)
 - [Non-Project Sources](#non-project-sources)
+- [Java Classpath vs. Relations](#java-classpath-vs-relations)
+- [Dependencies](#dependencies-1)
+  - [Export Flag](#export-flag)
+  - [Scope](#scope)
+    - [Extends Scope for Languages](#extends-scope-for-languages)
+    - [Extends Scope for Generators](#extends-scope-for-generators)
+- [Used Languages](#used-languages)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
 
 ## Overview
 
@@ -68,12 +77,15 @@ Other types of dependencies on Modules include *Java Stubs* (in combination with
 
 *Build Models* abstract Ant files to build and package Modules and *IDEA Plugins*. They contain a copy of the Relations defined in the Modules, and dependencies to other Build Models and IDEA Plugins.
 
+
+
 ## Terminology and UI for Access
 
 This section lists the main terms used in this document, including a brief description, their relation to other terms (via document structure), and the place in the MPS IDE where to access it.
 
 ### Settings
 **UI:**  File menu
+
 All global and project settings.
 
 #### IDE Settings (aka Global Settings)
@@ -225,14 +237,14 @@ Other Modules this Module has a reference to.
 	* **Extends**  
 		Extends Scope. Only available for Languages and Generators.
 		
-		See below for a discussion of the meaning of Extends Scope.
+		See below for a discussion of the [meaning of Extends Scope](#scope).
 
 ##### Used Languages Module Settings
 **UI:** Tab in Module Properties dialog
 
 Languages used in this Module.
 
-See below for a discussion of the meaning of language used.
+See below for a discussion of the [meaning of Language Used](#used-languages).
 
 ##### Java Module Settings
 **UI:** Tab in Module Properties dialog
@@ -259,6 +271,8 @@ Settings concerning Java compilation of this Module.
 		
 		The module should not contain any references to the (MPS UI ??),
 		or MPS platform, as it's started before these are available.
+		
+		TODO: Mention Editor Tests
 	
 	* **Other plugin**
 		Module will be loaded automatically.
@@ -297,7 +311,7 @@ Extensible list of facets available for a Module.
 * **tests**  
 	Unused marker facet.
 
-##### Idea Plugin Module Settings
+##### IDEA Plugin Module Settings
 **UI:** Optional tab in Module Properties dialog
 
 Settings for parent IDEA plugin of this Module.
@@ -385,30 +399,6 @@ For both Dependencies and Used Languages, the settings on Models only limit the 
 **UI:** Tab in Model Properties dialog
 
 Other Models this Model contains references to.
-
-Other Models listed here need to be contained within Modules listed in the Dependencies (including transitive entries, see below) of the Module containing this Model. Example:
-
-	Module: ModuleA
-		Model: ModelA.one
-			Node: ModelA.one.alpha
-		Model: ModelA.two
-			Node: ModelA.two.alpha
-		
-	Module: ModuleB [depends: ModuleA]
-		Model: ModelB.one [depends: ModelA.one]
-			Node: ModelB.one.alpha
-				references: ModelA.one.alpha
-				references: ModelA.two.alpha !!out of scope,
-				                             !!as ModelB.one has
-				                             !!no Dependency on 
-				                             !!ModelA.two
-	Module: ModuleC
-		Model: ModelB.one [depends: ModelA.one] !!out of scope,
-		                                        !!as ModuleC has
-		                                        !!no Dependency on
-		                                        !!ModuleA
-
-There is no way to mark a Model *internal* and hide it from outside access.
 
 ##### Used Languages Model Settings
 **UI:** Tab in Model Properties dialog
@@ -500,4 +490,126 @@ The model name needs to adhere to the following naming convention:
 We need to add a StandalonePluginDescriptor (defined in Language `jetbrains.mps.lang.plugin.standalone`) to any MPS Plugin Model using a concept from Language `jetbrains.mps.lang.plugin`. Other concepts from Language `jetbrains.mps.lang.plugin.standalone` don't need a StandalonePluginDescriptor.
 
 
+
+
 ## Non-Project Sources
+
+Non-Project Sources are
+
+* [Global Libraries](#global-libraries)
+* [IDEA Plugins](#idea-plugins)
+* [Project Libraries](#project-libraries)
+* [Common](#common-module-settings) and [Java](#java-module-settings) Module Settings regarding Java classes and Java source files
+* [IDEA Plugins](#idea-plugin-module-settings) referenced by a Module
+
+These directories or Jar files are recursively scanned for `plugin.xml` (IDEA Plugins), `*.mpl` (Languages), `*.msd`(Solutions), and `*.devkit` (DevKit) files. If found, the corresponding content is added to the Modules Pool.
+
+
+
+## Java Classpath vs. Relations
+
+Both the Java Classpath and the Relations of a Model are specified by the various settings on Models and Modules. However, these settings affect Classpath and Relations in a different way.
+
+As a rule of thumb, the Classpath contains all Java classes reachable through any kind of relation, ie. the Classpath is populated generously. On the contrary, the Relations are populated reluctantly, ie. they need to be specified explicitly.
+
+
+
+## Dependencies
+
+By default, only nodes present in the current Model can be referenced. Dependencies add other Models and Modules to be referenced from the current Model.
+
+Models listed as Dependencies of Model A need to be contained within Modules listed in the Dependencies (including transitive entries, [see below](#export-flag)) of the Module containing this Model. Example:
+
+	Module: ModuleA
+		Model: ModelA.one
+			Node: ModelA.one.alpha
+		Model: ModelA.two
+			Node: ModelA.two.alpha
+		
+	Module: ModuleB [depends: ModuleA]
+		Model: ModelB.one [depends: ModelA.one]
+			Node: ModelB.one.alpha
+				references: ModelA.one.alpha
+				references: ModelA.two.alpha !!out of scope,
+				                             !!as ModelB.one has
+				                             !!no Dependency on 
+				                             !!ModelA.two
+	Module: ModuleC
+		Model: ModelB.one [depends: ModelA.one] !!out of scope,
+		                                        !!as ModuleC has
+		                                        !!no Dependency on
+		                                        !!ModuleA
+
+There is no way to mark a Model *internal* and hide it from outside access.
+
+
+### Export Flag
+
+Re-exports a Module Dependency to be used by Modules depending on this Module. Example:
+
+	Module: ModuleA
+		Model: ModelA.one
+			Node: ModelA.one.TheNode
+
+	Module: ModuleB [depends: ModuleA; export=true]
+
+	Module: ModuleC [depends: ModuleA]
+
+	Module: ModuleBeta [depends: ModuleB]
+		Model: ModelBeta.one [depends: ModelA.one]
+			Node: ModelBeta.one.TheOneNode
+				references: ModelA.one.TheNode
+		Model: ModelBeta.two
+			Node: ModelBeta.two.TheTwoNode
+				references: ModelA.one.TheNode !!out of scope,
+				                               !!as ModelBeta.two has
+				                               !!no Dependency on
+				                               !!ModelA.one
+
+	Module: ModuleGamma [depends: ModuleC]
+		Model: ModelGamma.one [depends: ModelA.one] !!out of scope,
+		                                            !!as ModuleC
+		                                            !!does not export
+		                                            !!ModuleA
+
+### Scope
+
+Default Scope is available for all Module types (TODO: check for DevKits).
+
+Extends Scope is a superset of Default Scope, ie. we never need to have both a Default Scope and an Extends Scope Dependency on another Module.
+
+#### Extends Scope for Languages
+
+LanguageB (containing ConceptB) **needs** to extend LanguageA (containing ConceptA and ConceptInterfaceA), if and only if
+
+* ConceptB **extends** ConceptA or ConceptB **implements** ConceptInterfaceA
+* LanguageB defines a **new Editor** for ConceptA
+* LanguageB defines a **new Typesystem** for ConceptA (TODO: Describe overrides flag)
+* LanguageB defines a **new Generator** for ConceptA
+
+LanguageB does **not need** to extend LanguageA if
+
+* LanguageB defines a **new Intention** for ConceptA
+* ConceptB defines a **Child** of Type ConceptA
+* ConceptB defines a **Reference** to Type ConceptA
+* ConceptB defines a behavior method **Using Type** ConceptA (eg. as return type, parameter type, or variable type)
+
+LanguageB **cannot** define
+
+* a **new Behavior** for ConceptA  
+* a **new Constraint** for ConceptA
+
+
+#### Extends Scope for Generators
+
+GeneratorB (inside LanguageB, containing ConceptB) **needs** to extend GeneratorA (inside LanguageA, containing ConceptA), if and only if
+
+* GeneratorB **defines a new Rule** for ConceptA
+* GeneratorB **extends a Switch** from GeneratorA
+* GeneratorB **defines a Generator Priority** relative to GeneratorA
+* TODO: generating Concepts of LangA
+
+In all of these cases, LanguageB **must extend** LanguageA.
+
+
+## Used Languages

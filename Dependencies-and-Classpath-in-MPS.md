@@ -405,7 +405,7 @@ Other Models this Model contains references to.
 
 Languages used in this Model.
 
-See below for a discussion of the meaning of language used.
+See below for a discussion of the [meaning of language used](#used-languages).
 
 Any Used Language listed in a Model needs to be in the list of Used Languages of the containing Module.
 
@@ -518,7 +518,7 @@ As a rule of thumb, the Classpath contains all Java classes reachable through an
 
 By default, only nodes present in the current Model can be referenced. Dependencies add other Models and Modules to be referenced from the current Model.
 
-Models listed as Dependencies of Model A need to be contained within Modules listed in the Dependencies (including transitive entries, [see below](#export-flag)) of the Module containing this Model. Example:
+Models listed as Dependencies of Model A need to be contained within Modules listed in the Dependencies (including [transitive entries](#export-flag)) of the Module containing this Model. Example:
 
 	Module: ModuleA
 		Model: ModelA.one

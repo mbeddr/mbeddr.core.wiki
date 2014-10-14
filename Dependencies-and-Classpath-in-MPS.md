@@ -57,7 +57,34 @@ In this document, we describe the meaning and effect of different types of depen
   - [Scope](#scope)
     - [Extends Scope for Languages](#extends-scope-for-languages)
     - [Extends Scope for Generators](#extends-scope-for-generators)
+  - [Implicit Dependencies](#implicit-dependencies)
+    - [Implicit Dependencies inherited by a Generator from its Language](#implicit-dependencies-inherited-by-a-generator-from-its-language)
+    - [Implicit Exports of Used Language and Language Structure Aspect](#implicit-exports-of-used-language-and-language-structure-aspect)
+    - [Implicit Exports of Runtime Language Settings](#implicit-exports-of-runtime-language-settings)
+  - [Cyclic Dependencies](#cyclic-dependencies)
+    - [Utility Models](#utility-models)
 - [Used Languages](#used-languages)
+- [Executed Generators](#executed-generators)
+- [Generated Relations](#generated-relations)
+- [Recipes](#recipes)
+  - [Use Java Type](#use-java-type)
+  - [Reuse (aka extend, reference) External Java Type](#reuse-aka-extend-reference-external-java-type)
+  - [Create Concept Instance](#create-concept-instance)
+  - [Use `node<>` Type](#use-node-type)
+  - [Call Behavior Method](#call-behavior-method)
+  - [Use Concept as Child or Reference](#use-concept-as-child-or-reference)
+  - [Extend Concept](#extend-concept)
+  - [Create Editor](#create-editor)
+  - [Create Editor Component](#create-editor-component)
+  - [Use Editor Component](#use-editor-component)
+  - [Create Typesystem Rule](#create-typesystem-rule)
+  - [Create Intention](#create-intention)
+  - [Create Generator](#create-generator)
+  - [Extend Generator](#extend-generator)
+  - [Generate Java Class extending a Base Class](#generate-java-class-extending-a-base-class)
+  - [Define Runtime Solution](#define-runtime-solution)
+  - [Define Accessory Model](#define-accessory-model)
+  - [Create Utility Model](#create-utility-model)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -327,14 +354,12 @@ Needs to be activated on the [Facets tab](#idea_plugin_checkbox).
 Settings for Solutions and Models with special meaning for the Language.
 
 * **Runtime Solutions**  
-	Solutions implicitly loaded into the Java classpath of any Module using this Language.
-	
-	These Solutions are also implicitly added to the dependencies of the Generator
-	contained in this Language.
+	Solutions containing Java code that should be available at run-time if the Language is used.
 
 * **Accessories Models**  
-	Models implicitly loaded into the Java classpath and the Dependencies of any
-	Model using this Language.
+	Models containing Nodes that should be referable if the Language is used.
+
+Refer to [Implicit Exports of Runtime Language Settings](#implicit-exports-of-runtime-language-settings) for a discussion on the effects.
 
 ##### Generators priorities Generator Settings
 **UI:** Tab in Module Properties dialog of Generator
@@ -512,7 +537,7 @@ Both the Java Classpath and the Relations of a Model are specified by the variou
 
 As a rule of thumb, the Classpath contains all Java classes reachable through any kind of relation, ie. the Classpath is populated generously. On the contrary, the Relations are populated reluctantly, ie. they need to be specified explicitly.
 
-
+The Dependency Relations on Modules and Models are completely separated from the Used Language Relations on Modules and Models. Thus, no Dependency requires a Used Language or vice versa.
 
 ## Dependencies
 
@@ -583,11 +608,13 @@ Extends Scope is a superset of Default Scope, ie. we never need to have both a D
 LanguageB (containing ConceptB) **needs** to extend LanguageA (containing ConceptA and ConceptInterfaceA), if and only if
 
 * ConceptB **extends** ConceptA or ConceptB **implements** ConceptInterfaceA
-* LanguageB defines a **new Editor** for ConceptA
+* LanguageB defines a **new Editor** for ConceptA (but *not* if LanguageA only defines the Editor Hint)
+* LanguageB defines a **new Editor Component** for ConceptA
+* LanguageB **uses an Editor Component** defined in LanguageA
 * LanguageB defines a **new Typesystem** for ConceptA (TODO: Describe overrides flag)
-* LanguageB defines a **new Generator** for ConceptA
+* <a name="generating-concept-with-runtime-solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
 
-LanguageB does **not need** to extend LanguageA if
+LanguageB does **not need** to extend LanguageA (but needs a Default Scope Dependency) if
 
 * LanguageB defines a **new Intention** for ConceptA
 * ConceptB defines a **Child** of Type ConceptA
@@ -607,9 +634,266 @@ GeneratorB (inside LanguageB, containing ConceptB) **needs** to extend Generator
 * GeneratorB **defines a new Rule** for ConceptA
 * GeneratorB **extends a Switch** from GeneratorA
 * GeneratorB **defines a Generator Priority** relative to GeneratorA
-* TODO: generating Concepts of LangA
 
-In all of these cases, LanguageB **must extend** LanguageA.
+
+### Implicit Dependencies
+
+Some Dependencies are added implicitly, ie. without being listed in the corresponding dialog.
+
+TODO: Simple way to introduce missing dependencies
+
+#### Implicit Dependencies inherited by a Generator from its Language
+
+A Generator "inherits" some Dependencies from the language it's defined in:
+
+* The Language's Runtime Solutions are added to the Generator Module's Dependencies.
+* The Language Module is added to the Generator Module's Dependencies.
+* The Language is added to the Generator Module's Used Languages.
+
+Except the case of generating a Concept of a Language that has a Runtime Solution (as [described above](#generating-concept-with-runtime-solution)), there is no requirement on the Language's Dependencies or Used Languages stemming from the Generator.
+
+#### Implicit Exports of Used Language and Language Structure Aspect
+
+Both a Used Language and the Language Structure Aspect implicitly allow accessing the Language's Behavior methods. However, they not re-export the complete Behavior Aspect. For example, a BaseLanguage Class contained in the Behavior Aspect is not visible.
+
+#### Implicit Exports of Runtime Language Settings
+
+**Runtime Solutions** are
+
+* implicitly loaded into the Java classpath of any Module using this Language.
+* implicitly added to the dependencies of the Generator contained in this Language.
+
+**Accessory Models** are
+
+* implicitly loaded into the Java classpath and the Dependencies of any Model using this Language.
+
+Neither Runtime Solutions nor Accessory Models constitute a Dependency from the Language to the referenced Solution or Model.
+
+
+### Cyclic Dependencies
+
+Cyclic Dependencies between Modules should be avoided in general. They tend to render generation orders and other behavior non-deterministic. Languages are explicitly checked not to have a cyclic Extends Scope Dependency.
+
+A special case are Runtime Solutions, Accessory Models, and *Utility Models*.
+
+#### Utility Models
+They contain code required in other parts of a Language or Generator, eg. if a Behavior method logic (TODO: double-check behavior) is too complex for inline implementation or a Generator needs to do complex model traversals. They should be created as regular Model within the Language.
+
+In contrast to Runtime Solutions, Utility Models are used *while* accessing a Behavior or running a Generator. Code within Runtime Solutions is used *after* the Generator ran from the generated code. Thus, a Runtime Solution SHOULD NOT use or reference the Language it's referred from. A Utility Model CAN use or reference the Language it's referred from.
+
+Accessory Models CAN use or reference the Language they're referred from. A use case would be a default library of Concept instances to be available at any place the Language is used.
+TODO: Ask if they should also be contained within the Language
+
 
 
 ## Used Languages
+
+Used Languages of a Model need to be listed in the Used Languages of the containing Module.
+
+There are no implicitly available Used Languages except [described for Generators](#implicit-dependencies-inherited-by-a-generator-from-its-language). Specifically, if LanguageB has an Extends Scope Dependency on LanguageA and ModuleC uses LanguageB, LanguageA *is not a Used Language* within ModuleC.
+
+We need to add LanguageA (containing ConceptA) to ModuleB's and contained ModelB's Used Languages if and only if
+
+* ModelB **instantiates** ConceptA within the IDE (TODO: double-check)
+* ModelB **executes Intentions** from LanguageA
+* ModelB **requires Typechecks** from LanguageA
+* ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
+* ModuleB is a Generator and **outputs instances** of ConceptA
+
+
+
+## Executed Generators
+
+GeneratorA contained in LanguageA (containing ConceptA)
+will be executed for ModelS (contained in ModuleS) if and only if
+
+* ModelS **uses** LanguageA **and contains an instance** of ConceptA
+* ModelS **lists** LanguageA in **Languages engaged on generation** 
+* above conditions match LanguageB containing GeneratorB **extending** GeneratorA
+
+
+For discussion, we establish a continued scenario:
+
+(The Relations listed here are not complete in order to reduce clutter. The [complete example](https://github.com/enikao/mps-dependencies) is available.)
+
+
+	LanguageBase
+		defines ConceptBase, ConceptBase2
+
+	SolutionBase
+		contains ModelBase [using LanguageBase]
+			contains NodeBase [instanceof ConceptBase]
+
+`SolutionBase` doesn't change during generation, as `LanguageBase` does not define any Generators.
+
+
+	LanguageBaseGen
+		contains GeneratorBase
+			defines a rule for ConceptBase
+			
+	SolutionBaseGen
+		contains ModelBaseGen [using LanguageBase, LanguageBaseGen]
+			contains NodeBase [instanceof ConceptBase]
+
+`SolutionBaseGen` doesn't change during generation either, as it does not contain any instances from
+`LanguageBaseGen`, thus removing `LanguageBaseGen` from the list of applicable Generators, ending up with
+no Generators at all.
+
+
+	SolutionBaseGen2
+		contains ModelBaseGen2 [using LanguageBase; engages LanguageBaseGen]
+			contains NodeBase [instanceof ConceptBase]
+
+`SolutionBaseGen2` ends up with a transformed `NodeBase`, as *Languages engaged in generation* are never removed.
+
+
+	LanguageBaseGenExtends [extends LanguageBase]
+		contains GeneratorBaseExtends
+			defines a rule for ConceptBase2
+	
+	SolutionBaseGenExtends
+		contains ModelBaseGenExtends [using LanguageBase; engages LanguageBaseGenExtends]
+			contains NodeBase [instanceof ConceptBase]
+			contains NodeBase2 [instanceof ConceptBase2]
+		
+`SolutionBaseGenExtends` ends up with an unchanged `NodeBase`, but a transformed `NodeBase2`.
+`GeneratorBaseExtends` will be executed, because `LanguageBaseGenExtends` is listed in the *Languages engaged in generation*. However, the Dependencies of the Language are not considered for selecting the running Generators.
+
+
+	LanguageBaseGenExtends2 [extends LanguageBase]
+		contains GeneratorBaseExtends2 [extends GeneratorBase]
+			defines a rule for ConceptBase2
+	
+	SolutionBaseGenExtends2
+		contains ModelBaseGenExtends2 [using LanguageBase; engages LanguageBaseGenExtends2]
+			contains NodeBase [instanceof ConceptBase]
+			contains NodeBase2 [instanceof ConceptBase2]
+		
+In `SolutionBaseGenExtends2` both `NodeBase` and `NodeBase2` will be transformed, as `LanguageBaseGenExtends2`
+is listed in the *Languages engaged in generation* and `GeneratorBaseExtends2` extends `GeneratorBase`.
+
+
+	LanguageExtendsGen [extends LanguageBase]
+		defines ConceptExtendsGen extending ConceptBase
+		contains GeneratorExtendsGen
+			defines a rule for ConceptExtendsGen
+	
+	SolutionExtendsGen
+		contains ModelExtendsGen [using LanguageBase, LanguageExtendsGen]
+			contains NodeBase [instanceof ConceptBase]
+			contains NodeExtendsGen [instanceof ConceptExtendsGen]
+	
+Only `NodeExtendsGen` will be transformed in `SolutionExtendsGen`, as the only active Generator is
+`GeneratorExtendsGen` (because we found an instance of `ConceptExtendsGen` contained in
+the same Language as the Generator), and the Generator does not extend any other applicable Generator.
+
+
+	LanguageExtendsGen2 [extends LanguageBase]
+		defines ConceptExtendsGen2 extending ConceptBase
+		contains GeneratorExtendsGen2 [extends GeneratorBase]
+			defines a rule for ConceptExtendsGen2
+	
+	SolutionExtendsGen2
+		contains ModelExtendsGen2 [using LanguageBase, LanguageExtendsGen2]
+			contains NodeBase [instanceof ConceptBase]
+			contains NodeExtendsGen2 [instanceof ConceptExtendsGen2]
+
+All nodes within `SolutionExtendsGen2` will be transformed, as an instance of `ConceptExtendsGen2` was found,
+and the generator `GeneratorExtendsGen2` contained in the same language extends `GeneratorBase`.
+
+
+
+## Generated Relations
+
+Relations on the output Model are defined only by the contents of the output Model
+that was created by the Generator. Thus,
+
+* all Languages providing the Concepts of generated instances are listed in the Used Languages
+* all Models referenced from the output Model are listed in the Dependencies
+
+Additional Relations on anything else (source Module, source Model,
+Dependencies of the source Model, languages used in the source Model, Dependencies of applied Generators,
+languages used in applied Generators) are **not** added to the output Model. [Implicit Dependencies](#implicit-dependencies) apply as described.
+
+
+
+## Recipes
+
+This section lists all Relations required for a specific task.
+
+If not specified otherwise, all Dependencies should be added 
+
+* if no Dependency exists: With Default Scope and no Export flag
+* if a Dependency (no matter witch Scope and Export flag) exists: No change
+
+MPS often creates the required Relations on Module level automatically if we add a Relation on Model
+level. However, this does not work in all cases, so double-check if the Module level Relation was
+created correctly if there are errors.
+
+### Use Java Type
+
+`ClassB` inside `ModelB` inside `ModuleB` wants to create a variable of
+type `ClassA` inside `ModelA` inside `ModuleA`.
+
+* To `ModelB`, add Dependency to `ModelA`.  
+	Even if MPS complains about the Dependency being "out of scope", click ok.
+* If required, MPS will automatically add a Dependency from `ModuleB` to `ModuleA`
+
+
+### Reuse (aka extend, reference) External Java Type
+
+`ClassB` inside `ModelB` inside `ModuleB` extends `ClassA` inside `ModelA` inside `ModuleA`.
+`ClassC` inside `ModelC` inside `ModuleC` wants to use `ClassB` as simple as possible.
+
+* To `ModuleB`, add the Export Flag to the Dependency on `ModuleA`.
+* To `ModelC`, add Dependency to `ModelB`.  
+	Even if MPS complains about the Dependency being "out of scope", click ok.
+* If required, MPS will automatically add a Dependency from `ModuleC` to `ModuleB`
+
+
+### Create Concept Instance
+
+Directly or indirectly within `ModelB` inside `ModuleB`, we want to create an instance of 
+`ConceptA` inside `LanguageA`.
+
+* To `ModelB`, add Used Language to `LanguageA`.  
+	Even if MPS complains about the Dependency being "out of scope", click ok.
+* If required, MPS will automatically add a Used Language from `ModelB` to `LanguageA`
+
+
+### Use `node<>` Type
+
+### Call Behavior Method
+
+### Use Concept as Child or Reference
+
+### Extend Concept
+
+### Create Editor
+
+### Create Editor Component
+
+### Use Editor Component
+
+### Create Typesystem Rule
+
+### Create Intention
+
+### Create Generator
+
+### Extend Generator
+
+### Generate Java Class extending a Base Class
+
+### Define Runtime Solution
+
+### Define Accessory Model
+
+### Create Utility Model
+
+
+
+TODO: IDEA Plugins, MPS Plugins, External Classes, External Sources
+
+
+TODO: Reloading never required

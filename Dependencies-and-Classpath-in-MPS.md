@@ -70,10 +70,14 @@ In this document, we describe the meaning and effect of different types of depen
   - [Use Java Type](#use-java-type)
   - [Reuse (aka extend, reference) External Java Type](#reuse-aka-extend-reference-external-java-type)
   - [Create Concept Instance](#create-concept-instance)
-  - [Use `node<>` Type](#use-node-type)
+  - [Use Intention](#use-intention)
+  - [Use Typesystem Rule](#use-typesystem-rule)
+  - [Use alternate Editor with Hint](#use-alternate-editor-with-hint)
+  - [Assure Generator is Executed for a Model](#assure-generator-is-executed-for-a-model)
+  - [Use `node<SomeConcept>` Type](#use-nodesomeconcept-type)
   - [Call Behavior Method](#call-behavior-method)
   - [Use Concept as Child or Reference](#use-concept-as-child-or-reference)
-  - [Extend Concept](#extend-concept)
+  - [Extend Concept or Implement ConceptInterface](#extend-concept-or-implement-conceptinterface)
   - [Create Editor](#create-editor)
   - [Create Editor Component](#create-editor-component)
   - [Use Editor Component](#use-editor-component)
@@ -83,8 +87,8 @@ In this document, we describe the meaning and effect of different types of depen
   - [Extend Generator](#extend-generator)
   - [Generate Java Class extending a Base Class](#generate-java-class-extending-a-base-class)
   - [Define Runtime Solution](#define-runtime-solution)
-  - [Define Accessory Model](#define-accessory-model)
-  - [Create Utility Model](#create-utility-model)
+  - [Define Accessory Model (aka make Concept Instances available everywhere a Langauge is Used)](#define-accessory-model-aka-make-concept-instances-available-everywhere-a-langauge-is-used)
+  - [Create Utility Model (aka create complex implementations for Behavior Methods or Generators)](#create-utility-model-aka-create-complex-implementations-for-behavior-methods-or-generators)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -239,7 +243,7 @@ Sources of model contents. For all of them, we select or add the source type on 
 * <a name="java_source_stub"></a>**java_source_stubs**  
 	External Java source files.
 	MPS should build Java Model Stubs from these, but does not do so currently
-	(Bug)[TODO: Report]
+	([bug](https://youtrack.jetbrains.com/issue/MPS-20600))
 	
 	In order to make MPS compile this code and compile other code against
 	these stubs, we need to add the path to the
@@ -299,7 +303,7 @@ Settings concerning Java compilation of this Module.
 		The module should not contain any references to the (MPS UI ??),
 		or MPS platform, as it's started before these are available.
 		
-		TODO: Mention Editor Tests
+		This type of plugin should be selected if this plugin is required in Editor Tests.
 	
 	* **Other plugin**
 		Module will be loaded automatically.
@@ -401,7 +405,7 @@ MPS knows some predefined Stereotypes with special meaning:
 	
 	Enables Build Model test instruction to search the Model for tests.
 	
-	As soon as we're using any concepts from language `jetbrains.mps.lang.test`, we need to have a `TestInfo` root node in the same model. The TestInfo node needs to refer to a Project to be used to execute the tests. This reference may *not* use a `${module}`, `${language_descriptor}`, `${solution_descriptor}`, or `${project}` default macro. It does not need to refer to the project containing the test (TODO: true?)
+	As soon as we're using any concepts from language `jetbrains.mps.lang.test`, we need to have a `TestInfo` root node in the same model. The TestInfo node needs to refer to a Project to be used to execute the tests. This reference may *not* use a `${module}`, `${language_descriptor}`, `${solution_descriptor}`, or `${project}` default macro. It needs to refer to a project containing the test.
 
 * **@generator**  
 	**UI:** Entry with special icon below Generator in Logical View
@@ -442,7 +446,6 @@ Other settings for a Model.
 * **Languages engaged on generation**  
 	Generators contained in Languages listed here will be executed on this Model
 	in any case.
-	TODO: Only Generators or also other Language aspects (which)?
 
 
 ### Build Models
@@ -611,7 +614,7 @@ LanguageB (containing ConceptB) **needs** to extend LanguageA (containing Concep
 * LanguageB defines a **new Editor** for ConceptA (but *not* if LanguageA only defines the Editor Hint)
 * LanguageB defines a **new Editor Component** for ConceptA
 * LanguageB **uses an Editor Component** defined in LanguageA
-* LanguageB defines a **new Typesystem** for ConceptA (TODO: Describe overrides flag)
+* LanguageB defines a **new Typesystem** for ConceptA
 * <a name="generating-concept-with-runtime-solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
 
 LanguageB does **not need** to extend LanguageA (but needs a Default Scope Dependency) if
@@ -640,7 +643,9 @@ GeneratorB (inside LanguageB, containing ConceptB) **needs** to extend Generator
 
 Some Dependencies are added implicitly, ie. without being listed in the corresponding dialog.
 
-TODO: Simple way to introduce missing dependencies
+**Warning**
+
+Even if the Dependencies described below are established implicitly, they are not taken into account in every aspect of MPS. So if an error occurs, make sure we didn't rely on some implicit Dependency. If in doubt, make the Dependency explicit.
 
 #### Implicit Dependencies inherited by a Generator from its Language
 
@@ -677,7 +682,7 @@ Cyclic Dependencies between Modules should be avoided in general. They tend to r
 A special case are Runtime Solutions, Accessory Models, and *Utility Models*.
 
 #### Utility Models
-They contain code required in other parts of a Language or Generator, eg. if a Behavior method logic (TODO: double-check behavior) is too complex for inline implementation or a Generator needs to do complex model traversals. They should be created as regular Model within the Language.
+They contain code required in other parts of a Language or Generator, eg. if a Behavior method logic is too complex for inline implementation or a Generator needs to do complex model traversals. They should be created as regular Model within the Language.
 
 In contrast to Runtime Solutions, Utility Models are used *while* accessing a Behavior or running a Generator. Code within Runtime Solutions is used *after* the Generator ran from the generated code. Thus, a Runtime Solution SHOULD NOT use or reference the Language it's referred from. A Utility Model CAN use or reference the Language it's referred from.
 
@@ -694,7 +699,7 @@ There are no implicitly available Used Languages except [described for Generator
 
 We need to add LanguageA (containing ConceptA) to ModuleB's and contained ModelB's Used Languages if and only if
 
-* ModelB **instantiates** ConceptA within the IDE (TODO: double-check)
+* ModelB **instantiates** ConceptA within the IDE
 * ModelB **executes Intentions** from LanguageA
 * ModelB **requires Typechecks** from LanguageA
 * ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
@@ -981,6 +986,30 @@ type `ConceptA` inside `LanguageA`.
 * MPS will automatically add a Dependency from `LanguageB` to `LanguageA`.
 * Make sure the Dependency from `LanguageB`to `LanguageA` has Extends Scope.
 
+**Note:** The *overrides* flag in Typesystem Rules is not related to Dependencies.
+This flag specifies if Typesystem Rules of Concepts extended by the applicable Concept are evaluated.
+
+Example:
+
+* `ConceptX` extends `ConceptY` extends `ConceptZ`
+* `ConceptZ` defines Typesystem Rule `ConceptZTypeRule`
+* `ConceptY` defines Typesystem Rule `ConceptYTypeRule1[override=true]` and `ConceptYTypeRule2[override=false]`
+* `ConceptX` defines Typesystem Rule `ConceptXTypeRule[override=false]`
+
+Then:
+
+* For `ConceptZ`, Typesystem Rule `ConceptZTypeRule` is evaluated.
+	
+* For `ConceptY`, Typesystem Rules `ConceptYTypeRule1` and `ConceptYTypeRule2` are evaluated.  
+	`ConceptZTypeRule` is **not** evaluated, as at least one Rule for `ConceptY` defines
+	`[override=true]`.
+	
+* For `ConceptX`, Typesystem Rules `ConceptYTypeRule1`, `ConceptYTypeRule2` and  
+	`ConceptXTypeRule` are evaluated.  
+	`ConceptYTypeRule1` and `ConceptYTypeRule2` are included because no Rule for `ConceptX`
+	defines `[override=true]`.  
+	`ConceptZTypeRule`is **not** evaluated because the search for Rules in extended Concepts
+	stops at the first concept having at least one Rule defining `[override=true]`.
 
 ### Create Intention
 
@@ -1082,6 +1111,3 @@ or
 
 
 TODO: IDEA Plugins, MPS Plugins, External Classes, External Sources
-
-
-TODO: Reloading never required

@@ -126,13 +126,13 @@ Settings applied to all projects opened with this MPS installation. Stored in
 	C:\Users\«username»\Application Settings\MPS31
 		
 	Linux:
-	~«username»/MPS31
+	~/MPS31
 	
 	Mac:
-	~«username»/Library/Application Support/MPS31
-	~«username»/Library/Caches/MPS31
-	~«username»/Library/Logs/MPS31
-	~«username»/Library/Preferences/MPS31
+	~/Library/Application Support/MPS31
+	~/Library/Caches/MPS31
+	~/Library/Logs/MPS31
+	~/Library/Preferences/MPS31
 
 ##### Path Variables
 Variables pointing to some place in the file system. For any path selected in MPS contained within one of these Path Variables, the path is stored relative to the variable.
@@ -146,26 +146,29 @@ Known pre-defined Path Variables:
 * `${project}` Directory containing the Project
 * `${mps_home}` Installation directory of this MPS installation
 
-Do **not** point Path Variables to a sub-path of another Path Variable, as MPS will always apply the first one matching.
+Do **not** point Path Variables to a sub-path of another Path Variable, as MPS will always apply the first (pre-defined before user-defined, user-defined in order of definition) one matching.
 
 	INVALID example:
 	Path Variable a --> /some/dir
 	Path Variable b --> /some/dir/below
 
+<a name="global_libraries"></a>
 ##### Global Libraries
 Paths recursively scanned for Modules and IDEA Plugins.
 
+<a name="idea_plugin"></a>
 ##### (IDEA) Plugins
 *IDEA Plugins* contained in one of the following places:
 
 * `${mps_home}/plugins`
 * `«GlobalSettingsDir»/plugins` ?
 
-There are also other kinds of plugins, known as [MPS Plugins](#mps-plugins), bearing no special relationship to IDEA Plugins.
+There are also other kinds of plugins, known as [MPS Plugins](#mps_plugin), bearing no special relationship to IDEA Plugins.
 
 #### Project Settings
 Settings applied to one project. Stored in `${project}/.mps/`.
 
+<a name="project_libraries"></a>
 ##### Project Libraries
 Paths recursively scanned for Modules and IDEA Plugins.
 
@@ -184,19 +187,19 @@ Every Project is contained in its own window.
 ### Project
 **UI:** First root entry in Logical View
 
-Collection of Modules. A Module can be part of more than one Project.
+Collection of Modules. A Module can be part of more than one Project. They can be added via "Project Paths" context menu entry of the Project.
 
 Modules can be nested in folders. These folders are stored in the project, ie. the same Module can be in different folders inside different Projects. Folders are only for visual organization, they don't have any effect on storage location, generation or anything else.
 
 ### Module
-Container for model contents with defined relations to other Modules.
+Container for Something with defined relations to other Modules.
 
 #### Types of Modules
 
 ##### Solution
 **UI:** Entry below Project in Logical View; may be nested in folders
 
-Standard container for model contents.
+Standard container for Something.
 
 ##### Language
 **UI:** Entry below Project in Logical View; may be nested in folders
@@ -206,8 +209,8 @@ Container for defining a new language within MPS.
 ##### Generator
 **UI:** Entry below Language in Logical View
 
-Container for defining how to translate one kind of model content into
-another kind of model content.
+Container for defining how to translate one kind of Nodes into
+another kind of Nodes.
 
 ##### DevKit
 **UI:** TODO
@@ -221,6 +224,7 @@ TODO: Extend
 
 Settings applicable to the Module.
 
+<a name="common_module_settings"></a>
 ##### Common Module Settings
 **UI:** Tab in Module Properties dialog
 
@@ -268,15 +272,16 @@ Other Modules this Module has a reference to.
 	* **Extends**  
 		Extends Scope. Only available for Languages and Generators.
 		
-		See below for a discussion of the [meaning of Extends Scope](#scope).
+		See below for a discussion of the [meaning of Extends Scope](#_scope).
 
 ##### Used Languages Module Settings
 **UI:** Tab in Module Properties dialog
 
 Languages used in this Module.
 
-See below for a discussion of the [meaning of Language Used](#used-languages).
+See below for a discussion of the [meaning of Language Used](#used_language).
 
+<a name="java_module_settings"></a>
 ##### Java Module Settings
 **UI:** Tab in Module Properties dialog
 
@@ -296,6 +301,8 @@ Settings concerning Java compilation of this Module.
 		
 		The module should not contain any references to the MPS editor, MPS UI,
 		or MPS platform, as it's started before these are available.
+		
+		We currently don't know about any use case for this Solution Kind.
 	
 	* **Editor plugin**
 		Module will be loaded automatically.
@@ -303,13 +310,15 @@ Settings concerning Java compilation of this Module.
 		The module should not contain any references to the (MPS UI ??),
 		or MPS platform, as it's started before these are available.
 		
-		This type of plugin should be selected if this plugin is required in Editor Tests.
+		This Solution Kind should be selected if this plugin is required in Editor Tests.
 	
 	* **Other plugin**
 		Module will be loaded automatically.
 		
 		The module should not add anything to MPS Editors, this might break
 		Editor tests on the build server.
+		
+		Select this Solution Kind if we want this Module to be loaded automatically with no other restrictions.
 
 * <a name="java_source_path"></a>**Source Paths**  
 	Paths containing Java source files to be compiled by MPS.
@@ -323,7 +332,7 @@ Settings concerning Java compilation of this Module.
 	
 	When we add something here, a dialog pops up asking about Model Roots.
 	This dialog should add the appropriate entry to the
-	[Common Module Settings](#common-module-settings). However, this is currently
+	[Common Module Settings](#common_module_settings). However, this is currently
 	broken ([bug](https://youtrack.jetbrains.com/issue/MPS-20544)). Therefore,
 	we need to create the [java_classes](#java_class_stub) entry on our own.
 
@@ -342,6 +351,7 @@ Extensible list of facets available for a Module.
 * **tests**  
 	Unused marker facet.
 
+<a name="idea_plugin_module_settings"></a>
 ##### IDEA Plugin Module Settings
 **UI:** Optional tab in Module Properties dialog
 
@@ -363,7 +373,7 @@ Settings for Solutions and Models with special meaning for the Language.
 * **Accessories Models**  
 	Models containing Nodes that should be referable if the Language is used.
 
-Refer to [Implicit Exports of Runtime Language Settings](#implicit-exports-of-runtime-language-settings) for a discussion on the effects.
+Refer to [Implicit Exports of Runtime Language Settings](#implicit_runtime_exports) for a discussion on the effects.
 
 ##### Generators priorities Generator Settings
 **UI:** Tab in Module Properties dialog of Generator
@@ -385,7 +395,7 @@ Aspects are Models within a Language with a special meaning. They are recognized
 by their name.
 
 ##### Plugin Aspect
-Although this Aspect adheres to the [MPS Plugin](#mps-plugin) naming convention, it should not be used as such. It should only be used to define MPS Extention Points (from Language `jetbrains.mps.lang.extension`).
+Although this Aspect adheres to the [MPS Plugin](#mps_plugin) naming convention, it should not be used as such. It should only be used to define MPS Extention Points (from Language `jetbrains.mps.lang.extension`).
 
 
 #### Model Stereotype
@@ -393,6 +403,8 @@ Although this Aspect adheres to the [MPS Plugin](#mps-plugin) naming convention,
 
 A Model may have a Stereotype. To change, add, or remove a Stereotype, use the
 Rename Model Refactoring in the context menu of a Model.
+
+Using custom Stereotypes has been reported to interfere with lots of MPS internals and thus is not advised to do.
 
 MPS knows some predefined Stereotypes with special meaning:
 
@@ -417,12 +429,10 @@ MPS knows some predefined Stereotypes with special meaning:
 	
 	Temporary Models produced during generation.
 
-Using custom Stereotypes has been reported to interfere with lots of MPS internals and thus is not advised to do.
-
 #### Model Settings
 **UI:** Context menu of Model, Model Properties
 
-For both Dependencies and Used Languages, the settings on Models only limit the settings from the containing Module.
+For both Dependencies and Used Languages, the settings on Models only restrict the settings from the containing Module.
 
 ##### Dependencies Model Settings
 **UI:** Tab in Model Properties dialog
@@ -434,7 +444,7 @@ Other Models this Model contains references to.
 
 Languages used in this Model.
 
-See below for a discussion of the [meaning of language used](#used-languages).
+See below for a discussion of the [meaning of language used](#used_language).
 
 Any Used Language listed in a Model needs to be in the list of Used Languages of the containing Module.
 
@@ -485,28 +495,30 @@ Contents of [IDEA plugin.xml](https://confluence.jetbrains.com/display/IDEADEV/I
 
 This plugin will only be loaded if all dependencies listed here could be loaded before. The contents of dependencies are available for this IDEA plugin.
 
+<a name="module_dependencies"></a>
 #### Module Dependencies
 **UI:** Section "mps group" in Build Model, subsection "solution"/"module", Inspector section "dependencies"
 
 Copy of Relations of described Module.
 
 #### Runtime
-Same as [Module Dependencies](#module-dependencies).
+Same as [Module Dependencies](#module_dependencies).
 
 #### Jars
 **UI:** Section "default layout" un Build Model
 
-All jars included in any [Java Module Settings](#java-module-settings) need to be included somewhere in this section.
+All jars included in any [Java Module Settings](#java_module_settings) need to be included somewhere in this section.
 
 TODO: What about .java files?
 
 
+<a name=mps_plugin></a>
 ### MPS Plugins
 **UI:** Model within a Solution in Logical View
 
-MPS Plugins are automatically loaded according to the Solution Kind set in [Java Module Settings](#java-module-settings).
+MPS Plugins are automatically loaded according to the Solution Kind set in [Java Module Settings](#java_module_settings).
 
-MPS Plugins do not relate to [IDEA Plugins](#idea-plugins) in any special way.
+MPS Plugins do not relate to [IDEA Plugins](#idea_plugin) in any special way.
 
 The model name needs to adhere to the following naming convention:
 
@@ -524,11 +536,11 @@ We need to add a StandalonePluginDescriptor (defined in Language `jetbrains.mps.
 
 Non-Project Sources are
 
-* [Global Libraries](#global-libraries)
-* [IDEA Plugins](#idea-plugins)
-* [Project Libraries](#project-libraries)
-* [Common](#common-module-settings) and [Java](#java-module-settings) Module Settings regarding Java classes and Java source files
-* [IDEA Plugins](#idea-plugin-module-settings) referenced by a Module
+* [Global Libraries](#global_libraries)
+* [IDEA Plugins](#idea_plugin)
+* [Project Libraries](#project_libraries)
+* [Common](#common_module_settings) and [Java](#java_module_settings) Module Settings regarding Java classes and Java source files
+* [IDEA Plugins](#idea_plugin_module_settings) referenced by a Module
 
 These directories or Jar files are recursively scanned for `plugin.xml` (IDEA Plugins), `*.mpl` (Languages), `*.msd`(Solutions), and `*.devkit` (DevKit) files. If found, the corresponding content is added to the Modules Pool.
 
@@ -546,7 +558,7 @@ The Dependency Relations on Modules and Models are completely separated from the
 
 By default, only nodes present in the current Model can be referenced. Dependencies add other Models and Modules to be referenced from the current Model.
 
-Models listed as Dependencies of Model A need to be contained within Modules listed in the Dependencies (including [transitive entries](#export-flag)) of the Module containing this Model. Example:
+Models listed as Dependencies of Model A need to be contained within Modules listed in the Dependencies (including [transitive entries](#re_export)) of the Module containing this Model. Example:
 
 	Module: ModuleA
 		Model: ModelA.one
@@ -570,7 +582,7 @@ Models listed as Dependencies of Model A need to be contained within Modules lis
 
 There is no way to mark a Model *internal* and hide it from outside access.
 
-
+<a name="re_export"></a>
 ### Export Flag
 
 Re-exports a Module Dependency to be used by Modules depending on this Module. Example:
@@ -600,6 +612,7 @@ Re-exports a Module Dependency to be used by Modules depending on this Module. E
 		                                            !!does not export
 		                                            !!ModuleA
 
+<a name="_scope"></a>
 ### Scope
 
 Default Scope is available for all Module types (TODO: check for DevKits).
@@ -615,7 +628,7 @@ LanguageB (containing ConceptB) **needs** to extend LanguageA (containing Concep
 * LanguageB defines a **new Editor Component** for ConceptA
 * LanguageB **uses an Editor Component** defined in LanguageA
 * LanguageB defines a **new Typesystem** for ConceptA
-* <a name="generating-concept-with-runtime-solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
+* <a name="generating_concept_with_runtime_solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
 
 LanguageB does **not need** to extend LanguageA (but needs a Default Scope Dependency) if
 
@@ -639,6 +652,7 @@ GeneratorB (inside LanguageB, containing ConceptB) **needs** to extend Generator
 * GeneratorB **defines a Generator Priority** relative to GeneratorA
 
 
+<a name="implicit_dependencies"></a>
 ### Implicit Dependencies
 
 Some Dependencies are added implicitly, ie. without being listed in the corresponding dialog.
@@ -647,6 +661,7 @@ Some Dependencies are added implicitly, ie. without being listed in the correspo
 
 Even if the Dependencies described below are established implicitly, they are not taken into account in every aspect of MPS. So if an error occurs, make sure we didn't rely on some implicit Dependency. If in doubt, make the Dependency explicit.
 
+<a name="implicit_generator_dependencies"></a>
 #### Implicit Dependencies inherited by a Generator from its Language
 
 A Generator "inherits" some Dependencies from the language it's defined in:
@@ -655,12 +670,13 @@ A Generator "inherits" some Dependencies from the language it's defined in:
 * The Language Module is added to the Generator Module's Dependencies.
 * The Language is added to the Generator Module's Used Languages.
 
-Except the case of generating a Concept of a Language that has a Runtime Solution (as [described above](#generating-concept-with-runtime-solution)), there is no requirement on the Language's Dependencies or Used Languages stemming from the Generator.
+Except the case of generating a Concept of a Language that has a Runtime Solution (as [described above](#generating_concept_with_runtime_solution)), there is no requirement on the Language's Dependencies or Used Languages stemming from the Generator.
 
 #### Implicit Exports of Used Language and Language Structure Aspect
 
 Both a Used Language and the Language Structure Aspect implicitly allow accessing the Language's Behavior methods. However, they not re-export the complete Behavior Aspect. For example, a BaseLanguage Class contained in the Behavior Aspect is not visible.
 
+<a name="implicit_runtime_exports"></a>
 #### Implicit Exports of Runtime Language Settings
 
 **Runtime Solutions** are
@@ -690,12 +706,12 @@ Accessory Models CAN use or reference the Language they're referred from. A use 
 TODO: Ask if they should also be contained within the Language
 
 
-
+<a name="used_language"></a>
 ## Used Languages
 
 Used Languages of a Model need to be listed in the Used Languages of the containing Module.
 
-There are no implicitly available Used Languages except [described for Generators](#implicit-dependencies-inherited-by-a-generator-from-its-language). Specifically, if LanguageB has an Extends Scope Dependency on LanguageA and ModuleC uses LanguageB, LanguageA *is not a Used Language* within ModuleC.
+There are no implicitly available Used Languages except [described for Generators](#implicit_generator_dependencies). Specifically, if LanguageB has an Extends Scope Dependency on LanguageA and ModuleC uses LanguageB, LanguageA *is not a Used Language* within ModuleC.
 
 We need to add LanguageA (containing ConceptA) to ModuleB's and contained ModelB's Used Languages if and only if
 
@@ -818,7 +834,7 @@ that was created by the Generator. Thus,
 
 Additional Relations on anything else (source Module, source Model,
 Dependencies of the source Model, languages used in the source Model, Dependencies of applied Generators,
-languages used in applied Generators) are **not** added to the output Model. [Implicit Dependencies](#implicit-dependencies) apply as described.
+languages used in applied Generators) are **not** added to the output Model. [Implicit Dependencies](#implicit_dependencies) apply as described.
 
 
 
@@ -900,6 +916,7 @@ Assure `GeneratorC` defined in `LanguageC` for `ConceptA` inside `LanguageA` is 
 * To `ModuleB`, add Used Language to `LanguageC`.
 
 
+<a name="use_node_type"></a>
 ### Use `node<SomeConcept>` Type
 
 `ClassB` inside `ModelB` inside `ModuleB` wants to create a variable of
@@ -920,7 +937,7 @@ Behavior method `opA` inside `ConceptA` inside `LanguageA`.
 * MPS will automatically add a Dependency from `ModuleB` to `LanguageA`.
 
 **Note:** We could also add a Dependency from `ModelB` to `LanguageA.behavior`. However, as we need
-to depend on `LanguageA.structure` [anyways](#use-node-someconcept-type) (to be able to access the type), the recipe presented above is preferred.
+to depend on `LanguageA.structure` [anyways](#use_node_type) (to be able to access the type), the recipe presented above is preferred.
 
 
 ### Use Concept as Child or Reference

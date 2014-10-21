@@ -319,6 +319,11 @@ Settings concerning Java compilation of this Module.
 		
 		The module should not contain any references to the MPS editor, MPS UI,
 		or MPS platform, as it's started before these are available.
+
+		[AS]: Such module is intended to be compiled without MPS editor classes
+		available in the classpath. On MPS startup time, editor classes can be
+		unavailable within the classpath of such module. It's probably wrong to 
+		say "it's started before these are available"..
 		
 		We currently don't know about any use case for this Solution Kind.
 	

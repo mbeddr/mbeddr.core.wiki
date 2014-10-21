@@ -904,6 +904,7 @@ type `ClassA` inside `ModelA` inside `ModuleA`.
 	Even if MPS complains about the Dependency being "out of scope", click ok.
 * MPS will automatically add a Dependency from `ModuleC` to `ModuleB`.
 
+[AS]: Not sure we should add the Export Flag to the Dependency on `ModuleA` here.
 
 ### Create Concept Instance
 

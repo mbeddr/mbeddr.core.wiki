@@ -303,8 +303,6 @@ Settings concerning Java compilation of this Module.
 
 * **Solution Kind**  
 	Whether and when this Module should be loaded automatically.
-
-[AS]: Whether java classes of Module (compilation results) should be available for ClassLoading. Such modules can contain MPS plugins in order to be notified about module ClassLoading initialisation and de-initialisation.
 	
 	If a Module is loaded automatically, it's scanned for MPS plugins
 	to be started at their defined event.

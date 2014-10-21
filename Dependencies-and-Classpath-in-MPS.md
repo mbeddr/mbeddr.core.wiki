@@ -185,6 +185,8 @@ Paths recursively scanned for Modules and IDEA Plugins.
 
 All content known to MPS is contained in its *Modules Pool*. This Modules Pool is shared between all windows of the same MPS installation. In MPS 3.2, every window should have its independent Modules Pool.
 
+[AS]: Not in MPS 3.2 - in one of the future MPS versions.
+
 If a Module is contained more than once in the Modules Pool (eg. present both in the current Project and in a Global Library), the behavior is undefined (ie. will mess up badly, don't do this).
 
 ### MPS Window
@@ -198,6 +200,8 @@ Every Project is contained in its own window.
 Collection of Modules. A Module can be part of more than one Project. They can be added via "Project Paths" context menu entry of the Project.
 
 Modules can be nested in folders. These folders are stored in the project, ie. the same Module can be in different folders inside different Projects. Folders are only for visual organization, they don't have any effect on storage location, generation or anything else.
+
+[AS]: If a Module is inside some folder (structure), it will be represented within the same folder structure in any other Project.
 
 ### Module
 Container for Something with defined relations to other Modules.

@@ -348,6 +348,7 @@ Settings concerning Java compilation of this Module.
 	
 	The Path also needs to be added to [java_source_stubs](#java_source_stub)
 	in order to be available within MPS.
+[AS]: in order to be available as MPS models containing BaseLanguage concepts representing the content.
 
 * <a name="java_class_path"></a>**Libraries**  
 	Paths containing Java classes and other resources available on the

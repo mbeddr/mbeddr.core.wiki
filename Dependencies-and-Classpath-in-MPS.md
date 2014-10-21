@@ -164,6 +164,7 @@ Paths recursively scanned for Modules and IDEA Plugins.
 
 * `${mps_home}/plugins`
 * `«GlobalSettingsDir»/plugins` ?
+
 [AS]: on Mac OS this path is "~/Library/Application Support/MPS31"
 
 There are also other kinds of plugins, known as [MPS Plugins](#mps_plugin), bearing no special relationship to IDEA Plugins.

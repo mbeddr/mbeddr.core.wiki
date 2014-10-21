@@ -754,7 +754,7 @@ We need to add LanguageA (containing ConceptA) to ModuleB's and contained ModelB
 * ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
 * ModuleB is a Generator and **outputs instances** of ConceptA
 
-
+[AS]: not sure about: ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
 
 ## Executed Generators
 

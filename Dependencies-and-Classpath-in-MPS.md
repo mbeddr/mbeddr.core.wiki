@@ -572,7 +572,7 @@ Non-Project Sources are
 
 These directories or Jar files are recursively scanned for `plugin.xml` (IDEA Plugins), `*.mpl` (Languages), `*.msd`(Solutions), and `*.devkit` (DevKit) files. If found, the corresponding content is added to the Modules Pool.
 
-
+[AS]: IDEA plugins are loaded by the platform **only from platform plugin locations** (MPS_HOME/plugins & <user_home>/.MPS31/plugins). NOT from Global Libraries/Project Libraries/...
 
 ## Java Classpath vs. Relations
 

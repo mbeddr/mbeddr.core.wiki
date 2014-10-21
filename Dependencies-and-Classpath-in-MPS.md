@@ -537,6 +537,7 @@ Same as [Module Dependencies](#module_dependencies).
 All jars included in any [Java Module Settings](#java_module_settings) need to be included somewhere in this section.
 
 TODO: What about .java files?
+
 [AS]: .java files need to be compiled as java sources inside corresponding build script and manually included into the resulting build layout: corresponding .class files should be jared, .java files should be places in corresponding location if they are referenced by java_source_stub model root.
 
 <a name=mps_plugin></a>

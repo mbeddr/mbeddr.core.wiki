@@ -737,6 +737,7 @@ In contrast to Runtime Solutions, Utility Models are used *while* accessing a Be
 Accessory Models CAN use or reference the Language they're referred from. A use case would be a default library of Concept instances to be available at any place the Language is used.
 TODO: Ask if they should also be contained within the Language
 
+[AS]: as we discussed, they probably should be declared inside a language, but MPS has additional "flexibility" to define them in a separate module.
 
 <a name="used_language"></a>
 ## Used Languages

@@ -658,6 +658,8 @@ LanguageB (containing ConceptB) **needs** to extend LanguageA (containing Concep
 * LanguageB defines a **new Typesystem** for ConceptA
 * <a name="generating_concept_with_runtime_solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
 
+[AS]: Wrong (?): LanguageB **uses an Editor Component** defined in LanguageA
+
 LanguageB does **not need** to extend LanguageA (but needs a Default Scope Dependency) if
 
 * LanguageB defines a **new Intention** for ConceptA

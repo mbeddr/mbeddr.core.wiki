@@ -158,6 +158,8 @@ Do **not** point Path Variables to a sub-path of another Path Variable, as MPS w
 ##### Global Libraries
 Paths recursively scanned for Modules and IDEA Plugins.
 
+[AS]: .. scanned for Modules **only**.
+
 <a name="idea_plugin"></a>
 ##### (IDEA) Plugins
 *IDEA Plugins* contained in one of the following places:
@@ -175,6 +177,8 @@ Settings applied to one project. Stored in `${project}/.mps/`.
 <a name="project_libraries"></a>
 ##### Project Libraries
 Paths recursively scanned for Modules and IDEA Plugins.
+
+[AS]: .. scanned for Modules **only**.
 
 ### Modules Pool
 **UI:** Second root entry in Logical View

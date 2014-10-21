@@ -387,6 +387,10 @@ Needs to be activated on the [Facets tab](#idea_plugin_checkbox).
 * <a name="idea_plugin_tab"></a>**Plugin ID**  
 	ID of the parent IDEA plugin.
 
+[AS]: **parent** means, this solution will be packaged as a part of the specified IDEA plugin. As a result the parent ClassLoader for the ModuleClassLoader of the corresponding solution will be a ClassLoader of specified IDEA plugin, so all classes packaged as a part of corresponding plugin will be available within ModuleClassLoader of this solution.
+
+[AS]: On the development time one can run build script building complete IDEA plugin, deploy in into the current MPS instance using special Run configuration and continue developing a solution inside the current project. I believe in this case actual solution content from the current project will be used. For more details see: https://confluence.jetbrains.com/display/MPSD32/Custom+Persistence+Cookbook especially "Debugging the plugin" part.
+
 ##### Runtime Language Settings
 **UI:** Tab in Module Properties dialog of Language
 

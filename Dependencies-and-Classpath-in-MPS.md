@@ -201,8 +201,6 @@ Collection of Modules. A Module can be part of more than one Project. They can b
 
 Modules can be nested in folders. These folders are stored in the project, ie. the same Module can be in different folders inside different Projects. Folders are only for visual organization, they don't have any effect on storage location, generation or anything else.
 
-[AS]: If a Module is inside some folder (structure), it will be represented within the same folder structure in any other Project.
-
 ### Module
 Container for Something with defined relations to other Modules.
 

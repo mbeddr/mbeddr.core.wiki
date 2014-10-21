@@ -206,6 +206,8 @@ Modules can be nested in folders. These folders are stored in the project, ie. t
 ### Module
 Container for Something with defined relations to other Modules.
 
+[AS]: we usually call Module a unit of deployment and dependency.
+
 #### Types of Modules
 
 ##### Solution

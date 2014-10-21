@@ -124,9 +124,11 @@ Settings applied to all projects opened with this MPS installation. Stored in
 
 	Windows:
 	C:\Users\«username»\Application Settings\MPS31
+[AS]: The folder is called ".MPS31" on windows.
 		
 	Linux:
 	~/MPS31
+[AS]: is it ~/MPS31 or ~/.MPS31?
 	
 	Mac:
 	~/Library/Application Support/MPS31

@@ -137,10 +137,11 @@ All global and project settings.
 Settings applied to all projects opened with this MPS installation. Stored in
 
 	Windows:
-	C:\Users\«username»\Application Settings\MPS31
+	C:\Users\«username»\Application Settings\.MPS31
 		
 	Linux:
 	~/MPS31
+[AS]: is it ~/MPS31 or ~/.MPS31?
 	
 	Mac:
 	~/Library/Application Support/MPS31
@@ -173,7 +174,7 @@ Do **not** point Path Variables to a sub-path of another Path Variable, as MPS w
 ##### Global Libraries
 **UI:** Entry in Settings Dialog
 
-Paths recursively scanned for [Modules](#_module) and [IDEA Plugins](#idea_plugin).
+Paths recursively scanned for [Modules](#_module).
 
 <small>More info: [Non-Project Sources](#non_project_sources), [Path Variables](#path_variables), [Project Libraries](#project_libraries)</small>
 
@@ -186,7 +187,7 @@ A packaged set of contributions to the [IntelliJ IDEA Platform](http://www.jetbr
 Contained in one of the following places:
 
 * `${mps_home}/plugins`
-* `«GlobalSettingsDir»/plugins` ?
+* `«GlobalSettingsDir»/plugins`
 
 There are also other things called plugins, known as [MPS Plugins](#mps_plugin), bearing no relationship to IDEA Plugins. 
 However, MPS Plugins can be packaged into IDEA Plugins, just as any other content of MPS.
@@ -205,7 +206,7 @@ Settings applied to one project. Stored in `${project}/.mps/`.
 ##### Project Libraries
 **UI:** Entry in Settings Dialog
 
-Paths recursively scanned for [Modules](#_module) and [IDEA Plugins](#idea_plugin).
+Paths recursively scanned for [Modules](#_module).
 
 <small>More info: [Non-Project Sources](#non_project_sources), [Path Variables](#path_variables), [Global Libraries](#global_libraries)</small>
 
@@ -213,7 +214,7 @@ Paths recursively scanned for [Modules](#_module) and [IDEA Plugins](#idea_plugi
 ### Modules Pool
 **UI:** Second root entry in Logical View
 
-All content known to MPS is contained in its *Modules Pool*. This Modules Pool is shared between all windows of the same MPS installation. In MPS 3.2, every window should have its independent Modules Pool.
+All content known to MPS is contained in its *Modules Pool*. This Modules Pool is shared between all windows of the same MPS installation. In some future MPS version, every window should have its independent Modules Pool.
 
 If a Module is contained more than once in the Modules Pool (eg. present both in the current Project and in a Global Library), the behavior is undefined (ie. will mess up badly, don't do this).
 
@@ -239,7 +240,7 @@ Modules can be nested in folders. These folders are stored in the project, ie. t
 
 <a name="_module"></a>
 ### Module
-Container for Something[^1] with defined relations to other Modules.
+Unit of deployment and dependency for Something[^1] with defined relations to other Modules.
 
 [^1]: "Something" denotes anything that can be contained in a Module.
 
@@ -410,7 +411,9 @@ See below for a discussion of the [meaning of Language Used](#used_language).
 Settings concerning Java compilation of this Module.
 
 * **Solution Kind**  
-	Whether and when this Module should be loaded automatically.
+	Whether Java classes of Module (compilation results) should be available
+	for ClassLoading. Such modules can contain MPS plugins in order to be notified
+	about module ClassLoading initialization and de-initialization.
 	
 	If a Module is loaded automatically, it's scanned for [MPS plugins](#mps_plugin)
 	to be started at their defined event.
@@ -422,7 +425,9 @@ Settings concerning Java compilation of this Module.
 		Module will be loaded automatically.
 		
 		The Module should not contain any references to the MPS editor, MPS UI,
-		or MPS platform, as it's started before these are available.
+		or MPS platform. Such module is intended to be compiled without MPS editor classes
+		available in the classpath. On MPS startup time, editor classes can be
+		unavailable within the classpath of such module.
 		
 		We currently don't know about any use case for this Solution Kind.
 	
@@ -446,7 +451,7 @@ Settings concerning Java compilation of this Module.
 	Paths containing Java source files to be compiled by MPS.
 	
 	The Path also needs to be added to [java_source_stubs](#java_source_stub)
-	in order to be available within MPS.
+	in order to be available as MPS models containing BaseLanguage concepts representing the content.
 
 * <a name="java_class_path"></a>**Libraries**  
 	Paths containing Java classes and other resources available on the
@@ -489,7 +494,11 @@ Settings for parent [IDEA Plugin](#idea_plugin) of this Module.
 Needs to be activated on the [Facets Module Settings](#facets_module_settings).
 
 * **Plugin ID**  
-	ID of the parent IDEA plugin.
+	ID of the parent IDEA plugin.  
+	
+	**parent** means, this solution will be packaged as a part of the specified IDEA plugin. As a result the parent ClassLoader for the ModuleClassLoader of the corresponding solution will be a ClassLoader of specified IDEA plugin, so all classes packaged as a part of corresponding plugin will be available within ModuleClassLoader of this solution.  
+
+	On the development time one can [run build script](*build_language) building complete IDEA plugin, deploy in into the current MPS instance using special Run configuration and continue developing a solution inside the current project. In this case actual solution content from the current project will be used. For more details see [MPS Documentation](https://confluence.jetbrains.com/display/MPSD32/Custom+Persistence+Cookbook), especially "Debugging the plugin" part.
 
 <small>More info: [Plugin Disambiguation](#plugin_disambiguation)</small>
 
@@ -735,8 +744,7 @@ Copy of [Module Runtime Language Settings](#runtime_language_settings).
 
 All jars included in any [Java Module Settings](#java_module_settings) need to be included somewhere in this section.
 
-TODO: What about .java files?
-
+.java files (from [Java Source Paths](#java_source_path)) need to be compiled as java sources inside corresponding build script and manually included into the resulting build layout: corresponding .class files should be jared, .java files should be places in corresponding location if they are referenced by java_source_stub model root.
 
 
 <a name=mps_plugin></a>
@@ -777,8 +785,7 @@ Non-Project Sources are
 * [Common](#common_module_settings) and [Java](#java_module_settings) Module Settings regarding Java classes and Java source files
 * [IDEA Plugins](#idea_plugin_module_settings) referenced by a Module
 
-These directories or Jar files are recursively scanned for `plugin.xml` (IDEA Plugins), `*.mpl` ([Languages](#_language)), `*.msd`([Solutions](#_solution)), and `*.devkit` ([DevKit](#_devkit)) files. If found, the corresponding content is added to the [Modules Pool](#modules_pool).
-
+These directories or Jar files are recursively scanned for `*.mpl` ([Languages](#_language)), `*.msd`([Solutions](#_solution)), and `*.devkit` ([DevKit](#_devkit)) files. If found, the corresponding content is added to the [Modules Pool](#modules_pool).
 
 
 ## Java Classpath vs. Relations
@@ -878,6 +885,8 @@ LanguageB (containing ConceptB) MUST extend LanguageA (containing ConceptA and C
 * LanguageB defines a **new Typesystem** for ConceptA
 * <a name="generating_concept_with_runtime_solution"></a>LanguageB defines a **Generator outputting** ConceptA **and** LanguageA **has a Runtime Solution**
 
+[AS]: Wrong (?): LanguageB **uses an Editor Component** defined in LanguageA
+
 LanguageB SHOULD NOT extend LanguageA (but needs a Default Scope Dependency) if
 
 * LanguageB defines a **new Intention** for ConceptA
@@ -947,7 +956,11 @@ Both a Used Language and the Language Structure Aspect implicitly allow accessin
 
 **[Accessories Models](#accessories_model)** are
 
-* implicitly loaded into the Java classpath and the Dependencies of any Model using this Language.
+* implicitly loaded into the Dependencies of any Model using this Language.  
+	
+	Accessory Models are not designed to keep any classes. This is "design-only" information. They should not affect Java class path anyhow. 
+	
+TODO: [AS]: I believe they should be added to the dependencies of the generator module automatically. (if they are saved inside the same language they are visible for generator)
 
 Neither Runtime Solutions nor Accessory Models constitute a Dependency from the Language to the referenced Solution or Model.
 
@@ -965,7 +978,6 @@ In contrast to Runtime Solutions, Utility Models are used *while* accessing a Be
 Accessory Models CAN use or reference the Language they're referred from.
 
 
-
 <a name="used_language"></a>
 ## Used Languages
 
@@ -980,6 +992,8 @@ We MUST add LanguageA (containing ConceptA) to ModuleB's and contained ModelB's 
 * ModelB **requires Typechecks** from LanguageA
 * ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
 * ModuleB is a Generator and **outputs instances** of ConceptA
+
+[AS]: not sure about: ModelB **uses Editors** from LanguageA by selecting an Editor Hint (but *not* if LanguageA only defines the Editor Hint)
 
 <small>More info: [Language Extends Scope](#extend_language)</small>
 
@@ -1152,6 +1166,8 @@ type `ClassA` inside `ModelA` inside `ModuleA`.
 * To `ModelC`, add Dependency to `ModelB`.  
 	Even if MPS complains about the Dependency being "out of scope", click ok.
 * MPS will automatically add a Dependency from `ModuleC` to `ModuleB`.
+
+[AS]: Not sure we should add the Export Flag to the Dependency on `ModuleA` here.
 
 <small>More info: [Dependencies](#_dependencies), [Export Flag](#re_export), [Module Dependencies](#module_dependencies), [Model Dependencies](#model_dependencies)</small>
 

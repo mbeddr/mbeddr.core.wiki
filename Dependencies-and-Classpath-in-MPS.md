@@ -490,8 +490,6 @@ Other settings for a Model.
 
 Abstracted [Apache Ant](https://ant.apache.org/) files used to build and package MPS Modules outside the IDE.
 
-[AS]: This is just an instance of concept from the corresponding language. Same as you can create classes inside BL models.. Why should we list it here?
-
 #### Use Plugins
 **UI:** Section within Build Model
 

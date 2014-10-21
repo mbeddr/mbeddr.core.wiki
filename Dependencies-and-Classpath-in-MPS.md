@@ -718,6 +718,8 @@ Both a Used Language and the Language Structure Aspect implicitly allow accessin
 
 * implicitly loaded into the Java classpath and the Dependencies of any Model using this Language.
 
+[AS]: Accessory Models are not designed to keep any classes. This is "design-only" information. They should not affect Java class path anyhow. I believe they should be added to the dependencies of the generator module automatically. (if they are saved inside the same language they are visible for generator)
+
 Neither Runtime Solutions nor Accessory Models constitute a Dependency from the Language to the referenced Solution or Model.
 
 

@@ -45,7 +45,7 @@ The build layout contains 3 files, one for each platform. Beside the platform sp
 
 
 ## Adding your own plugins
-Now you have a skeleton in which you can insert your plugins. The plugins reside in the ``plugins`` folder of the RCP. In this case it is easy because mbeddr already provides a complete package of its plugins. So I can directly include the contend of the zip file. To do so we need a dependency on the build solution that creates the mbeddr zip file. It is named ``com.mbeddr.allInOne``. Then we put the content of the ``plugins`` folder to the plugins folder of our RCP build. If you have such a zip file you can do the same. If you don't, you have to package you plugins manually (don't forget to include your dependencies, likes jars or other resources).
+Now you have a skeleton in which you can insert your plugins. The plugins reside in the ``plugins`` folder of the RCP. In this case it is easy because mbeddr already provides a complete package of its plugins. So I can directly include the contents of the zip file. To do so we need a dependency on the build solution that creates the mbeddr zip file. It is named ``com.mbeddr.allInOne``. Then we put the content of the ``plugins`` folder to the plugins folder of our RCP build. If you have such a zip file you can do the same. If you don't, you have to package you plugins manually (don't forget to include your dependencies, likes jars or other resources).
 The RCP Layout should looks like this: 
 
 ![mbeddr plugins](mbeddr_plugins.png "mbeddr plugins")

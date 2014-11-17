@@ -5,7 +5,7 @@ This how-to explains how to package your languages into a custom MPS packaging t
 ## Terminology
 
 #### MPS Distribution
-Is the generic MPS distribution that can be download from jetbrains [here](https://www.jetbrains.com/mps/download/) it is important to use this distribution and not a platform specific one. Only this distribution contains all the necessary files to create RCP.
+Is the generic MPS distribution that can be download from jetbrains [here](https://www.jetbrains.com/mps/download/#generic) it is important to use this distribution and not a platform specific one. Only this distribution contains all the necessary files to create RCP.
 
 #### Build solution
 A solution primarily used for building plugins and languages. There is nothing special about it in MPS. Its more a convention that it is only used for build languages and plugins.

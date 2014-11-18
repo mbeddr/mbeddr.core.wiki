@@ -109,7 +109,7 @@ The channel chosen from the update.xml.
 
 ## Custom file locations
 
-Once you have your custom RCP build of MPS you will notice that it will still inference with a normal MPS. For instance plugins, settings and cache are stored in the same location as for a normal MPS.  You can control the location of these with a idea.properties files which has to be placed in the `bin` directory of your RCP. A sample file might look like this:
+Once you have your custom RCP build of MPS you will notice that it will still interfere with a normal MPS installation. For instance plugins, settings and cache are stored in the same location as for a normal MPS.  You can control the location of these with an idea.properties file which has to be placed in the `bin` directory of your RCP. A sample file might look like this:
 
 ```INI
 #---------------------------------------------------------------------

@@ -22,7 +22,7 @@ In our development process we make heavy use of branches. A branch should be use
 Ideally no commits happen directly to master and every commit is evaluated on a feature branch. 
 
 ### Merging
-Once your work is done it needs to be integrated into the master branch. Because your feature branch most likely has diverted from master this would normally end up with a merge commit from the master branch. We have learned the hard way that this clutters git history quite a lot. We also don't want all the intermediate commits of the branch to end up in master. The suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
+Once your work is done it needs to be integrated into the master branch. Because your feature branch most likely has diverted from master this would normally end up with a merge commit on the master branch. We have learned the hard way that this clutters git history quite a lot. We also don't want all the intermediate commits of the branch to end up in master. The suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
 
 #### Example 1
 Here a simple example.

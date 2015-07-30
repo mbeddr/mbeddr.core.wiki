@@ -33,7 +33,7 @@ The following starting point in the repository:
 * 5cee848        initial commit
 ```
  
-No we create a new branch called `feature/my-awesome-stuff` and do some commits on it. While we were working on our branch someone did some work in the master branch too. And we would end up with a merge:
+Now we create a new branch called `feature/my-awesome-stuff` and do some commits on it. While we work on our branch someone else commited changes in the master branch. So, we would end up with a merge:
 
 ```
 * 3c36424        (HEAD -> master) fixed some super important issue
@@ -44,7 +44,7 @@ No we create a new branch called `feature/my-awesome-stuff` and do some commits 
 * 5cee848        initial commit
 ```
 
-What we now want to is two things. Squash our commits and prevent a merge from happening. What we do is run `git rebase -i origin/master` on our branch. Make sure your local history is up to date by running `git fetch` before! Then git will ask us what to do with our commits:
+In order to get our commits into master, we rebase squash our commits and this way prevent a merge from happening. This is achieved with the following git command on our branch: `git rebase -i origin/master`. But, please make sure your local history is up to date by running `git fetch` before! Next, git will ask us how to proceed with our commits:
 
 ```
 pick cca995e did some stuff

@@ -1,0 +1,82 @@
+# Development Guide
+
+This document describes they way how development in mbeddr happens. And gives some information about contributing.
+
+## Commit messages
+
+Sample commit message:
+```
+1215: Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+Vivamus commodo auctor maximus. Vestibulum quam arcu, eleifend
+vitae lectus malesuada, tincidunt.
+```
+
+The commit message should always mention a issue at first. If is is a minor fix you can omit the issue and simply mention the subsystem of mbeddr first. For instance `mpsutil:`, `core:` or `ext:`. 
+Afterwards a short commit message follows. If you reference an issue this is most probably the issue title. If there is not issue make it a **short** (not longer than 80 chars) description of the fix.
+Then comes an optional longer commit message mentioning other relevant informations of the commit. It might mention that tests where added or why the fix was necessary maybe there are special condition when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
+
+## Branches
+In our development process we make heavy use of branches. A branch should be used if a task takes more than one commit. We have to types of branches: `feature` and `refactor`. As the name suggests `feature` should be used for new features and `refactor` for fixes or refactorings. We distinguish them by prefix. So a feature branch would be named like `feature/my-awesome-stuff` and a refactoring branch `refactor/my-important-fix`. Those branches should be short living (a couple of days) to reduce the risk of diverting to far from master and causing huge afford to merge.
+Ideally no commits happen directly to master and every commit is evaluated on a feature branch. 
+
+### Merging
+Once your work is done it needs to be integrated into the master branch. Because your feature branch most likely has diverted from master this would normally end up with a merge commit when you simply run `git merge feature/my-awesome-stuff` from the master branch. We have learned the hard way that this clutters git history quite a lot. We also don't want all the intermediate commits of the branch to end up in master. The suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
+
+#### Example 1
+Here a simple example.
+
+The following starting point in the repository:
+```
+* 1ed51e3        (HEAD -> master) added another file
+* 5cee848        initial commit
+```
+ 
+No we create a new branch called `feature/my-awesome-stuff` and do some commits on it. While we were working on our branch someone did some work in the master branch too. And we would end up with a merge:
+
+```
+* 3c36424        (HEAD -> master) fixed some super important issue
+| * 66beba4      (feature/my-awesome-stuff) more work on my awesome feature
+| * cca995e      did some stuff
+|/
+* 1ed51e3        added another file
+* 5cee848        initial commit
+```
+
+What we now want to is two things. Squash our commits and prevent a merge from happening. What we do is run `git rebase -i origin/master` on our branch. Make sure your local history is up to date by running `git fetch` before! Then git will ask us what to do with our commits:
+
+```
+pick cca995e did some stuff
+pick 66beba4 more work on my awesome feature
+```
+
+What we want to do is squash both commits into one while rebasing so we tell git to do so:
+
+```
+pick cca995e did some stuff
+squash 66beba4 more work on my awesome feature
+```
+
+After we did this, git will ask us for a commit message. For the new commit. The default message it offers is simple a concatenation of all the commits messages from the commits to squash. You want to make the new commit message fit the pattern above. 
+
+After the rebase the git history looks like this:
+```
+* afc0fb5        (HEAD -> feature/my-awesome-stuff)  42: super awesome feature
+* 3c36424        (master) fixed some super important issue
+* 1ed51e3        added another file
+* 5cee848        initial commit
+```
+
+So we still have to branches. Now its time to merge them! Change your git branch to master. Make sure you have pulled from the remote and your branch is up to date! Now run `git merge --ff-only feature/my-awesome-stuff` the `--ff-only` is important to force git to not merge if it would produce a merge commit.
+
+Now git history looks like this:
+
+```
+* afc0fb5        (HEAD -> master, feature/my-awesome-stuff)  42: super awesome feature
+* 3c36424        fixed some super important issue
+* 1ed51e3        added another file
+* 5cee848        initial commit
+```
+
+You haven't created a merge commit and all your work on the feature will appear as a single commit in the git history. You are good to go to push back to the repo. But wait, what if somebody has changes things in the meantime on remote, wouldn't the pull create a new merge? Yes it would! Therefor **don't** use a plain `git pull` but use `git pull --rebase` in case you are pulling from the repo into your local master branch. This way git will not produce a new merge commit but rebase your local changes on top of the remote changes.

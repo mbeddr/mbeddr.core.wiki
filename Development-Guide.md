@@ -28,7 +28,7 @@ We have to types of branches: `feature` and `refactor`. First should be used for
 ### Merging
 Once your work is done it needs to be integrated into the master branch. Because your branch most likely  diverted from master, merging it into master would normally end up with a merge commit on the master branch. We have learned the hard way that merging clutters git history and makes all intermediate commits of the branch end up in master. To prevent this, our suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
 
-#### Example
+## Example
 
 This example shows you how to integrate your branch into the master branch by using **rebase** instead of **merge**.
 

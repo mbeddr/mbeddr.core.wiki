@@ -66,7 +66,7 @@ squash 66beba4 more work on my awesome feature
 After we did this, git will ask us to enter a message for the new commit. The default message it offers is simple a concatenation of all the commits messages from the commits to squash. However, you want to make the new commit message fit the pattern described in 
 [Commit Messages](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide#commit-messages).
 
-After the rebase the git history looks like this:
+After rebasing our git history looks like this:
 ```
 * afc0fb5        (HEAD -> feature/my-awesome-stuff)  42: super awesome feature
 * 3c36424        (master) fixed some super important issue
@@ -74,7 +74,7 @@ After the rebase the git history looks like this:
 * 5cee848        initial commit
 ```
 
-So we still have to branches. Now its time to merge them! Change your git branch to master. Make sure you have pulled from the remote and your branch is up to date! Now run `git merge --ff-only feature/my-awesome-stuff` the `--ff-only` is important to force git to not merge if it would produce a merge commit.
+We still have to branches, now its time to merge them! Change your git branch to master. Make sure you have pulled from the remote and your branch is up to date! Now run `git merge --ff-only feature/my-awesome-stuff` the `--ff-only` is important to force git to not merge if it would produce a merge commit.
 
 Now git history looks like this:
 
@@ -85,4 +85,4 @@ Now git history looks like this:
 * 5cee848        initial commit
 ```
 
-You haven't created a merge commit and all your work on the feature will appear as a single commit in the git history. You are good to go to push back to the repo. But wait, what if somebody has changes things in the meantime on remote, wouldn't the pull create a new merge? Yes it would! Therefor **don't** use a plain `git pull` but use `git pull --rebase` in case you are pulling from the repo into your local master branch. This way git will not produce a new merge commit but rebase your local changes on top of the remote changes.
+We have not created a merge commit and all commits from our branch appear as a single commit in the git history. You are good to go to push back to the repo. But wait, what if somebody has changes things in the meantime on remote, wouldn't the pull create a new merge? Yes it would! Therefor **don't** use a plain `git pull` but use `git pull --rebase` in case you are pulling from the repo into your local master branch. This way git will not produce a new merge commit but rebase your local changes on top of the remote changes.

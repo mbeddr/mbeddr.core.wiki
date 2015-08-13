@@ -21,8 +21,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 The optional paragraph at the end of your commit message contains further information about the change: tests where added or why the fix was necessary maybe there are special condition when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
 
 ## Branches
-In our development process we make heavy use of branches. A branch should be used if a task takes more than one commit. We have to types of branches: `feature` and `refactor`. As the name suggests `feature` should be used for new features and `refactor` for fixes or refactorings. We distinguish them by prefix. So a feature branch would be named like `feature/my-awesome-stuff` and a refactoring branch `refactor/my-important-fix`. Those branches should be short living (a couple of days) to reduce the risk of diverting to far from master and causing huge afford to merge.
-Ideally no commits happen directly to master and every commit is evaluated on a feature branch. 
+In our development process we make heavy use of branches. You should commit your changes on a branch, if your task requires more than one commit.
+
+We have to types of branches: `feature` and `refactor`. First should be used for new features, second for bug fixes or code refactorings. They are  distinguished by prefix: a feature branch **my-awesome-stuff** would be named `feature/my-awesome-stuff` or `refactor/my-awesome-stuff`, if it is a refactoring branch. Both kind of branches should be short living (a couple of days) to reduce the risk of diverting to far from master and causing huge afford to merge. Ideally, no commits happen directly to master and every commit is first of all evaluated on a feature/refactoring branch. 
 
 ### Merging
 Once your work is done it needs to be integrated into the master branch. Because your feature branch most likely has diverted from master this would normally end up with a merge commit on the master branch. We have learned the hard way that this clutters git history quite a lot. We also don't want all the intermediate commits of the branch to end up in master. The suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 

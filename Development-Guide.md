@@ -32,13 +32,13 @@ Once your work is done it needs to be integrated into the master branch. Because
 
 This example shows you how to integrate your branch into the master branch by using **rebase** instead of **merge**.
 
-The following starting point in the repository:
+Below you can see our starting point in the repository:
 ```
 * 1ed51e3        (HEAD -> master) added another file
 * 5cee848        initial commit
 ```
  
-Now we create a new branch called `feature/my-awesome-stuff` and do some commits on it. While we work on our branch someone else commited changes in the master branch. So, we would end up with a merge:
+Now we create our new feature branch named `feature/my-awesome-stuff` and commit some changes on it. While we worked on our branch someone else commited changes into the master branch. Hence, for integrating our changed into master we would end up with a merge:
 
 ```
 * 3c36424        (HEAD -> master) fixed some super important issue
@@ -49,21 +49,22 @@ Now we create a new branch called `feature/my-awesome-stuff` and do some commits
 * 5cee848        initial commit
 ```
 
-In order to get our commits into master, we rebase squash our commits and this way prevent a merge from happening. This is achieved with the following git command on our branch: `git rebase -i origin/master`. But, please make sure your local history is up to date by running `git fetch` before! Next, git will ask us how to proceed with our commits:
+In order to get our commits into master, we first all make sure our local history is up to date by running `git fetch`. Next, we rebase our commits and this way prevent a merge from happening. This is achieved with the following git command on our branch: `git rebase -i origin/master`. Git will now ask us how to proceed with our commits:
 
 ```
 pick cca995e did some stuff
 pick 66beba4 more work on my awesome feature
 ```
 
-What we want to do is squash both commits into one while rebasing so we tell git to do so:
+We now squash both commits into a single commit while rebasing:
 
 ```
 pick cca995e did some stuff
 squash 66beba4 more work on my awesome feature
 ```
 
-After we did this, git will ask us for a commit message. For the new commit. The default message it offers is simple a concatenation of all the commits messages from the commits to squash. You want to make the new commit message fit the pattern above. 
+After we did this, git will ask us to enter a message for the new commit. The default message it offers is simple a concatenation of all the commits messages from the commits to squash. However, you want to make the new commit message fit the pattern described in 
+[Commit Messages](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide#commit-messages).
 
 After the rebase the git history looks like this:
 ```

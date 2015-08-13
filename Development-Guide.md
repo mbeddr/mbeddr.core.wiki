@@ -26,10 +26,11 @@ In our development process we make heavy use of branches. You should commit your
 We have to types of branches: `feature` and `refactor`. First should be used for new features, second for bug fixes or code refactorings. They are  distinguished by prefix: a feature branch **my-awesome-stuff** would be named `feature/my-awesome-stuff` or `refactor/my-awesome-stuff`, if it is a refactoring branch. Both kind of branches should be short living (a couple of days) to reduce the risk of diverting to far from master and causing huge afford to merge. Ideally, no commits happen directly to master and every commit is first of all evaluated on a feature/refactoring branch. 
 
 ### Merging
-Once your work is done it needs to be integrated into the master branch. Because your feature branch most likely has diverted from master this would normally end up with a merge commit on the master branch. We have learned the hard way that this clutters git history quite a lot. We also don't want all the intermediate commits of the branch to end up in master. The suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
+Once your work is done it needs to be integrated into the master branch. Because your branch most likely  diverted from master, merging it into master would normally end up with a merge commit on the master branch. We have learned the hard way that merging clutters git history and makes all intermediate commits of the branch end up in master. To prevent this, our suggested workflow is to rebase your branch onto master and thereby squash all your commits into a single one. 
 
-#### Example 1
-Here a simple example.
+#### Example
+
+This example shows you how to integrate your branch into the master branch by using **rebase** instead of **merge**.
 
 The following starting point in the repository:
 ```

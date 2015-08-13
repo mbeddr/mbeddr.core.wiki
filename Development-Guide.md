@@ -1,21 +1,24 @@
 # Development Guide
 
-This document describes they way how development in mbeddr happens. And gives some information about contributing.
+This document describes how we use git in the mbeddr project for contributing changes.
 
 ## Commit messages
 
-Sample commit message:
+In case you commit a major change that relates to a GitHub issue, then your commit message should always start with the issue title, followed by a **short** optional paragraph (not longer than 80 chars) describing the change:
 ```
-1215: Lorem ipsum dolor sit amet.
+ClassCastException on FilteringActionManager #1207
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-Vivamus commodo auctor maximus. Vestibulum quam arcu, eleifend
-vitae lectus malesuada, tincidunt.
 ```
 
-The commit message should always mention a issue at first. If is is a minor fix you can omit the issue and simply mention the subsystem of mbeddr first. For instance `mpsutil:`, `core:` or `ext:`. 
-Afterwards a short commit message follows. If you reference an issue this is most probably the issue title. If there is not issue make it a **short** (not longer than 80 chars) description of the fix.
-Then comes an optional longer commit message mentioning other relevant informations of the commit. It might mention that tests where added or why the fix was necessary maybe there are special condition when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
+In contrast, if your commit is just a minor fix, then you simply mention the modified mbeddr subsystem (e.g., `mpsutil:`, `core:` or `ext:`) and provide a short description, followed by a **short** optional paragraph (not longer than 80 chars) describing the change: 
+```
+core,ext: Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+```
+
+The optional paragraph at the end of your commit message contains further information about the change: tests where added or why the fix was necessary maybe there are special condition when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
 
 ## Branches
 In our development process we make heavy use of branches. A branch should be used if a task takes more than one commit. We have to types of branches: `feature` and `refactor`. As the name suggests `feature` should be used for new features and `refactor` for fixes or refactorings. We distinguish them by prefix. So a feature branch would be named like `feature/my-awesome-stuff` and a refactoring branch `refactor/my-important-fix`. Those branches should be short living (a couple of days) to reduce the risk of diverting to far from master and causing huge afford to merge.

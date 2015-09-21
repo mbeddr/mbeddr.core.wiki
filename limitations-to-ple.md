@@ -13,4 +13,3 @@ In additions to elements with a cardinality of 1 there are other items that can'
 - variable   initializers
 - expressions in array/user defined type initializers
 - Arguments of function macros (global function declarations)
-- 

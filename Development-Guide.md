@@ -18,7 +18,7 @@ core,ext: Lorem ipsum dolor sit amet.
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
 ```
 
-The optional paragraph at the end of your commit message contains further information about the change: tests where added or why the fix was necessary maybe there are special condition when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
+The optional paragraph at the end of your commit message contains further information about the change: tests were added or describe why the fix was necessary, maybe there are special conditions when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
 
 ## Branches
 In our development process we make heavy use of branches. You should commit your changes on a branch, if your task requires more than one commit.

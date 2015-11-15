@@ -96,7 +96,7 @@ This way, we can easily discriminate between "real" code below namespace `com.mb
 By following this scheme, we can easily build productive code in the UI by building everything below `com.mbeddr` in the Modules Pool, and be assured not to be interfered by test, demo, or playground code.
 
 ### Project Structure
-All languages, solutions, tests, demos, and playgrounds of one feature should be placed below a common folder bearing the name of the feature. An exception might be build models.
+All languages, solutions, tests, demos, and playgrounds of one feature should be placed below a common virtual folder bearing the name of the feature. An exception might be build models.
 
 This allows us to quickly access all artifacts constituting one feature.
 

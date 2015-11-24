@@ -114,17 +114,17 @@ ${PROJECT_HOME}/
 
 ### Build Script Setup
 
-In mbeddr we have different build scripts. They are used on our local machines for building our languages and on the build server for various build-related tasks, such as testing or packaging. This documentation guides you in following the mbeddr standards for setting up your BuildProject and integrating it into mbeddr's build infrastructure.
+In mbeddr we have different build scripts. They are used on our local machines for building our languages and on the build server for various build-related tasks, such as testing or packaging. This documentation guides you in following the mbeddr standards for setting up your `BuildProject` and integrating it into mbeddr's build infrastructure.
 
 #### Required BuildFolderMacros 
 
-In your `BuildProject` (the build script's model representation in MPS) you first of all need a `BuildFolderMacro` (a "folder") named `mps.home` (see code snippet below). If you want to run the generated ant script in your MPS, then you should specify the location of your MPS installation in a relative way, otherwise you don't need a path for `mps.home`. At script execution time, we will redefine `mps.home`, to point to the folder where your MPS installation is located at. 
+In your `BuildProject` (the build script's model representation in MPS) you first of all need a `BuildFolderMacro` (a _folder_) named "mps.home" (see code snippet below). If you want to run the generated ant script in your MPS, then you should specify the location of your MPS installation in a relative way, otherwise you don't need a path for `mps.home`. At script execution time, we will redefine `mps.home`, to point to the folder where your MPS installation is located at. 
 
 ```
-folder mps.home = 
+folder mps.home = <no defaultPath>
 ```
 
-Next, you need a `BuildFolderMacro` named artifacts.root that does not require a path (see snippet below). When executing the ant script, generated  from your `BuildProject`, we define this macro from outside to point to the folder where all of your plugin dependencies (e.g., mbeddr.platform) are located.
+Next, you need a `BuildFolderMacro` named "artifacts.root" that does not require a path (see snippet below). When executing the ant script, generated  from your `BuildProject`, we define this macro from outside to point to the folder where all of your plugin dependencies (e.g., mbeddr.platform) are located.
 
 ```
 folder artifacts.root = <no defaultPath>
@@ -137,17 +137,17 @@ folder sl-all.artifacts = $artifacts.root/mps-sl-all
 folder platform.artifacts = $artifacts.root/com.mbeddr.platform
 ```
 
-#### Special Setup for Type System Tests
+#### Type System Tests
 
-In case you want to build type system tests that require a specific path macro (e.g., for specifying the project location inside your `TestInfo`), then you have to create a BuildFolderMacro for this path macro. The name of this `BuildFolderMacro` should start with "mps.macro.", followed by the name of the respective path macro. In the example below, we specify a path macro "mps.macro.mbeddr.github.core.home" that represents a path variable "mbeddr.github.core.home" and points to the relative path location specified in another macro "mbeddr.github.core.home".
+In case you want to build type system tests that require a specific Path Macro (e.g., for specifying the project location inside your `TestInfo`), then you must create a 'BuildFolderMacro' for this Path Macro. The name of this `BuildFolderMacro` should start with "mps.macro.", followed by the name of the respective Path Macro. In the example below, we instruct MPS via "mps.macro.mbeddr.github.core.home" to create a Path Macro "mbeddr.github.core.home"that points to the relative path location specified in the other `BuildFolderMacro` "mbeddr.github.core.home".
 
 ```
 folder mps.macro.mbeddr.github.core.home = $mbeddr.github.core.home
 ```
 
-Further, solutions containing type system tests need to be marked as "content: (with sources and tests) ". To achieve this, please perform the following steps: (1) Inside your `BuildProject` move your cursor to the solution that contains your type system tests. (2) open the inspector. (3) Inside the Inspector select the node "sources", open the context menu and select "sources and tests" from it.
+Further, solutions containing type system tests need to be marked as 'content: (with sources and tests) '. To achieve this, please perform the following steps: (1) Inside your `BuildProject` move your cursor to the solution that contains your type system tests. (2) open the inspector. (3) Inside the Inspector select the node 'sources', open the context menu and select 'sources and tests' from it.
 
-Next, in order to get your tests executed, you first of all need to add the `module-tests` plugin to your "use plugins:" section (on top of your `BuildProject`). In case you cannot select "module-tests" from the context menu, please first of all import it from jetbrains.mps.build.mps.tests.accessories (pressing `CTRL+R` opens the import dialog). Finally, create a BuildMpsLayout_TestModules (a test configuration) at bottom of your `BuildProject` and list there all solutions that contain type system tests to be executed.
+Next, in order to get your tests executed, you first of all need to add the `module-tests` plugin to your *use plugins:' section (on top of your `BuildProject`). In case you cannot add the node 'module-tests' to this section, please first of all import it from jetbrains.mps.build.mps.tests.accessories (pressing `CTRL+R` opens the import dialog). Finally, create a 'BuildMpsLayout_TestModules' (a _test configuration_) at bottom of your `BuildProject` and list there all solutions that contain type system tests to be executed.
 
 #### Configurations for Generator and Compiler
 
@@ -172,16 +172,16 @@ java options <project default>
   copy resources false 
 ```
 
-### Build Script Genreration
+### Build Script Generation
 
-At this time, you have a `BuildProject` with all required `BuildFolderMacros` and `Configurations` in it (see section above). Further, you are able to generate the respective ant script from it: generating the ant script from it should not fail. Due to versioning-related reasons, we do not check-in generated ant scripts, but use a special script for build script generation, which is executed as a first build step. You have to make sure code generation does not fail on your machine, otherwise it will fail on the build server as well. 
-The `BuildProject` for the build script generation is named com.mbeddr.allScripts.build, located in mbeddr.core/code/languages/com.mbeddr.build/solutions/com.mbeddr.allScripts. In case you created your `BuildProject` inside a build solution which is already listed in com.mbeddr.allScripts.build, then it will be generated on the server - no further work is necessary. Otherwise, please add your build solution to this `BuildProject` according to the other build solutions.
+At this time, you have a `BuildProject` with all required `BuildFolderMacros` and `Configurations` in it (see section above). Further, you are able to generate the respective ant script from it: generating the ant script within MPS should not fail. Due to versioning-related reasons, we do not check-in generated ant scripts, but use a special script for build script generation, which is executed as a first build step. You have to make sure code generation does not fail on your machine, otherwise it will fail on the build server as well. 
+The `BuildProject` for the build script generation is named "com.mbeddr.allScripts.build", located in 'mbeddr.core/code/languages/com.mbeddr.build/solutions/com.mbeddr.allScripts'. In case you created your `BuildProject` inside a build solution already listed in "com.mbeddr.allScripts.build", then build script generation is already enabled and no further work is necessary. Otherwise, please add your build solution to this `BuildProject` according to the other already contained build solutions.
 
 ### Build Server Integration
 
-To make sure the build server executes your script, you have to add it to our global build.xml, located in mbeddr.core/code/languages. We do this in three steps: first of all create a bunch of properties that specify the name of the generated ant script and where it is located. Next, create a new target that invokes our ant script and finally add an ant call to our target either in the target run-tests or in build-languages - this depends on the kind of script you have written.
+To make sure the build server executes your script, you have to add it to our global 'build.xml', located in 'mbeddr.core/code/languages'. We do this in three steps: first of all create a bunch of properties that specify the name of the generated ant script and where it is located. Next, create a new target that invokes our ant script and finally call this target either from run-tests or in build-languages - this depends on the kind of script you have written.
 
-We start by creating the required ant properties. In the code snippet below you can see that for an example `BuildProject` "com.mbeddr.misc": the first property <name>.build-file.location points to the file system location where com.mbeddr.allScripts.build will generate your ant script to. The path is prefixed with "${mbeddr.scripts.base-path}" (the base path for all generated scripts), followed by the name of your `BuildProject` (a folder to which the ant script will be generated). Next, the second property <name>.build-file.name holds the name of the generated ant script.
+We start by creating the required ant properties. In the code snippet below you can see them for our example `BuildProject` "com.mbeddr.misc": the first property '<name>.build-file.location' points to the file system location where "com.mbeddr.allScripts.build" will generate your ant script to. The path is prefixed with "${mbeddr.scripts.base-path}" (the base path for all generated scripts), followed by the name of your `BuildProject` (a folder to which the ant script will be generated). Next, the second property '<name>.build-file.name' holds the name of the generated ant script.
 
 ```
 <!-- mbeddr.misc -->
@@ -189,7 +189,7 @@ We start by creating the required ant properties. In the code snippet below you 
 <property name="com.mbeddr.misc.build-file.name" value="build.xml" /> 
 ```
 
-After creating the properties, we now setup an ant target that invokes the ant script generated from your `BuildProject`. The ant target's name should start with "build-" in case your script builds languages, otherwise with "test-". In the code snippet below you can see how we would setup the target for our example language-building build script com.mbeddr.misc: "antfile" retrieves the name of the generated ant script from our previously defined property "com.mbeddr.misc.build-file.name" and "dir" uses the other property for getting the file system location. We call two targets on this script: "generate-code.task" triggers code generation and "build-plugin.task" packages a plugin from the generated code. In case your script is used for executing tests, please add an additional antcall invoking the target "${run-tests.task}", which executes the tests.
+After creating the properties, we now setup an ant target that invokes the ant script generated from your `BuildProject`. The ant target's name should start with "build-" in case your script builds languages, otherwise with "test-". In the code snippet below you can see how we would setup the target for our example language-building build script "com.mbeddr.misc": 'antfile' retrieves the name of the generated ant script from our previously defined property "com.mbeddr.misc.build-file.name" and 'dir' uses the other property for getting the file system location. We call two targets on this script: 'generate-code.task' triggers code generation and 'build-plugin.task' packages a plugin from the generated code. In case your script is used for executing tests, please add an additional antcall invoking the target '${run-tests.task}', which executes the tests.
 
 ```
 <target name="build-misc">
@@ -198,7 +198,7 @@ After creating the properties, we now setup an ant target that invokes the ant s
 </target>
 ```
 
-Finally, we invoke our newly created target either from "build-languages" or "build-and-run-tests" - the actual decision depends on wether your build script builds a language or executes tests. Further, you have to make sure your script is invoked after your dependencies have been built. The languages built by our example build script com.mbeddr.misc depend on mbeddr. Hence, we invoke our newly created ant target after "build-platform-and-mbeddr" has been built (see code snippet below).
+Finally, we have to make sure our script/target is invoked. This is achieved by calling it from one of mbeddr's main targets 'build-languages' or 'build-and-run-tests'. The actual decision from where to call it depends on wether your build script builds a language or executes tests. Further, you have to make sure your script is invoked after your dependencies have been built. The languages built by our example build script "com.mbeddr.misc" depend on mbeddr. Hence, we invoke our newly created ant target after "build-platform-and-mbeddr" has been built (see code snippet below).
 
 ```	
 <target name="build-languages" >
@@ -208,4 +208,4 @@ Finally, we invoke our newly created target either from "build-languages" or "bu
 </target> 	
 ```
 
-Your build script will now be invoked locally when executing mbeddr's buildLanguages.sh and on the build server as well.
+After adding in 'build-languages' or 'build-and-run-tests' an antcall to your target, it will be invoked locally when executing mbeddr's buildLanguages.sh and on the build server as well.

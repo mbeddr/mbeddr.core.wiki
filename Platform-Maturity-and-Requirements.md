@@ -1,4 +1,4 @@
-** All of this document is only a proposal yet **
+**All of this document is only a proposal yet**
 
 # Maturity
 We distinguish the following levels of maturity in mbeddr Platform:

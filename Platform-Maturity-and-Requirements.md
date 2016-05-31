@@ -7,19 +7,35 @@ We distinguish the following levels of maturity in mbeddr Platform:
  * Meets the Requirements below
  * Will be maintained
  * Will stay stable
+   * No incompatible changes
+   * Or, (preferably automated) migration path
  * Can be expected to "just work"
 
 ## Staging
  * Not yet as mature as Stable
  * Aims to get there
  * Won't stay in Staging forever -- either develops to be Stable or drops out
+ * Maximum time in Staging: 3 months
+
+## Rest (only during transition, see below)
+ * Everything required in the platform for historic reasons, but not meeting the criteria above
+ * Will be removed after transition if not matured
 
 # Requirements
 
 ## Code quality
- * No log output
+ * No log or other unintentional output
  * All dependencies met, no unnecessary dependencies
- * Only unavoidable (i. e. false positive) errors / warnings / infos in model check
+ * Only unavoidable (i. e. false positive) errors / warnings / infos in model check (including languages, solutions, tests, documentation, examples, generators)
+
+## Build / Deployment
+ * Code, tests, documentation, and examples are added to the appropriate automated builds
+ * Works when used from or available in
+   * source model
+   * project library
+   * application library
+   * IDEA plugin
+   * IDEA plugin with stripped models
 
 ## Tests
  * If all tests are green we need to be sure it works
@@ -31,3 +47,24 @@ We distinguish the following levels of maturity in mbeddr Platform:
 
 ## Organization
  * At least two people know and understand the implementation
+ * Used in at least two contexts (Consulting, Project, Product)
+ * Adheres to [Development Guide](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide)
+
+# Transitional Requirements
+In order to move from "big collection of interesting parts of unknown maturity" to the state described above, we introduce transitional requirements. Stable Platform elements should strive to meet complete Requirements, but are sufficient to meet Transitional Requirements up until 2017-06-30. Platform elements not meeting complete Requirements after this date will be considered Staging.
+
+## Code quality
+ * No log or other unintentional output
+ * All dependencies met, no unnecessary dependencies
+ * Only unavoidable (i. e. false positive) errors / warnings / infos in model check on all models (including languages, solutions)
+
+## Build / Deployment
+ * Code, tests, documentation, and examples are added to the appropriate automated builds
+ * Works when used from or available in
+   * source model
+   * project library
+   * IDEA plugin
+
+## Organization
+ * Used in at least two contexts (Consulting, Project, Product)
+ * Adheres to [Development Guide](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide)

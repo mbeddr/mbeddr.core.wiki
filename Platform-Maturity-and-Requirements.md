@@ -13,13 +13,18 @@ We distinguish the following levels of maturity in mbeddr Platform:
  * Won't stay in Staging forever -- either develops to be Stable or drops out
 
 # Requirements
+
 ## Code quality
  * No log output
  * All dependencies met, no unneccessary dependencies
+
 ## Tests
  * If all tests are green we need to be sure it works
  * Maybe exception for UI-heavy stuff (hard to test)
+
 ## Documentation
+
 ## Examples
+
 ## Organization
  * At least two people know and understand the implementation

@@ -18,7 +18,8 @@ We distinguish the following levels of maturity in mbeddr Platform:
 
 ## Code quality
  * No log output
- * All dependencies met, no unneccessary dependencies
+ * All dependencies met, no unnecessary dependencies
+ * Only unavoidable (i. e. false positive) errors / warnings / infos in model check
 
 ## Tests
  * If all tests are green we need to be sure it works

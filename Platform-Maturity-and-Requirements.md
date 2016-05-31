@@ -1,10 +1,12 @@
 # Structure
 We distinguish the following levels of maturity in mbeddr Platform:
+
 ## Stable
  * Meets the Requirements below
  * Will be maintained
  * Will stay stable
  * Can be expected to "just work"
+
 ## Staging
  * Not yet as mature as Stable
  * Aims to get there

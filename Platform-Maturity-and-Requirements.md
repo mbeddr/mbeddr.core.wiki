@@ -1,4 +1,4 @@
-# Structure
+# Maturity
 We distinguish the following levels of maturity in mbeddr Platform:
 
 ## Stable

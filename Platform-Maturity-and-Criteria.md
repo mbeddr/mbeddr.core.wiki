@@ -4,7 +4,7 @@
 We distinguish the following levels of maturity in mbeddr Platform:
 
 ## Stable
- * Meets the Requirements below
+ * Meets the Criteria below
  * Will be maintained
  * Will stay stable
    * No incompatible changes
@@ -21,12 +21,13 @@ We distinguish the following levels of maturity in mbeddr Platform:
  * Everything required in the platform for historic reasons, but not meeting the criteria above
  * Will be removed after transition if not matured
 
-# Requirements
+# Criteria
 
 ## Code quality
  * No log or other unintentional output
  * All dependencies met, no unnecessary dependencies
  * Only unavoidable (i. e. false positive) errors / warnings / infos in model check (including languages, solutions, tests, documentation, examples, generators)
+ * No code duplication
 
 ## Build / Deployment
  * Code, tests, documentation, and examples are added to the appropriate automated builds
@@ -42,21 +43,23 @@ We distinguish the following levels of maturity in mbeddr Platform:
  * Maybe exception for UI-heavy stuff (hard to test)
 
 ## Documentation
+ * All user-facing features and options are documented, preferrably in mbeddr doc language and integrated with documentation aspect
 
 ## Examples
 
 ## Organization
  * At least two people know and understand the implementation
- * Used in at least two contexts (Consulting, Project, Product)
+ * Used in at least two Consultings, Projects, Products
  * Adheres to [Development Guide](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide)
 
-# Transitional Requirements
-In order to move from "big collection of interesting parts of unknown maturity" to the state described above, we introduce transitional requirements. Stable Platform elements should strive to meet complete Requirements, but are sufficient to meet Transitional Requirements up until 2017-06-30. Platform elements not meeting complete Requirements after this date will be considered Staging.
+# Transitional Criteria
+In order to move from "big collection of interesting parts of unknown maturity" to the state described above, we introduce Transitional Criteria. Stable Platform elements should strive to meet complete Criteria, but are sufficient to meet Transitional Criteria up until 2017-06-30. Platform elements not meeting complete Criteria after this date will be considered Staging.
 
 ## Code quality
  * No log or other unintentional output
  * All dependencies met, no unnecessary dependencies
  * Only unavoidable (i. e. false positive) errors / warnings / infos in model check on all models (including languages, solutions)
+ * No code duplication
 
 ## Build / Deployment
  * Code, tests, documentation, and examples are added to the appropriate automated builds
@@ -66,5 +69,5 @@ In order to move from "big collection of interesting parts of unknown maturity" 
    * IDEA plugin
 
 ## Organization
- * Used in at least two contexts (Consulting, Project, Product)
+ * Used in at least two Consultings, Projects, Products
  * Adheres to [Development Guide](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide)

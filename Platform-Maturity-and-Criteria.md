@@ -28,6 +28,7 @@ We distinguish the following levels of maturity in mbeddr Platform:
  * All dependencies met, no unnecessary dependencies
  * Only unavoidable (i. e. false positive) errors / warnings / infos in model check (including languages, solutions, tests, documentation, examples, generators)
  * No code duplication
+ * No exceptions thrown / visible at normal operations
 
 ## Build / Deployment
  * Code, tests, documentation, and examples are added to the appropriate automated builds
@@ -60,6 +61,7 @@ In order to move from "big collection of interesting parts of unknown maturity" 
  * All dependencies met, no unnecessary dependencies
  * Only unavoidable (i. e. false positive) errors / warnings / infos in model check on all models (including languages, solutions)
  * No code duplication
+ * No exceptions thrown / visible at normal operations
 
 ## Build / Deployment
  * Code, tests, documentation, and examples are added to the appropriate automated builds

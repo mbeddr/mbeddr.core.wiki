@@ -70,6 +70,8 @@ In order to move from "big collection of interesting parts of unknown maturity" 
    * project library
    * IDEA plugin
 
+## Examples
+
 ## Organization
  * Used in at least two Consultings, Projects, Products
  * Adheres to [Development Guide](https://github.com/mbeddr/mbeddr.core/wiki/Development-Guide)

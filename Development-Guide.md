@@ -98,6 +98,8 @@ By following this scheme, we can easily build productive code in the UI by build
 ### Project Structure
 All languages, solutions, tests, demos, and playgrounds of one feature should be placed below a common virtual folder bearing the name of the feature. An exception might be build models.
 
+Generator must be present only if they are required. Empty generators must be deleted.
+
 This allows us to quickly access all artifacts constituting one feature.
 
 ### File System

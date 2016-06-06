@@ -87,7 +87,7 @@ Now git history looks like this:
 
 We have not created a merge commit and all commits from our branch appear as a single commit in the git history. You are good to go to push back to the repo. But wait, what if somebody has changes things in the meantime on remote, wouldn't the pull create a new merge? Yes it would! Therefor **don't** use a plain `git pull` but use `git pull --rebase` in case you are pulling from the repo into your local master branch. This way git will not produce a new merge commit but rebase your local changes on top of the remote changes.
 
-## Proposal: Test Organization
+## Test Organization
 ### Naming
 The test solution for language `com.mbeddr.x.lang` should be named `test.com.mbeddr.x.lang`. Respectively, the test solution for solution `com.mbeddr.y.sol`should be named `test.com.mbeddr.y.sol`. If we need a special language for testing purposes, it should be named `test.com.mbeddr.x.[lang|sol].testsupport` (or similar suffix).
 

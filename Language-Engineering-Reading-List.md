@@ -1,4 +1,4 @@
-# Language Engineering with MPS - a reading list
+## Language Engineering with MPS - a reading list
 
 If you want to become proficient with language engineering based on MPS, the best approach is to build stuff, work with people and ask questions. The MPS team at itemis is a good environment for doing this. However, we have written a lof of stuff over time. And to increase overall efficiency and to be respectful of the time of the team members, it is recommended to read a few things in advance/in parallel. In this document we describe a list of recommended readings.
 
@@ -28,7 +28,7 @@ Finally, to understand the experiences we have made with MPS over the years, you
   http://voelter.de/data/pub/BuildingMbeddr-Experiences.pdf
   
   
-# Working on (extending) mbeddr
+## Working on (extending) mbeddr
 
 If, in addition to working with MPS in general you plan to work on the mbeddr languages, there is more reading we suggest. We suggest reading parts of Markus' thesis, because it is the most comprehensive and up to date description of mbeddr. You can get the thesis here: 
 
@@ -39,6 +39,10 @@ To get a general overview over mbeddr, please read chapter 3.
 An overview, from a user's perspective, of the most important features, you can find in chapter 4.
 
 Chapters 8 and 9 illustrate how we have implemented mbeddr in MPS. Implicitly, this also gives you a good starting point to understand the structure of mbeddr, as well as how and where to "hook in" for building extensions.
+
+To learn about specific other topics of mbeddr, such as the integrated verifications, please check out the publications on the mbeddr Learn page at
+
+http://mbeddr.com/learn.html
 
 
 

@@ -1,4 +1,4 @@
-## Language Engineering with MPS - a reading list
+## Language Engineering with MPS
 
 If you want to become proficient with language engineering based on MPS, the best approach is to build stuff, work with people and ask questions. The MPS team at itemis is a good environment for doing this. However, we have written a lof of stuff over time. And to increase overall efficiency and to be respectful of the time of the team members, it is recommended to read a few things in advance/in parallel. In this document we describe a list of recommended readings.
 

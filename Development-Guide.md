@@ -36,6 +36,7 @@ The list of commands to use is:
 ```
 git fetch
 git rebase -i origin/master
+git checkout origin/master
 git merge --ff-only feature/my-awesome-stuff
 git pull --rebase
 git push
@@ -83,7 +84,7 @@ After rebasing our git history looks like this:
 * 5cee848        initial commit
 ```
 
-We still have to branches, now its time to merge them! Change your git branch to master. Make sure you have pulled from the remote and your branch is up to date! Now run `git merge --ff-only feature/my-awesome-stuff` the `--ff-only` is important to force git to not merge if it would produce a merge commit.
+We still have to branches, now its time to merge them! Change your git branch to master using `git checkout origin/master`. Make sure you have pulled from the remote and your branch is up to date! Now run `git merge --ff-only feature/my-awesome-stuff` the `--ff-only` is important to force git to not merge if it would produce a merge commit.
 
 Now git history looks like this:
 

@@ -32,6 +32,16 @@ Once your work is done it needs to be integrated into the master branch. Because
 
 This example shows you how to integrate your branch into the master branch by using **rebase** instead of **merge**.
 
+The list of commands to use is:
+```
+git fetch
+git rebase -i origin/master
+git merge --ff-only feature/my-awesome-stuff
+git pull --rebase
+git push
+```
+They are all explained beloew.
+
 Below you can see our starting point in the repository:
 ```
 * 1ed51e3        (HEAD -> master) added another file
@@ -50,13 +60,12 @@ Now we create our new feature branch named `feature/my-awesome-stuff` and commit
 ```
 
 In order to get our commits into master, we first all make sure our local history is up to date by running `git fetch`. Next, we rebase our commits and this way prevent a merge from happening. This is achieved with the following git command on our branch: `git rebase -i origin/master`. Git will now ask us how to proceed with our commits:
-
 ```
 pick cca995e did some stuff
 pick 66beba4 more work on my awesome feature
 ```
 
-We now squash both commits into a single commit while rebasing:
+We now squash all commits into a single commit while rebasing:
 
 ```
 pick cca995e did some stuff

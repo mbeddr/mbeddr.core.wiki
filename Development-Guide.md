@@ -40,7 +40,7 @@ git merge --ff-only feature/my-awesome-stuff
 git pull --rebase
 git push
 ```
-They are all explained beloew.
+They are all explained below.
 
 Below you can see our starting point in the repository:
 ```

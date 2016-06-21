@@ -37,6 +37,7 @@ The list of commands to use is:
 git fetch
 git rebase -i origin/master
 git checkout origin/master
+git pull
 git merge --ff-only feature/my-awesome-stuff
 git pull --rebase
 git push

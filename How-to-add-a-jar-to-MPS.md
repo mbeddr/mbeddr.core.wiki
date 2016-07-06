@@ -14,7 +14,7 @@ Now we should have stubs to reference things inside the jar from other MPS model
 
 ##### Classloading issues
 
-In some cases you might get conflicts with existing libraries that MPS already ships. For instance while using the `SAXBuilder`. In these cases you will get a class version exception or similar. As a work around you can set the classloader und the current thread while instantiating such classes:
+In some cases you might get conflicts with existing libraries that MPS already ships. For instance while using the `SAXBuilder`. In these cases you will get a class version exception or similar. As a work around you can set the classloader and the current thread while instantiating such classes:
 
 ```java
 ClassLoader cl = Thread.currentThread().getContextClassLoader(); 

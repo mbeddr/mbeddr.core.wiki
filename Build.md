@@ -26,7 +26,8 @@ Below the **idea plugin** is a **mps group** that you can use for grouping langu
 Next, in **default layout**, we describe the structure of our packaged artifacts. Inside our template (see screenshot below), we configure the build to package our compiled plugin inside a zip file. Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation / compilation, the packaging of artifacts is not affected by this. Both heap-related options at the bottom of this configuration are important, if you run into an out of memory issue during code generation.
 
 ## Example
-Besides the template, we have also created an example project 
+
+After describing the example build script in the section before, we now continue by discussing an example project that we have built on top of the mbeddr platform. The notion behind this example is to illustrate based on a real-world example how the previously described build script template is used for writing an actual build script. 
 
 ## Retrieving the Platform Release
 <describe the Gradle script we have for that>

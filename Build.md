@@ -23,6 +23,8 @@ Below the dependencies section is the **project structure** that is used for con
 
 Below the **idea plugin** is a **mps group** that you can use for grouping languages and solutions that you want to package in a plugin. Type either the word **language** or **solution** on the cell containing the text **&lt;empty&gt;**. Next, you can specify in the **load from** section a path to the .msd (solution) or .mpl (language) file that contains meta information for your module. While you can enter this path in a relative way using the "./" prefix, we encourage you to define a macro for resolving the file system path. Further, you should also create a macro for your repository, e.g. mbeddr.home, that you can use as a base path for resolving the file system location of your modules. By using macros for this purpose you can overwrite their values from outside the build script when running the build.
 
+Next, in **default layout* we describe the structure of our packaged artifacts. Inside our template (see screenshot below), we configure the build to package our compiled plugin inside a zip file. Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation / compilation, the packaging of artifacts is not affected by this. Both heap-related options at the bottom of this configuration are important, if you run into an out of memory issue during code generation.
+
 ## Example
 Besides the template, we have also created an example project 
 

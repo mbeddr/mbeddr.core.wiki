@@ -27,7 +27,7 @@ Next, in **default layout**, we describe the structure of our packaged artifacts
 
 ## Example
 
-After describing the example build script in the section before, we now continue by discussing an example project that we have built on top of the mbeddr platform. The notion behind this example is to illustrate based on a real-world example how the previously described build script template is used for writing an actual build script. 
+After describing the example build script in the section before, we now continue by discussing an example project that we have built on top of the mbeddr platform. The notion behind this example is to illustrate based on an unless statement that we have written for MPS' base language how the previously described build script template is used for writing a real-world build script. To create an icon for this statement, we have used the com.mbeddr.mpsutil.iconchar language coming with the mbeddr platform. The complete source code for this example is located inside the mbeddr repository and can be found at the following file system location: mbeddr.core/code/applications/com.mbeddr.build-examples. 
 
 ## Retrieving the Platform Release
 <describe the Gradle script we have for that>

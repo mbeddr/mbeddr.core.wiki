@@ -29,6 +29,18 @@ between your **modules**. Finally, both heap-related options at the bottom of th
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectStructure.png)
 
+## Retrieving the Platform Release
+
+You can either download the *mbeddr platform* release from our [GitHub release page(https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
+
+```
+mbeddr.core
+└─download.gradle
+```
+
+This script provides two tasks, one for resolving the required MPS distribution (*resolveMPS*) and another one for resolving the mbeddr platform (*resolvePlatform*). On top, the script declares two variables that specify where resolved artifacts should be copied, these paths can overwritten from outside when executing the script. Per default, the resolved MPS is stored inside a folder ```mbeddr.core/mps``` (*mpsLocation*), whereas the mbeddr platform is copied to ```mbeddr.core/artifacts```.
+
+
 ## Example Project
 
 After describing the build script template in the section before, we now continue by discussing an example MPS project that we have built on top of the mbeddr platform. The complete source code for this example is located in the language module *com.baselanguage.unless* that is part of the mbeddr repository and can be found at the following file system location:
@@ -71,8 +83,6 @@ mbeddr.core
             └─com.baselanguage.unless.zip
 ```
 
-## Retrieving the Platform Release
-<describe the Gradle script we have for that>
 
 # <a name="mbeddr"></a> mbeddr
 ## Templates

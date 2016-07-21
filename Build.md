@@ -12,7 +12,7 @@ mbeddr.core
   └─languages
     └─com.mbeddr.build
 ```
-This template declares on top (see screenshot below) a set of macros that we use for resolving paths during the build, e.g., **mps.home** refers to your MPS installation, **artifacts.root** points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, **platform.distribution.artifacts** refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. We will later demonstrate how to overwrite the specified paths for **mps.home** and **artifacts.root**, therefore please ignore these macros for now.
+This template declares on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, *platform.distribution.artifacts* refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. We will later demonstrate how to overwrite the specified paths for *mps.home* and *artifacts.root*, therefore please ignore these macros for now.
 
 ![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/macros.png)
 

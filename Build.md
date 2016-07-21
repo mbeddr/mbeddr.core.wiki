@@ -2,10 +2,15 @@ This page describes how to setup a build for MPS projects that are based on the 
 
 # <a name="mbeddrPlatform"></a>mbeddr Platform
 
-This section describes a template that we have created for illustrating how to setup a build for the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using the template.
+This section describes a template that we have created for illustrating how to setup a build for the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using this template.
 
 ## Build Script Template
-We have created a template illustrating how to setup a MPS build script for building a MPS project on top of the mbeddr platform. This template is named [platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/) and is shipped with the mbeddr platform distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use the mbeddr platform from sources, you can find the template inside the the mbeddr build project that can be found here: mbeddr.core/code/languages/com.mbeddr.build. 
+We have created a template illustrating how to setup a MPS build script for building a MPS project on top of the mbeddr platform. This template is named [platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/) and is shipped with the mbeddr platform distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use the mbeddr platform from sources, you can find the template inside the the mbeddr build project that can be found here:
+
+mbeddr.core
+└───code
+    └───languages
+        └───com.mbeddr.build
 
 This template declares on top (see screenshot below) a set of macros that we use for resolving paths during the build, e.g., **mps.home** refers to your MPS installation, **artifacts.root** points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, **platform.distribution.artifacts** refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. We will later demonstrate how to overwrite the specified paths for **mps.home** and **artifacts.root**, therefore please ignore these macros for now.
 

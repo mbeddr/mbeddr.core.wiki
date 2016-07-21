@@ -42,6 +42,35 @@ The notion behind this example is to illustrate based on an unless statement tha
 
 ![Build script for the unless statement](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/unless-baselanguage.png)
 
+After running code generation, we will find a generated build.xml representing an ant script at the following file system location:
+
+```
+mbeddr.core
+└─build
+  └─applications
+    └─com.baselanguage.unless.build
+      └─build.xml
+```
+
+We could now execute this script for packaging the plugin, however, we first of all create a folder *artifacts* inside our cloned *mbeddr.core* repository and copy the downloaded mbeddr platform distribution into this folder. Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this in the build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
+
+```
+ant -Dmps.home=<path to your mps> -D -f build.xml clean generate assemble
+```
+
+After running the build, we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
+
+```
+mbeddr.core
+└─build
+  └─applications
+    └─com.baselanguage.unless.build
+      └─build
+        └─artifacts
+          └─com.baselanguage.unless.build
+            └─com.baselanguage.unless.zip
+```
+
 ## Retrieving the Platform Release
 <describe the Gradle script we have for that>
 

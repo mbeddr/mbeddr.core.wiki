@@ -16,9 +16,7 @@ This template declares on top (see screenshot below) a set of **macros** that we
 
 ![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/macros.png)
 
-Below the macros section is the dependencies section (see screenshot below) that defines by referencing build scripts a set of artifacts that have to be present at build time. In our template we define dependencies on **mps**, **mpsBuild** and **mpsDebuggerPlugin**, all three coming with MPS. Further, we use the previously described **mps.home** macro for telling the build to resolve these artifacts from the MPS installation. You can specify such locations by typing an opening parenthesis ('(') behind the build script name. Besides MPS, we also
-define a dependency on the **com.mbeddr.platform.distribution** build script, which is responsible for packaging
-all plugins being shipped with the mbeddr platform.
+Below the **macros** section is the **dependencies** section (see screenshot below) that defines through referenced build scripts a set of artifacts that have to be present at build time. In our template we define dependencies on *mps*, *mpsBuild* and *mpsDebuggerPlugin*, all three coming with MPS. Further, we use the previously described *mps.home* macro for telling the build to resolve these artifacts from the MPS installation. You can specify such locations by typing an opening parenthesis ('(') behind the build script name. Besides MPS, we also define a dependency on the *com.mbeddr.platform.distribution* build script, which is responsible for packaging all plugins being shipped with the mbeddr platform.
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/dependencies.png)
 

@@ -1,4 +1,4 @@
-This document describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr. If your project depends on mbeddr, please continue reading in section [mbeddr](#mbeddr), otherwise, please continue reading in section [mbeddr Platform](#mbeddrPlatform).
+This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform).
 
 # <a name="mbeddrPlatform"></a>mbeddr Platform
 

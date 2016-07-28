@@ -1,6 +1,6 @@
 This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform).
 
-# <a name="gradleScript"></a>Resolving mbeddr/platform Release
+# <a name="gradleScript"></a>Resolving the mbeddr and the mbeddr platform Release
 
 You can either download the *mbeddr* and the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve these artifacts from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
 
@@ -62,7 +62,7 @@ mbeddr.core
     └─build.xml
 ```
 
-We could now execute this script for packaging the plugin, however, we first of all need to retrieve the mbeddr platform (build time dependency) and a MPS release that we will use for building our plugin. For resolving both artifacts we use the [gradle script](#gradleScripts), invoking it this way from the command line:
+We could now execute this script for packaging the plugin, however, we first of all need to retrieve the mbeddr platform (build time dependency) and a MPS release that we will use for building our plugin. For resolving both artifacts we use the [gradle script](#gradleScript), invoking it this way from the command line:
 ```
 gradle -b download.gradle resolveMPS resolvePlatform
 ```

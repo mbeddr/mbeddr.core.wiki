@@ -12,7 +12,7 @@ mbeddr.core
   └─languages
     └─com.mbeddr.build
 ```
-This template declares on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, *platform.distribution.artifacts* refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. We will later demonstrate how to overwrite the specified paths for *mps.home* and *artifacts.root*, therefore please ignore these macros for now.
+This template declares on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, *platform.distribution.artifacts* refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. We will later demonstrate how to overwrite the specified paths for *mps.home* and *artifacts.root* to fit your environment, please ignore the values of these macros for now.
 
 ![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/macros.png)
 
@@ -25,13 +25,13 @@ Below the **dependencies** section is the **project structure** that is used for
 Below the **idea plugin** is a **mps group** *<your solutions/languages group>* that you can use for grouping languages and solutions that you want to build and package in a plugin. After copying the template, please change   the **group** name accordingly to your project. Inside this **group**, you can either type the word **language** or **solution** on the cell containing the text **&lt;empty&gt;** to specify a **module** that you want to build with your build script. Next, you can specify in the **load from** section of your instantiated **module** a path to the .msd (solution) or .mpl (language) file that contains meta information for your **module**. While you can enter this path in a relative way using the "./" prefix, we encourage you to define a **macro** on top of your build script for resolving the file system path. Further, you should also create a **macro** for your repository, e.g. *&lt;your repository name&gt;.home*, that you can use as a base path for resolving the file system location of your **modules**. By using **macros** for this purpose, you can overwrite their values from outside the build script when executing the ant script that gets generated from your MPS build script.
 
 Next, in **default layout**, we describe the structure of our packaged artifacts. Inside our template, we configure the build to package our compiled plugin (*yourplugin*) inside a zip file (*&lt;your plugin.zip&gt;*). Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) into multiple smaller chunks while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation and  compilation, it does not influence the layout of classes or packaging of plugins. It's good practice to leave this options disabled, because MPS will interrupt code generation for your build script with an error message, pointing you to cycles
-between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run int out of memory issues during code generation.
+between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectStructure.png)
 
 ## Retrieving the Platform Release
 
-You can either download the *mbeddr platform* release from our [GitHub release page(https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
+You can either download the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
 
 ```
 mbeddr.core

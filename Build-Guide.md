@@ -95,8 +95,9 @@ mbeddr.core
 
 This section describes a template that we have created for illustrating how to setup a build depending on mbeddr. Further, we discuss for an example mbeddr C extension how to setup a build script by using this template.
 
-## Build Script Template
-We have created a template illustrating how to setup a MPS build script for building a MPS project on top of mbeddr. This template is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/) and is shipped with the mbeddr allInOne distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
+
+## Plugin Build Script Template
+We have created a template illustrating how to setup a MPS build script for building a MPS project on top of mbeddr. This build script is only used for building a solutions/languages, while we will later show in [Scripts Generation Build Script Template](#mbeddrAllScripts) a build script template to generate build scripts before execution. The template described in this section is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/) and is shipped with the mbeddr allInOne distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
 ```
 mbeddr.core
 └─code
@@ -120,7 +121,6 @@ between your **modules**. Finally, both heap-related options at the bottom of th
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectstructure_mbeddr.png)
 
-## Build Scripts
+## <a name="mbeddrAllScripts"></a>Scripts Generation Build Script Template
 
-## mbeddr Release
-<describe the Gradle script we have for that>
+## Example Project

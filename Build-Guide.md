@@ -38,7 +38,7 @@ mbeddr.core
 └─download.gradle
 ```
 
-This script provides two tasks, one for resolving the required MPS distribution (*resolveMPS*) and another one for resolving the mbeddr platform (*resolvePlatform*). On top, the script declares two variables that specify where resolved artifacts should be copied, these paths can be overwritten from outside when executing the script. Per default, the resolved MPS is stored inside a folder ```mbeddr.core/mps``` (*mpsLocation*), whereas the mbeddr platform is copied to ```mbeddr.core/artifacts``` (*artifacstLocation*).
+This script provides two tasks, one for resolving the required MPS distribution (*resolveMPS*) and another one for resolving the mbeddr platform (*resolvePlatform*). On top, the script declares two variables that specify where resolved artifacts should be copied, these paths can be overwritten from outside when executing the script. Per default, the resolved MPS is put inside a folder ```<current directory>/mps``` (*mpsLocation*), whereas the mbeddr platform is put to ```<current directory>artifacts``` (*artifacstLocation*).
 
 
 ## Example Project

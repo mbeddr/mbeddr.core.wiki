@@ -29,7 +29,7 @@ between your **modules**. Finally, both heap-related options at the bottom of th
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectStructure.png)
 
-## Retrieving the Platform Release
+## <a name="gradleScript"></a>Retrieving the Platform Release
 
 You can either download the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
 
@@ -59,12 +59,25 @@ After running code generation, we will find a generated build.xml representing a
 ```
 mbeddr.core
 └─build
-  └─applications
-    └─com.baselanguage.unless.build
-      └─build.xml
+  └─com.baselanguage.unless.build
+    └─build.xml
 ```
 
-We could now execute this script for packaging the plugin, however, we first of all create a folder *artifacts* inside our cloned *mbeddr.core* repository and copy the downloaded mbeddr platform distribution into this folder. Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this in the build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
+We could now execute this script for packaging the plugin, however, we first of all need to retrieve the mbeddr platform (build time dependency) and a MPS release that we will use for building our plugin. For resolving both artifacts we use the [gradle script](#gradleScripts), invoking it this way from the command line:
+```
+gradle -b download.gradle resolveMPS resolvePlatform
+```
+Afterwards, we will see the artifacts shown below on the file system of the mbeddr.core repository. 
+```
+mbeddr.core
+└─artifacts
+  └─artifacts
+    └─com.mbeddr.platform.distribution
+      └─platform-distribution.zip
+└─MPS
+```
+
+Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
 
 ```
 ant -Dmps.home=<path to your mps> -D -f build.xml clean generate assemble
@@ -75,12 +88,11 @@ After running the build, we will find the packaged plugin (*com.baselanguage.unl
 ```
 mbeddr.core
 └─build
-  └─applications
-    └─com.baselanguage.unless.build
-      └─build
-        └─artifacts
-          └─com.baselanguage.unless.build
-            └─com.baselanguage.unless.zip
+  └─com.baselanguage.unless.build
+    └─build
+      └─artifacts
+        └─com.baselanguage.unless.build
+          └─com.baselanguage.unless.zip
 ```
 
 

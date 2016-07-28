@@ -1,5 +1,16 @@
 This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform).
 
+## <a name="gradleScript"></a>Resolving the mbeddr and the mbeddr platform Release
+
+You can either download the *mbeddr* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
+
+```
+mbeddr.core
+└─download.gradle
+```
+
+This script provides two tasks, one for resolving the required MPS distribution (*resolveMPS*), one for resolving the mbeddr release (*resolveMbeddr*) and another one for resolving the mbeddr platform release (*resolvePlatform*). On top, the script declares two variables that specify where resolved artifacts should be copied, these paths can be overwritten from outside when executing the script. Per default, the resolved MPS is put inside a folder ```<current directory>/mps``` (*mpsLocation*), whereas the mbeddr platform is put to ```<current directory>artifacts``` (*artifacstLocation*).
+
 # <a name="mbeddrPlatform"></a>mbeddr Platform
 
 This section describes a template that we have created for illustrating how to setup depending on the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using this template.
@@ -28,18 +39,6 @@ Next, in **default layout**, we describe the structure of our packaged artifacts
 between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectStructure.png)
-
-## <a name="gradleScript"></a>Retrieving the Platform Release
-
-You can either download the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
-
-```
-mbeddr.core
-└─download.gradle
-```
-
-This script provides two tasks, one for resolving the required MPS distribution (*resolveMPS*) and another one for resolving the mbeddr platform (*resolvePlatform*). On top, the script declares two variables that specify where resolved artifacts should be copied, these paths can be overwritten from outside when executing the script. Per default, the resolved MPS is put inside a folder ```<current directory>/mps``` (*mpsLocation*), whereas the mbeddr platform is put to ```<current directory>artifacts``` (*artifacstLocation*).
-
 
 ## Example Project
 
@@ -77,9 +76,9 @@ mbeddr.core
 └─MPS
 ```
 
-Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
+Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *Dartifacts.root* and *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
 ```
-ant -Dmps.home=<path to mbeddr.core repo>/MPS -f build.xml clean generate assemble
+ant -Dmps.home=<path to mbeddr.core repo>/MPS -Dartifacts.root=<path to mbeddr.core repo>/artifacts -f build.xml clean generate assemble
 ```
 After running the build, we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
 ```
@@ -120,7 +119,6 @@ Next, in **default layout**, we describe the structure of our packaged artifacts
 between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectstructure_mbeddr.png)
-
 
 ## Build Scripts
 

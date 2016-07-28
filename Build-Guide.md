@@ -79,7 +79,7 @@ mbeddr.core
 
 Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
 ```
-ant -Dmps.home=<path to your mbeddr.core repository>/MPS -D -f build.xml clean generate assemble
+ant -Dmps.home=<path to mbeddr.core repo>/MPS -f build.xml clean generate assemble
 ```
 After running the build, we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
 ```

@@ -2,7 +2,7 @@ This page describes how to setup a build for MPS projects that are based on the 
 
 # <a name="mbeddrPlatform"></a>mbeddr Platform
 
-This section describes a template that we have created for illustrating how to setup a build for the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using this template.
+This section describes a template that we have created for illustrating how to setup depending on the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using this template.
 
 ## Build Script Template
 We have created a template illustrating how to setup a MPS build script for building a MPS project on top of the mbeddr platform. This template is named [platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/) and is shipped with the mbeddr platform distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use the mbeddr platform from sources, you can find the template inside the the mbeddr build project that can be found here:
@@ -93,7 +93,35 @@ mbeddr.core
 ```
 
 # <a name="mbeddr"></a> mbeddr
-## Templates
+
+This section describes a template that we have created for illustrating how to setup a build depending on mbeddr. Further, we discuss for an example mbeddr C extension how to setup a build script by using this template.
+
+## Build Script Template
+We have created a template illustrating how to setup a MPS build script for building a MPS project on top of mbeddr. This template is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/) and is shipped with the mbeddr allInOne distribution that can be found on the [release page](https://github.com/mbeddr/mbeddr.core/releases). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
+```
+mbeddr.core
+└─code
+  └─languages
+    └─com.mbeddr.build
+```
+This template declares on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies, such as the mbeddr platform, will be located, finally, *mbeddr.allInOne.artifacts* refers to the location of the mbeddr distribution, a build artifact representing the compiled and packaged mbeddr release. We will later demonstrate how to overwrite the specified paths for *mps.home* and *artifacts.root* to fit your environment, please ignore the values of these macros for now.
+
+![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/macros_mbeddr.png)
+
+Below the **macros** section is the **dependencies** section (see screenshot below) that defines through referenced build scripts a set of artifacts that have to be present at build time. In our template we define dependencies on *mps*, *jetpad* and *mpsDiagramEditor*, all three coming with MPS. Further, we use the previously described *mps.home* **macro** to resolve these artifacts from the MPS installation. You can specify **artifact locations** by typing an opening parenthesis behind the build script name. It's good practice to have such an **artifact locations** for each dependency. Besides MPS, we also define a dependency on the build script *com.mbeddr.allInOne*, which is responsible for packaging all plugins being shipped with mbeddr. This way, the build will resolve the mbeddr plugins as build dependencies.
+
+![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/deps_mbeddr.png)
+
+Below the **dependencies** section is the **project structure** that is used for configuring the build, describing plugin descriptors and listing all solutions and languages that should be built. On top of this section (see screenshot below), we have **generator options** being used for configuring the code generator with the same options that we use in mbeddr. Next, **java options** configures the Java compiler being used for compiling languages, and solutions containing Base Language code. Next, is a template for an **idea plugin** (see screenshot below) that contains dummy names, which you should replace with project-specific names. Each **idea plugin** ends up in an idea plugin descriptor, serialized to xml and packaged with the compiled plugin code. While these plugin descriptors specify a set of **names**, they additionally require a **version number**, optional **vendor information**, **content** referring to solutions and language described in same section and being packaged with the plugin. Finally, **runtime dependencies** lists other plugins that should be available in the MPS target environment where your plugin is deployed.
+
+Below the **idea plugin** is a **mps group** *<your solutions/languages group>* that you can use for grouping languages and solutions that you want to build and package in a plugin. After copying the template, please change   the **group** name accordingly to your project. Inside this **group**, you can either type the word **language** or **solution** on the cell containing the text **&lt;empty&gt;** to specify a **module** that you want to build with your build script. Next, you can specify in the **load from** section of your instantiated **module** a path to the .msd (solution) or .mpl (language) file that contains meta information for your **module**. While you can enter this path in a relative way using the "./" prefix, we encourage you to define a **macro** on top of your build script for resolving the file system path. Further, you should also create a **macro** for your repository, e.g. *&lt;your repository name&gt;.home*, that you can use as a base path for resolving the file system location of your **modules**. By using **macros** for this purpose, you can overwrite their values from outside the build script when executing the ant script that gets generated from your MPS build script.
+
+Next, in **default layout**, we describe the structure of our packaged artifacts. Inside our template, we configure the build to package our compiled plugin (*yourplugin*) inside a zip file (*&lt;your plugin.zip&gt;*). Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) into multiple smaller chunks while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation and  compilation, it does not influence the layout of classes or packaging of plugins. It's good practice to leave this options disabled, because MPS will interrupt code generation for your build script with an error message, pointing you to cycles
+between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
+
+![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/projectstructure_mbeddr.png)
+
+
 ## Build Scripts
 
 ## mbeddr Release

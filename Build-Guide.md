@@ -2,7 +2,7 @@ This page describes how to setup a build for MPS projects that are based on the 
 
 ## <a name="gradleScript"></a>Resolving the mbeddr and the mbeddr platform Release
 
-You can either download the *mbeddr* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve the artifact from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
+You can either download the *mbeddr* and the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve these artifacts from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
 
 ```
 mbeddr.core

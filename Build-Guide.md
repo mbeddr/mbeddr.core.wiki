@@ -16,7 +16,7 @@ mbeddr.core
 The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specificly for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
 
 
-## Example Project
+## <a name"ExamplePlatformProject"></a> Example mbeddr Platform Project
 
 After describing the build script template in the section before, we now continue by discussing an example MPS project that we have built on top of the mbeddr platform. The complete source code for this example is located in the language module *com.baselanguage.unless* that is part of the mbeddr repository and can be found at the following file system location:
 ```
@@ -117,3 +117,46 @@ mbeddr.core
 ```
 
 This script provides three tasks, one for resolving the required MPS distribution (*resolveMPS*), one for resolving the mbeddr release (*resolveMbeddr*) and another one for resolving the mbeddr platform release (*resolvePlatform*). This script declares two variables that specify file system locations where resolved artifacts should be copied to, both paths can be overwritten from outside when executing the script. Per default, the resolved MPS is downloaded to a folder ```<current directory>/mps``` (*mpsLocation*), whereas mbeddr and the mbeddr platform is downloaded to ```<current directory>artifacts``` (*artifacstLocation*).
+
+
+# <a name="executingScripts"></a>Executing generated Ant Scripts
+
+Before executing a generated ant script, we first of make sure all dependencies are in place. For the [mbeddr platform exaple](#ExamplePlatformProject), this comprises resolving MPS and additionally the mbeddr platform release. In contrast, the [mbeddr exaple](#ExampleMbeddrProject) requires the mbeddr release and MPS. While we could download these artifacts for both example projects from the [release page](https://github.com/mbeddr/mbeddr.core/releases) and MPS from the [JetBrains release page](https://www.google.de/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwjM2tmyiqDOAhVCApoKHaX0ClAQjBAIJTAB&url=https%3A%2F%2Fconfluence.jetbrains.com%2Fdisplay%2FMPS%2FDownload%2BMPS&usg=AFQjCNF8jFWPR461a0wA6zdw4ekG0cs18g&bvm=bv.128617741,d.bGs), we use a [gradle script](#gradleScript) to resolve these artifacts. The following command demonstrates how we invoke this script in the mbeddr.core repository root from the command line to resolve the mbeddr platform distribution:
+```
+gradle -b download.gradle resolveMPS resolvePlatform
+```
+Afterwards, we will see the artifacts shown below on the file system of the mbeddr.core repository. 
+```
+mbeddr.core
+└─artifacts
+  └─artifacts
+    └─com.mbeddr.platform.distribution
+      └─platform-distribution.zip
+└─MPS
+```
+
+Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *Dartifacts.root* and *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where your generated script is located:
+```
+ant -Dmps.home=<path to mbeddr.core repo>/MPS -Dartifacts.root=<path to mbeddr.core repo>/artifacts -f build.xml clean generate assemble
+```
+After running the build for the [mbeddr platform example](#ExamplePlatformProject), we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
+```
+mbeddr.core
+└─build
+  └─com.baselanguage.unless.build
+    └─build
+      └─artifacts
+        └─com.baselanguage.unless.build
+          └─com.baselanguage.unless.zip
+```
+
+For the [mbeddr example](#ExamplePlatformProject), the packaged plugin (*com.mbeddr.unless.zip*) will be located at the following file system location:
+```
+mbeddr.core
+└─build
+  └─com.baselanguage.unless.build
+    └─build
+      └─artifacts
+        └─com.baselanguage.unless.build
+          └─com.baselanguage.unless.zip
+```

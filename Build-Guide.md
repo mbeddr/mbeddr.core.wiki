@@ -13,7 +13,7 @@ mbeddr.core
     └─com.mbeddr.build
 ```
 
-The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specificly for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
+The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specifically for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
 
 
 ## <a name"ExamplePlatformProject"></a> Example mbeddr Platform Project
@@ -38,25 +38,7 @@ mbeddr.core
     └─build.xml
 ```
 
-We could now execute this script for packaging the plugin, however, we first of all need to retrieve the mbeddr platform (build time dependency) and a MPS release that we will use for building our plugin. While we could download the mbeddr platform distribution from the [release page](https://github.com/mbeddr/mbeddr.core/releases) and MPS from the [JetBrains release page](https://www.google.de/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwjM2tmyiqDOAhVCApoKHaX0ClAQjBAIJTAB&url=https%3A%2F%2Fconfluence.jetbrains.com%2Fdisplay%2FMPS%2FDownload%2BMPS&usg=AFQjCNF8jFWPR461a0wA6zdw4ekG0cs18g&bvm=bv.128617741,d.bGs), we use a [gradle script](#gradleScript) to resolve both artifacts. The following command demonstrates how we invoke this script in the mbeddr.core repository root from the command line:
-```
-gradle -b download.gradle resolveMPS resolvePlatform
-```
-Afterwards, we will see the artifacts shown below on the file system of the mbeddr.core repository. 
-```
-mbeddr.core
-└─artifacts
-  └─artifacts
-    └─com.mbeddr.platform.distribution
-      └─platform-distribution.zip
-└─MPS
-```
-
-Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *Dartifacts.root* and *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where the generated script is located:
-```
-ant -Dmps.home=<path to mbeddr.core repo>/MPS -Dartifacts.root=<path to mbeddr.core repo>/artifacts -f build.xml clean generate assemble
-```
-After running the build, we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
+The [ant script execution guide](#executingScripts) explains in detail how you can resolve the required dependencies and execute this generated ant script. After executing the script as explained in this guide, you will find the packaged MPS plugin at the following file system location:
 ```
 mbeddr.core
 └─build
@@ -72,9 +54,13 @@ mbeddr.core
 This section describes a template that we have created for illustrating how to setup a build depending on mbeddr. Further, we discuss for an example mbeddr C extension how to setup a build script by using this template.
 
 
-## Plugin Build Script Template
+## Build Script Templates
 
-We have created a template illustrating how to setup a MPS build script for building a MPS project on top of mbeddr. This build script is only used for building a solutions/languages, while we will later show in [Scripts Generation Build Script Template](#mbeddrAllScripts) a build script template to generate build scripts before execution. The template described in this section is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/) and is shipped with the mbeddr allInOne distribution , which can either be downloaded from the [release page](https://github.com/mbeddr/mbeddr.core/releases) or resolved via a [gradle script](#gradleScript). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
+We have created two templates, first, a template to illustrate how to setup a MPS build script for building a MPS project on top of mbeddr, second, a template to create a build script that generates ant scripts from your build solutions.
+
+The template for building solutions/languages is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/), while the second template to automatically generate ant scripts from your build solutions is named [mbeddr-allScripts-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/8628756186118765524/).
+
+We ship both scripts with the mbeddr allInOne distribution , which can either be downloaded from the [release page](https://github.com/mbeddr/mbeddr.core/releases) or resolved via a [gradle script](#gradleScript). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
 ```
 mbeddr.core
 └─code
@@ -82,9 +68,7 @@ mbeddr.core
     └─com.mbeddr.build
 ```
 
-The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specificly for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
-
-## <a name="mbeddrAllScripts"></a>Scripts Generation Build Script Template
+The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specifically for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
 
 ## Example Project
 
@@ -139,24 +123,12 @@ Next, remember, paths specified in **macros** will not be correct for your local
 ```
 ant -Dmps.home=<path to mbeddr.core repo>/MPS -Dartifacts.root=<path to mbeddr.core repo>/artifacts -f build.xml clean generate assemble
 ```
-After running the build for the [mbeddr platform example](#ExamplePlatformProject), we will find the packaged plugin (*com.baselanguage.unless.zip*) at the following file system location:
+After executing your build script, you will find your packaged plugin at the following file system location:
 ```
-mbeddr.core
-└─build
-  └─com.baselanguage.unless.build
-    └─build
-      └─artifacts
-        └─com.baselanguage.unless.build
-          └─com.baselanguage.unless.zip
-```
-
-For the [mbeddr example](#ExamplePlatformProject), the packaged plugin (*com.mbeddr.unless.zip*) will be located at the following file system location:
-```
-mbeddr.core
-└─build
-  └─com.baselanguage.unless.build
-    └─build
-      └─artifacts
-        └─com.baselanguage.unless.build
-          └─com.baselanguage.unless.zip
+<folder where your generated ant script is located>
+└─ <your generated ant script>.xml (your generated ant script)
+└─ build
+   └─ artifacts
+      └─ <name of your build solution>
+      └─ <name of your packaged plugin>.zip
 ```

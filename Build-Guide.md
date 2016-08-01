@@ -129,7 +129,7 @@ between your **modules**. Finally, both heap-related options at the bottom of th
 
 ## <a name="mpsBuildScripts"></a>MPS Build Scripts
 
-Build scripts declare on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies, e.g. the mbeddr platform, will be located, finally, *platform.distribution.artifacts* refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release.
+Build scripts declare on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies will be located. In the screenshot below, we specify a **macro** *platform.distribution.artifacts* that refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. In case you write a build script using the mbeddr template, then you will have a **macro** for the mbeddr build script, e.g., *mbeddr.allInOne.artifacts*.
 
 ![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/refactor/build-organizations/documentation/wiki/build/images/macros.png)
 

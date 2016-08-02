@@ -1,2 +1,8 @@
 # Development Team
 ![](https://github.com/mbeddr/mbeddr.core/blob/153d658849755111843415fa5764abf2228047b5/team.png)
+
+If your are new to MPS and mbeddr, please go through the [reading list](https://github.com/mbeddr/mbeddr.core/wiki/Language-Engineering-Reading-List) to get an understanding of language engineering in general and in particularly in the context of MPS. Afterwards, to learn how to setup a build for own language project, you can read the [build guide](https://github.com/mbeddr/mbeddr.core/wiki/Build-Guide). This guide explains you how to use the build language that is shipped with MPS, and demonstrates based on examples how you write build scripts for languages that depend on the mbeddr platform or on mbeddr.
+
+
+
+

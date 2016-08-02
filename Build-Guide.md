@@ -1,4 +1,4 @@
-This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform). Further, we also explain how to setup an [RCP build](#mbeddr) to package your plugins in a customized MPS.
+This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform). Further, we also explain how to setup an [RCP build](#customRCP) to package your plugins in a customized MPS.
 
 # <a name="mbeddrPlatform"></a>mbeddr Platform
 
@@ -169,7 +169,7 @@ After executing your build script, you will find your packaged plugin at the fol
       └─ <name of your packaged plugin>.zip
 ```
 
-# How to package RCP version of Languages
+# <a name="customRCP"></a> Packaging a custom RCP
 
 This how-to explains how to package your languages into a custom MPS packaging that doesn't contain any "meta stuff". So you get a specialized just for your languages and nothing more. This tutorial assumes that you already know the basics of building and packaging languages/solutions with MPS and ANT.
 

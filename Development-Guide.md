@@ -222,3 +222,13 @@ Finally, we have to make sure our script/target is invoked. This is achieved by 
 ```
 
 After adding in 'build-languages' or 'build-and-run-tests' an antcall to your target, it will be invoked locally when executing mbeddr's buildLanguages.sh and on the build server as well.
+
+For preparing a mbeddr release, you can modify the version number that is set for the mbeddr plugins by overwriting the values of ```major.version```, ```minor.version``` and ```build```(see screenshot below). However, you do not modify these values inside the MPS build scripts, instead, either you modify them in our global gradle script (```mbeddr.core/build.gradle```), or you overwrite them via the command line while spawning a new release build: 
+
+``` -PmajorVersion=1 -PbuildVersion=0 -PminorVersion=0000 build_mbeddr publishMbeddrAllInOnePublicationToMavenRepository``` 
+
+![version numbers in MPS build scripts](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/versionnumbers.png)
+
+
+
+

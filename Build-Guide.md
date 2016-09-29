@@ -317,5 +317,7 @@ Then you copy your custom file:
 
 ## Troubleshooting
 
+## Known Pitfalls
+
 
 

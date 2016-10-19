@@ -313,9 +313,58 @@ Then you copy your custom file:
 
 ![copy idea.properties](idea.properties.png "copy idea.properties")
 
+## Troubleshooting
+
+Creating builds for MPS projects can sometimes be challenging. This section explains what to do when some common issue appear during the build stage. Note that all of the following issues are raised when using MPS 3.3.5, in newer versions of MPS you might not experience these problems.
+
+### Inside MPS IDE
+
+#### Cannot run unit tests and language tests together at solution level
+
+At least in Windows environment, unit tests and language tests cannot be performed during the same test execution. Language tests can be executed only in the same MPS process while unit tests can be performed only in a separately started MPS instance. Hence, it is recommended to group tests into two solutions: one for unit tests, the other for language tests.
+
+#### Running editor tests causes exceptions
+
+Replacing an older MPS version with a newer version of MPS by manually copying the files on the file system can mixup libraries and plugins. The installation of your newer MPS thus may contain libraries or plugins from the older version that may cause your newer MPS to behave in a bad way possibly throwing error messages, e.g. type system or editor tests may fail with unrelated errors/exceptions. In case you experience this behavior, please reinstall your newer MPS at a different file system location and remove the invalid installation from your file system.
+
+#### In TestInfo, path variables fail to denote project path
+
+For being able to run tests on different machines, paths are usually encoded with patch variables (e.g., myproject.code), instead of using absolute paths (e.g., C:/myproject/code). For type system and editor tests, these paths are specified in a **TestInfo** file that lives inside a model where tests are located. Because the command line build requires information about these paths as well, you must specify them in build scripts that execute tests. This is achieved by declaring a folder **macro** that is prefixed with the name *mps.macro.*, e.g. declaring for a **path variable** *myproject.code* a folder **macro** *mps.macro.myproject.code*. Thus, while executing the ant script generated from your test build script, MPS instantiates the specified **path variables** with their respective values (file system paths).
+
+#### Missing JAR dependency in build scripts
+
+If a JAR file is extracted as dependency of a runtime solution, a **file** has to be declared within the **default layout** of the respective build script to indicate where this JAR file should be stored in the assembled plugin. Please make sure you resolve this JAR file on the file system by using the same folder **macro** that is used to resolve the .msd file of the runtime solution that depends on this JAR file.
+
+![Resolving a JAR in the **default layout**](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/jarresolving.png)
+
+
+#### In build script, already specified modules are not available as items of test modules configuration
+
+To make specified modules available in the completion menu of your **test modules configuration**, please open the inspector for these **modules** and replace **sources** with **sources and tests** in the **content** part (see figure below).
+
+![Changing notion of **modules**](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/testconig.png)
+
+### In command line build
+
+#### Running tests aborts with errors
+
+This may be due to the permission limit of MPS. To get over this, please modify the permission as *modifiable*.
+
+#### The text generation failed when compiling instances of language A
+
+This may be caused by an issue on loading mbeddr interpreter in the TextGen aspect of A (https://github.com/mbeddr/mbeddr.core/issues/1529). Using the mbeddr interpreter in the TextGen is not supported.
+
+#### Language tests (both node tests and editor tests) are ignored during testing
+
+This may be caused by the folder name in your build script's **base directory**. The folder name specified in the **base directory** should contain be the word *test*. The appearance of *test* in your base directory will cause MPS to ignore all language tests during test time.
+
+#### Running tests requires dependencies on unrelated languages
+
+This may be caused by an *invoke intention* test statements in one of your editor tests. This statement causes MPS to load during build time all languages that are available in your MPS project (specified in TestInfo). In case at least one of these languages is not loaded during build time, you will get an error causing your test to fail. A solution to fix this problem is to add dependencies on all unrelated languages in your build script.
+
+
 ## Additional information
 
-## Troubleshooting
 
 ## Known Pitfalls
 

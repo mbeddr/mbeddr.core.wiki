@@ -356,7 +356,7 @@ This may be caused by an issue on loading mbeddr interpreter in the TextGen aspe
 
 #### Language tests (both node tests and editor tests) are ignored during testing
 
-This may be caused by the folder name in your build script's **base directory**. The folder name specified in the **base directory** should contain be the word *test*. The appearance of *test* in your base directory will cause MPS to ignore all language tests during test time.
+This may be caused by the folder name in your build script's **base directory**. The file system path specified in the **base directory** should not contain the word *test*. The appearance of *test* in your base directory will cause MPS to ignore all language tests during test time.
 
 #### Running tests requires dependencies on unrelated languages
 

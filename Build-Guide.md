@@ -344,7 +344,7 @@ To make specified modules available in the completion menu of your **test module
 
 ![Changing notion of **modules**](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/testconig.png)
 
-### In command line build
+### Command-Line Build
 
 #### Running tests aborts with errors
 
@@ -361,12 +361,3 @@ This may be caused by the folder name in your build script's **base directory**.
 #### Running tests requires dependencies on unrelated languages
 
 This may be caused by an *invoke intention* test statements in one of your editor tests. This statement causes MPS to load during build time all languages that are available in your MPS project (specified in TestInfo). In case at least one of these languages is not loaded during build time, you will get an error causing your test to fail. A solution to fix this problem is to add dependencies on all unrelated languages in your build script.
-
-
-## Additional information
-
-
-## Known Pitfalls
-
-
-

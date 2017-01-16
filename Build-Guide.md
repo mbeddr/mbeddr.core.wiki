@@ -4,7 +4,7 @@ This page describes how you can setup a build for your MPS projects that either 
 
 This section explains how you can setup a build for an MPS project that depends on the mbeddr platform. Such a dependency can arise if you have concepts in your languages that extend concepts from the mbeddr platform, or if you use languages from the mbeddr platform to implement your languages. In this section, we illustrate an example language extension that is implemented by using languages from the mbeddr platform, and define a build setup for this language according to the structure shown in the figure below: (1) we write an MPS build script for this language and generate an Ant script from it (bottom boxes), (2) write and Ant script that is responsible for executing the generated Ant script (box in the middle), and a Gradle script (box on top) that takes care of dependency resolving by downloading these from an artifact repository (boxes on the right) and invokes this manually written Ant script to build a plugin for the language.
 
-![Build Setup](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unless-baselanguage.png)
+![Build Setup](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/build-setup.png)
 
 ## <a name"ExamplePlatformProject"></a> Example Base Language Extension
 

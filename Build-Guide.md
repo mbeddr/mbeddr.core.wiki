@@ -1,11 +1,28 @@
-This page describes how to setup a build for MPS projects that are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [mbeddr](#mbeddr), otherwise, please continue reading in [mbeddr Platform](#mbeddrPlatform). Further, we also explain how to setup an [RCP build](#customRCP) to package your plugins in a customized MPS.
+This page describes how you can setup a build for your MPS projects that either are based on the mbeddr platform or on mbeddr itself. If your project depends on mbeddr, please continue reading in [Building mbeddr-based Projects](#mbeddr), otherwise, please continue reading in [Building mbeddr Platform based Projects](#mbeddrPlatform). Further, we also explain how to setup an [RCP build](#customRCP) to package your plugins in a customized MPS.
 
-# <a name="mbeddrPlatform"></a>mbeddr Platform
+# <a name="mbeddrPlatform"></a>Building mbeddr Platform based Projects
 
-This section describes a template that we have created for illustrating how to setup a build script depending on the mbeddr platform. Further, we discuss for an example Base Language extension using the platform how to setup a build script by using this template.
+This section explains how you can setup a build for an MPS project that depends on the mbeddr platform. Such a dependency can arise if you have concepts in your languages that extend concepts from the mbeddr platform, or if you use languages from the mbeddr platform to implement your languages. In this section, we illustrate an example language extension that is implemented by using languages from the mbeddr platform, and define a build setup for this language according to the structure shown in the figure below: (1) we write an MPS build script for this language and generate an Ant script from it (bottom boxes), (2) write and Ant script that is responsible for executing the generated Ant script (box in the middle), and a Gradle script (box on top) that takes care of dependency resolving by downloading these from an artifact repository (boxes on the right) and invokes this manually written Ant script to build a plugin for the language.
 
-## Build Script Template
-We have created a template illustrating how to setup a MPS build script for building a MPS project on top of the mbeddr platform. This template is named [platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/) and is shipped with the mbeddr platform distribution, which can either be downloaded from the [release page](https://github.com/mbeddr/mbeddr.core/releases) or resolved via a [gradle script](#gradleScript). If you use the mbeddr platform from sources, you can find the template inside the the mbeddr build project that can be found here:
+![Build Setup](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unless-baselanguage.png)
+
+## <a name"ExamplePlatformProject"></a> Example Base Language Extension
+
+In this section, we describe an example Base Language (MPS' Java implementation) extension that we have built on top of the mbeddr platform. The complete source code for this example is located in the language module *com.baselanguage.unless* that is part of the mbeddr.core repository and can be found at the following file system location:
+
+```
+mbeddr.core
+└─code
+  └─applications
+    └─com.mbeddr.build-examples
+```
+
+This language comes with the concept *UnlessStatement*, an extension of the concept *Statement* (MPS Base Language). This language construct is a conditional similar to **if** statement, but code located inside the body of an **unless** statement is only executed if the condition evaluates to false. This language extension comes with a generator that reduces an **unless** statement to an **if** statement with the same body, but a negated condition. We have used the language *com.mbeddr.mpsutil.iconchar* from the mbeddr platform to define an icon for *UnlessStatement*. Thus, we have introduced a dependency from *com.baselanguage.unless* (our language) to *com.mbeddr.mpsutil.iconchar* (the mbeddr platform). The next section describes how we setup an MPS build script to build a plugin for the language module *com.baselanguage.unless*.
+
+## MPS Build Script
+
+We have created a template illustrating how to setup an MPS build script for an MPS project that depends on the mbeddr platform. This template is named [platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/) and can be found in the *com.mbeddr.build* MPS project that is located at the following file system location in the mbeddr.core repository:
+
 ```
 mbeddr.core
 └─code
@@ -13,23 +30,13 @@ mbeddr.core
     └─com.mbeddr.build
 ```
 
-The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specifically for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
+In this section, we use this template to setup a build script for the previously described language module *com.baselanguage.unless*. You can use the very same template to write an MPS build script for your MPS project. If you have no or little experience with the MPS build language, please read the [MPS Build Script Guide](#mpsBuildScripts). This guide explains the semantics of the MPS build language and the conventions that we use to setup build scripts.
 
-
-## <a name"ExamplePlatformProject"></a> Example mbeddr Platform based Project
-
-After describing the build script template in the section before, we now continue by discussing an example MPS project that we have built on top of the mbeddr platform. The complete source code for this example is located in the language module *com.baselanguage.unless* that is part of the mbeddr repository and can be found at the following file system location:
-```
-mbeddr.core
-└─code
-  └─applications
-    └─com.mbeddr.build-examples
-```
-The notion behind this example is to illustrate based on an *UnlessStatement* that we have written for MPS' base language how the previously described build script template is used for writing a real-world build script. To create an icon for the *UnlessStatement*, we have used the language *com.mbeddr.mpsutil.iconchar* coming with the mbeddr platform. By using this language, we have introduced a dependency from our unless language to the mbeddr platform. The build script *[com.baselanguage.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* (shown in the screenshot below) for our language *com.baselanguage.unless* reflects this dependency and is based on the template build script for the mbeddr platform ([platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)) that we have described before. In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains a **mps group** *com.baselanguage.unless* that contains a **lanuage** *com.baselanguage.unless*, referring to the .mpl file via the macro *mbeddr.github.core.home*. Running code generation on the build solution will generate the ant script that we can directly invoke from the command-line.
+The screenshot below shows the build script *[com.baselanguage.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* that we have written for our language module *com.baselanguage.unless* by using the template that we have described before ([platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)). You can find this MPS build script in the MPS project *com.mbeddr.build-examples* (described above). In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains an **mps group** *com.baselanguage.unless* that contains a **lanuage** *com.baselanguage.unless*, referring to the .mpl file via the **macro** *mbeddr.github.core.home*. Running code generation on the build solution will generate an Ant script that we can directly invoke from the command-line.
 
 ![Build script for the *UnlessStatement*](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unless-baselanguage.png)
 
-After running code generation on the build solution that contains our build script, we will find a generated build.xml representing an ant script at the following file system location:
+After running code generation on the build solution that contains our build script, you will find at the file system location shown below a generated file *build.xml* representing an Ant script:
 
 ```
 mbeddr.core
@@ -38,7 +45,124 @@ mbeddr.core
     └─build.xml
 ```
 
-The [ant script execution guide](#executingScripts) explains in detail how you can resolve the required dependencies and execute this generated ant script. After executing the script as explained in this guide, you will find the packaged MPS plugin at the following file system location:
+To successfully execute this Ant script, the mbeddr platform distribution has to be available on your system. While you could build this distribution on your local machine from the mbeddr sources, we rather suggest to resolve this artifact from the mbeddr Nexus. In the next section, we describe the steps to write an Ant and a Gradle script that resolve the mbeddr platform distribution from the mbeddr Nexus and execute our generated Ant script (described above) to build a plugin for the language *com.baselanguage.unless*.
+
+## <a name"PlatformAntGradleScript"></a>Ant and Gradle Script
+
+We create in this section two build scripts: (1) an Ant script that invokes the generated Ant script that we have described before (*build.xml*), and (2) a Gradle script that is responsible for resolving the mbeddr platform distribution and MPS, two dependencies that we require at build time. In this section, we use the template described in [Ant Script Template](#antScript) to write an Ant script that invokes the *build.xml* that we have generated from the build solution *com.baselanguage.unless.build*. Please read section [Ant Script Template](#antScript) carefully to get an understanding for the Ant script template that we use in this section. The code snippet below shows the manually written Ant script that is based on this template and used for invoking our generated Ant script:
+
+```
+<project name="build com.baselanguage.unless" default="build" >
+	<!-- validations -->
+	<property name="plugins.folder.name" value="plugins"/>
+	<fail unless="mps.home">mps.home must be set in your build.properties</fail>
+	<fail unless="mbeddr.github.core.home">mbeddr.github.core.home must be set in your build.properties</fail>
+	<fail message="Your MPS installation (${mps.home}) doesn't contain a ${plugins.folder.name} folder">
+		<condition>
+			<not>
+				<resourcecount count="1">
+					<dirset dir="${mps.home}" >
+						<include name="${plugins.folder.name}"/>
+					</dirset> 
+				</resourcecount>
+			</not>
+		</condition>
+	</fail>
+	<!-- misc properties -->
+	<property name="build-scripts.base-path" value="${mbeddr.github.core.home}/build" />
+	<property name="build.dir" value="${mbeddr.github.core.home}" />
+	<property name="artifacts.root" value="${build.dir}/artifacts" />
+	<property name="clean-generated-code.task" value="cleanSources" /> 
+	<property name="clean-plugins.task" value="clean" /> 
+	<property name="generate-code.task" value="generate" /> 
+	<property name="build-plugin.task" value="assemble" /> 
+	<property name="run-tests.task" value="check" />
+	<!-- com.baselanguage.unless -->
+	<property name="com.baselanguage.unlessbuild-file.location" value="${build-scripts.base-path}/com.baselanguage.unless.build" />
+	<property name="com.baselanguage.unless.build-file.name" value="build.xml" />
+	<!-- targets --> 
+	<target name="clean">
+		<echo message=""/>
+		<echo message="Deleting all source_gen, source_gen.caches, classes_gen, test_gen and test_gen.caches directories..."/>
+		<delete includeemptydirs="true">
+			<fileset dir="." includes="**/source_gen/,**/source_gen.caches/,**/classes_gen/,**/test_gen/,**/test_gen.caches/" defaultexcludes="false"/>
+		</delete>
+		<echo message="... Done"/>
+		<ant antfile="${com.baselanguage.unless.build-file.name}" dir="${com.baselanguage.unless.build-file.location}" target="${clean-plugins.task}" />
+		<ant antfile="${com.baselanguage.unless.build-file.name}" dir="${com.baselanguage.unless.build-file.location}" target="${clean-generated-code.task}" />
+	</target>
+	<target name="build" depends="clean">
+		<ant antfile="${com.baselanguage.unless.build-file.name}" dir="${com.baselanguage.unless.build-file.location}" target="${generate-code.task}" />
+		<ant antfile="${com.baselanguage.unless.build-file.name}" dir="${com.baselanguage.unless.build-file.location}" target="${build-plugin.task}" />
+	</target>
+</project>
+```
+
+Save this Ant script to your local file system, so we can later invoke it from the Gradle script that we describe next. 
+
+The Gradle script is also based on a template that is described in [Gradle Template](#GradleScriptTemplate). We use this Gradle script to resolve the mbeddr platform and MPS from the mbeddr Nexus before the actual build starts. Currently, this Nexus only provide builds from the mbeddr master branch. In the future we plan to also provide nightly releases and regular releases. The Gradle script acts as a wrapper for the manually written Ant script and provides one **target** *ant-build* that we invoke to resolve dependencies and to build the language plugin in a single step. We do not directly invoke Ant scripts that are generated by MPS, because Gradle's Ant integration is not able to properly work with those files.
+
+```
+// Dependency versions
+ext.mpsVersion = '3.4.2'
+ext.mbeddrVersion = '1.0.+'
+// URL to mbeddr Nexus
+ext.dependencyRepositories = [
+    'https://projects.itemis.de/nexus/content/repositories/mbeddr'
+]
+// Location where resolved dependencies are stored
+ext.artifactsDir = new File(rootDir, 'artifacts')
+apply plugin: 'base'
+// Configurations to which we link depedencies
+configurations {
+    mpsArtifacts
+    mbeddrPlatformArtifacts
+}
+// Dependencies + versions
+dependencies {
+    mpsArtifacts "com.jetbrains:mps:$mpsVersion"
+    mbeddrPlatformArtifacts "com.mbeddr:platform:$mbeddrVersion"
+}
+// Registration of artifact repositories
+repositories {
+    for (repoUrl in project.dependencyRepositories) {
+        maven {
+            url repoUrl
+        }
+    }
+}
+// Tasks for resolving dependencies (MPS + mbeddr platform)
+task resolveMps(type: Copy) {
+    dependsOn configurations.mpsArtifacts
+    from {
+        configurations.mpsArtifacts.resolve().collect { zipTree(it) }
+    }
+    into "$buildDir/mps"
+}
+task resolveMbeddrPlatform(type: Copy) {
+    from {
+        configurations.mbeddrPlatformArtifacts.resolve().collect { zipTree(it) }
+    }
+    into artifactsDir
+}
+// Ant properties specifying file system paths
+ant.properties['mps.home'] = resolveMps.destinationDir
+ant.properties['mbeddr.github.core.home'] = rootDir
+ant.properties['build.dir'] = rootDir
+ant.properties['artifacts.root'] = resolveMbeddrPlatform.destinationDir
+ant.importBuild('build.xml') { target -> 'ant-' + target }
+// Declaring task dependencies to resolve artifact dependencies before building the MPS project
+tasks['ant-build'].dependsOn resolveMps, resolveMbeddrPlatform
+```
+
+After saving this file on your local file system, we can now execute it by using the following command (append a leading ```./```, if you work with an environment that is based on Unix):
+
+```
+gradle ant-build
+```
+
+After successful executing the Gradle script, you will find the packaged MPS plugin for the language *com.baselanguage.unless* at the following file system location:
+
 ```
 mbeddr.core
 └─build
@@ -49,18 +173,21 @@ mbeddr.core
           └─com.baselanguage.unless.zip
 ```
 
-# <a name="mbeddr"></a> mbeddr
+At this point, you have a build setup that allows you to perform reproducible builds. In this guide, we have not discussed how you can use Gradle to publish artifacts, which were produced during the build, to a remote artifact repository. If you are interested in this topic, please continue reading in [Publishing Artifacts](#PublishingArtifacts) where we describe in detail the parts of a Gradle script that we use to publish different MPS versions to our Nexus repository.
 
-This section describes two templates that we have created for illustrating how to setup a build depending on mbeddr. Further, we discuss for an example mbeddr C extension how to setup a build script by using these templates.
+# <a name="mbeddr"></a> Building mbeddr-based Projects
+
+This section describes two MPS build script templates that we have created to illustrate how to setup a build for an MPS project that depends on mbeddr. Further, we discuss for an example mbeddr C extension how to setup a build script by using these templates.
 
 
 ## Build Script Templates
 
-We have created two templates, first, a template to illustrate how to setup a MPS build script for building a MPS project on top of mbeddr, second, a template to create a build script that generates ant scripts from your build solutions. While you would use the former script to package your plugins, the latter script is used during the development for preventing developers to checkin generated ant scripts. For build script generation (the latter script), developers checkin only one ant script, that generates all other ant scripts before the actual build is started. 
+We have created two MPS build script templates, first, a template to illustrate how to setup an MPS build script for an mbeddr language extension, second, a template to create a meta-build script that is used for generating Ant scripts from your build solutions. While you would use the former script to build and package your plugins, the latter script is used during the development for preventing developers to checkin generated Ant scripts. For build script generation (the latter script), developers checkin only one Ant script, that generates all other Ant scripts before the actual build is started. 
 
-The template for building solutions/languages is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/), while the second template to automatically generate ant scripts from your build solutions is named [mbeddr-allScripts-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/8628756186118765524/).
+The template for building solutions/languages is named [mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/6015510775739874575/), while the second template to automatically generate Ant scripts from your build solutions is named [mbeddr-allScripts-extension.template](http://localhost:8080/select/com.mbeddr.build-examples/r:5524d5d3-b0a6-45d1-8003-a1549b3f7cc3/8628756186118765524/).
 
-We ship both scripts with the mbeddr allInOne distribution , which can either be downloaded from the [release page](https://github.com/mbeddr/mbeddr.core/releases) or resolved via a [gradle script](#gradleScript). If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
+If you use mbeddr from sources, you can find the template inside the the mbeddr build project that can be found here:
+
 ```
 mbeddr.core
 └─code
@@ -68,22 +195,24 @@ mbeddr.core
     └─com.mbeddr.build
 ```
 
-The [MPS Build Script guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specifically for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
+The [MPS Build Script Guide](#mpsBuildScripts) explains parts that can be used in a MPS build script, specifically for this template, but also for the mbeddr build script template. Please read this guide before you continue reading.
 
 ## <a name"ExamplembeddrProject"></a>  Example mbeddr-based Project
 
 After describing the build script template in the section before, we now continue by discussing an example MPS project that we have built on top of mbeddr. The complete source code for this example is located in the language module *com.mbeddr.unless* that is part of the mbeddr repository and can be found at the following file system location:
+
 ```
 mbeddr.core
 └─code
   └─applications
     └─com.mbeddr.build-examples
 ```
-The notion behind this example is to illustrate based on an *UnlessStatement* that we have written as an mbeddr extension how the previously described build script templates are used for writing a real-world build script. The language depends on mbeddr, because *UnlessStatement* extends mbeddr *Statement* and holds an *Expression*. More specifically, our implementation depends on the language module **com.mbeddr.statement** (contains *Statement*) and **com.mbeddr.expression** (contains *Expression*). The build script *[com.mbeddr.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* (shown in the screenshot below) for our language *com.mbeddr.unless* reflects this dependency and is based on the template build script for the mbeddr platform ([mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)) that we have described before. In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains a **mps group** *com.mbeddr.unless* that contains a **lanuage** *com.mbeddr.unless*, referring to the .mpl file via the macro *mbeddr.github.core.home*. Running code generation on the build solution will generate the ant script that we can directly invoke from the command-line.
+
+The notion behind this example is to illustrate based on an *UnlessStatement* that we have written as an mbeddr extension how the previously described build script templates are used for writing a real-world build script. The language depends on mbeddr, because *UnlessStatement* extends mbeddr *Statement* and holds an *Expression*. More specifically, our implementation depends on the language module **com.mbeddr.statement** (contains *Statement*) and **com.mbeddr.expression** (contains *Expression*). The build script *[com.mbeddr.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* (shown in the screenshot below) for our language *com.mbeddr.unless* reflects this dependency and is based on the template build script for the mbeddr platform ([mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)) that we have described before. In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains a **mps group** *com.mbeddr.unless* that contains a **lanuage** *com.mbeddr.unless*, referring to the .mpl file via the macro *mbeddr.github.core.home*. Running code generation on the build solution will generate the Ant script that we can directly invoke from the command-line.
 
 ![Build script for the *UnlessStatement*](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unlessBuild.png)
 
-After running code generation on the build solution that contains our build script, we will find a generated build.xml representing an ant script at the following file system location:
+After running code generation on the build solution that contains our build script, we will find a generated build.xml representing an Ant script at the following file system location:
 
 ```
 mbeddr.core
@@ -92,7 +221,8 @@ mbeddr.core
     └─build.xml
 ```
 
-The [ant script execution guide](#executingScripts) explains in detail how you can resolve the required dependencies and execute this generated ant script. After executing the script as explained in this guide, you will find the packaged MPS plugin at the following file system location:
+Please go through the section [Ant Gradle Script](#PlatformAntGradleScript) to get an understanding of how a command line build is setup. This section describes in detail how you write an Ant script to execute other Ant scripts that we generate with MPS and how required dependencies are resolved by using a Gradle script. After executing these scripts as explained in this guide, you will find the packaged MPS plugin at the following file system location:
+
 ```
 mbeddr.core
 └─build
@@ -103,7 +233,7 @@ mbeddr.core
           └─com.mbeddr.unless.zip
 ```
 
-Besides the script for building a plugin for the **com.mbeddr.unless** language, the same build solution contains another build script [com.mbeddr.unless-allScripts.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/8628756186118765524/) that we use for generating an ant script for the former build script. The idea behind this approach is that developers do not check-in generated ant scripts, instead, only the ant script that has been generated from this build script. Before running the actual build, we first of all invoke this ant script to generate the other build scripts. While this approach prevents users from checking in generated files, it also supports developers as the build gets interrupted, if dependencies change while your languages evolve. 
+Besides the script for building a plugin for the **com.mbeddr.unless** language, the same build solution contains another build script [com.mbeddr.unless-allScripts.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/8628756186118765524/) that we use for generating an Ant script for the former build script. The idea behind this approach is that developers do not check-in generated Ant scripts, instead, only the Ant script that has been generated from this build script. Before running the actual build, we first of all invoke this Ant script to generate the other build scripts. While this approach prevents users from checking in generated files, it also supports developers as the build gets interrupted, if dependencies change while your languages evolve. 
 
 Finally, the build solution contains the build script [com.mbeddr.unless.sandbox.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/2633084349332251194/) that we use for building application code that uses our **com.mbeddr.unless** language. These three scripts give you an impression of how to run build script generation, build language plugins that base on mbeddr and build an application that uses mbeddr and your own mbeddr extension.
 
@@ -120,54 +250,102 @@ Below the **macros** section is the **dependencies** section (see screenshot bel
 
 The **project structure** is used for configuring the build, describing plugin descriptors and listing all solutions and languages that should be built. On top of this section (see screenshot below), we usually have **generator options** being used for configuring the code generator with the same options that we use in mbeddr. Next, **java options** configures the Java compiler being used for compiling languages, and solutions containing Base Language code. Next, is a template for an **idea plugin** (see screenshot below) that contains dummy names, which you should replace with project-specific names. Each **idea plugin** ends up in an idea plugin descriptor, serialized to xml and packaged with the compiled plugin code. While these plugin descriptors specify a set of **names**, they additionally require a **version number**, optional **vendor information**, **content** referring to solutions and language described in same section and being packaged with the plugin. Finally, **runtime dependencies** lists other plugins that should be available in the MPS target environment where your plugin is deployed.
 
-Below the **idea plugin** is a **mps group** *<your solutions/languages group>* that you can use for grouping languages and solutions that you want to build and package in a plugin. After copying the template, please change   the **group** name accordingly to your project. Inside this **group**, you can either type the word **language** or **solution** on the cell containing the text **&lt;empty&gt;** to specify a **module** that you want to build with your build script. While you will normally list here the **language**s you want to build, you might also list the build solutions (**solution**s) for which you want to generate ant scripts. Next, you can specify in the **load from** section of your instantiated **module** a path to the .msd (solution) or .mpl (language) file that contains meta information for your **module**. While you can enter this path in a relative way using the "./" prefix, we encourage you to define a **macro** on top of your build script for resolving the file system path. Further, you should also create a **macro** for your repository, e.g. *&lt;your repository name&gt;.home*, that you can use as a base path for resolving the file system location of your **modules**. By using **macros** for this purpose, you can overwrite their values from outside the build script when executing the ant script that gets generated from your MPS build script.
+Below the **idea plugin** is a **mps group** *<your solutions/languages group>* that you can use for grouping languages and solutions that you want to build and package in a plugin. After copying the template, please change   the **group** name accordingly to your project. Inside this **group**, you can either type the word **language** or **solution** on the cell containing the text **&lt;empty&gt;** to specify a **module** that you want to build with your build script. While you will normally list here the **language**s you want to build, you might also list the build solutions (**solution**s) for which you want to generate Ant scripts. Next, you can specify in the **load from** section of your instantiated **module** a path to the .msd (solution) or .mpl (language) file that contains meta information for your **module**. While you can enter this path in a relative way using the "./" prefix, we encourage you to define a **macro** on top of your build script for resolving the file system path. Further, you should also create a **macro** for your repository, e.g. *&lt;your repository name&gt;.home*, that you can use as a base path for resolving the file system location of your **modules**. By using **macros** for this purpose, you can overwrite their values from outside the build script when executing the Ant script that gets generated from your MPS build script.
 
 Next, in **default layout**, we describe the structure of our packaged artifacts. Inside our template, we configure the build to package our compiled plugin (*yourplugin*) inside a zip file (*&lt;your plugin.zip&gt;*). Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) into multiple smaller chunks while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation and  compilation, it does not influence the layout of classes or packaging of plugins. It's good practice to leave this options disabled, because MPS will interrupt code generation for your build script with an error message, pointing you to cycles
 between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
 
 ![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/projectStructure.png)
 
-# <a name="gradleScript"></a>Resolving the mbeddr/platform Release
+# <a name="antScript"></a>Ant Script Template
 
-You can either download the *mbeddr* and the *mbeddr platform* release from our [GitHub release page](https://github.com/mbeddr/mbeddr.core/releases), or resolve these artifacts from our Nexus by using a Gradle script that can be found inside the mbeddr.core repository:
+We describe in this section a template for writing Ant scripts that invoke other Ant scripts that we generate from MPS build solutions. The Ant script that you write based on this template will later be invoked by a Gradle script that takes care of dependency resolving, .e.g, resolving the mbeddr platform or mbeddr from a Nexus repository. You can find the template that we discuss in this section at the following file system location:
 
 ```
 mbeddr.core
-└─download.gradle
+└─code
+  └─languages
+    └─com.mbeddr.build
+      └─solutions
+        └─com.mbeddr.templates
+          └─build-template.xml
 ```
 
-This script provides three tasks, one for resolving the required MPS distribution (*resolveMPS*), one for resolving the mbeddr release (*resolveMbeddr*) and another one for resolving the mbeddr platform release (*resolvePlatform*). This script declares two variables that specify file system locations where resolved artifacts should be copied to, both paths can be overwritten from outside when executing the script. Per default, the resolved MPS is downloaded to a folder ```<current directory>/mps``` (*mpsLocation*), whereas mbeddr and the mbeddr platform is downloaded to ```<current directory>artifacts``` (*artifacstLocation*).
+This template contains a couple of variable parts enclosed in angle brackets that you have to specify for your actual build project (described later) and is organized as following: (1) the *validations* section contains rules that validate the presence of required Ant properties, (2) the *misc properties* section embodies a set of Ant properties that specify file system paths and names of Ant targets in generated Ant scripts, (3) the *your project* section is created for each each build project (generated Ant script) and describes where the generated Ant scripts can be found at build time, (4) the *targets* section contains a *clean* target that is responsible for deleting previously generated files (clean-generated-code.task) and assembled plugins (clean-plugins.task), and is a dependency for the second target *build*, which invokes two targets on a generated Ant script to invoke code generation (generate-code.task) and assemble a plugin from the generated code (build-plugin.task). To use this template for your build project, replace the following variable parts according to your MPS project:
 
+* ```<your-repository-root.home>``` a property that points to the root directory of your repository
+* ```<your project name>``` the name of your build project, e.g., com.baselanguage.unless
+* ```<target directory>``` the folder where the generated Ant script can be found (just the folder, not the complete path)
+* ```<generated ant script name>```  the name of the generated Ant script (just the name, no path or file extension)
 
-# <a name="executingScripts"></a>Executing generated Ant Scripts
+# <a name="GradleScriptTemplate"></a>Gradle Script Template
 
-Before executing a generated ant script, we first of all make sure all dependencies are in place. For the [mbeddr platform exaple](#ExamplePlatformProject), this comprises resolving MPS and additionally the mbeddr platform release. In contrast, the [mbeddr exaple](#ExampleMbeddrProject) requires the mbeddr release and MPS. While we could download these artifacts for both example projects from the [release page](https://github.com/mbeddr/mbeddr.core/releases) and MPS from the [JetBrains release page](https://www.google.de/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwjM2tmyiqDOAhVCApoKHaX0ClAQjBAIJTAB&url=https%3A%2F%2Fconfluence.jetbrains.com%2Fdisplay%2FMPS%2FDownload%2BMPS&usg=AFQjCNF8jFWPR461a0wA6zdw4ekG0cs18g&bvm=bv.128617741,d.bGs), we use a [gradle script](#gradleScript) to resolve these artifacts. The following command demonstrates how we invoke this script in the mbeddr.core repository root from the command line to resolve the mbeddr platform distribution and MPS:
-```
-gradle -b download.gradle resolveMPS resolvePlatform
-```
-Afterwards, we will see the artifacts shown below on the file system of the mbeddr.core repository. 
+We describe in this section a template for writing a Gradle script that we use during the build to resolve dependencies and to invoke an Ant script acting as a wrapper for Ant scripts that we generate with MPS. You can find the Gradle template at the following file system location:
+
 ```
 mbeddr.core
-└─artifacts
-  └─artifacts
-    └─com.mbeddr.platform.distribution
-      └─platform-distribution.zip
-└─MPS
+└─code
+  └─languages
+    └─com.mbeddr.build
+      └─solutions
+        └─com.mbeddr.templates
+          └─build-template.gradle
 ```
 
-Next, remember, paths specified in **macros** will not be correct for your local machine, hence, we have to update them for your build environment. We don't do this inside the MPS build script, instead, we overwrite these values from the command-line, passing a set of arguments using the following syntax: ```-D<name>=<value>```. In the snippet below, we do this for *Dartifacts.root* and *mps.home*, providing the path of the resolved *MPS* folder that is located inside the mbeddr.core repository (e.g., C:/repos/mbeddr.core/MPS). To execute the generated ant script, we invoke the targets *clean*, *generate*, and *assemble*. The following snippet shows the complete command being executed in the folder where your generated script is located:
-```
-ant -Dmps.home=<path to mbeddr.core repo>/MPS -Dartifacts.root=<path to mbeddr.core repo>/artifacts -f build.xml clean generate assemble
-```
-After executing your build script, you will find your packaged plugin at the following file system location:
-```
-<folder where your generated ant script is located>
-└─ <your generated ant script>.xml (your generated ant script)
-└─ build
-   └─ artifacts
-      └─ <name of your build solution>
-      └─ <name of your packaged plugin>.zip
-```
+This template contains a couple of variable parts enclosed in angle brackets that you have to specify for your actual build project (described later). To use this template for your build project, replace the following variable parts according to your MPS project:
+
+* ```<dependency version>```: the version of a dependency (e.g., ```ext.mbeddrVersion = '1.0.+'``` latest build of version 1.0.x)
+* ```<dependency repositories>```: URLs of repositories that contain artifact dependencies
+* ```<dependency name>```: the name of a configuration that will later be linked to an artifact dependency (e.g., ```mbeddrArtifact```)
+* ```<dependency name> "<groupId>:<artifactId>:$<version>"```: declaration of a dependency (e.g., ```mbeddrArtifact "com.mbeddr:core:$mbeddrVersion"```)
+* ```<repository root macro>```: the name of a **macro** that specifies in an MPS build script the file system location of a repository root (e.g., ```mbeddr.github.core.home```)
+* ```<wrapper Ant script>```: name of an Ant script that acts as a wrapper for invoking other Ant scripts that we generate with MPS (e.g., ```build.xml```)
+* ```<ant target>```: name of the Ant **target** that is located inside the wrapper Ant script (see item before) and used for building your MPS project (e.g., ```build```)
+
+# <a name="PublishingArtifacts"></a>Publishing Artifacts
+
+So far we have described how you can resolve dependencies such as mbeddr or the mbeddr platform from an artifact repository, and how MPS build scripts are written and executed. Setting up such a build chain is sufficient for many projects, however, in your own project you might get to the point where you have to publish your build artifacts to a repository, e.g., a Nexus. This is usually the case for software components that are used by other projects as a platform (e.g., the mbeddr platform). In this section, we describe the parts of a Gradle script that we use to publish different MPS versions to our own Nexus repository. You can use this build script (located at the following location: ```mbeddr.core/build/thirdparty/mps/build.gradle```) as a basis to introduce publishing rules in your own Gradle script. This script downloads a specific version of MPS from the web and publishes this artifact to our Nexus repository. We do not describe the code from line 1 to 29, since it is just responsible for downloading MPS. What is interesting for us is the *publishMPS* **task** (see code snippet below) that is executed after unzipping the downloaded MPS (**dependsOn: unzipMPS**) and is of **type** *Zip*, thus providing a zip file (the downloaded MPS) as output:
+
+```task publishMPS(type: Zip, dependsOn: unzipMPS) {
+    from mpsUnpackedDir
+}```
+
+Further, we define on line 36 an **artifact** representing the file output of *publishMPS* and being of **type** *default* (describes the file structure, e.g. **archives**, **text** or **default**):
+
+```artifacts {
+    'default' publishMPS
+}```
+
+At the end of the file, we define the publication to be of type **MavenPublication** and provide meta information such as a **groupId**, an **artifactId** and a **version** number. Further, we specify *publishMPS* as *artifact* to be published, hence, Gradle will publish the output that the **task** *publishMPS* provides:
+
+```publishing {
+	publications {
+		mps(MavenPublication) {
+			groupId 'com.jetbrains'
+			artifactId 'mps'
+			version mpsBuild
+			artifact publishMPS
+		}
+	}
+}```
+
+Finally, what is missing in this build script is the declaration of the repository to which artifacts get published. Because the mbeddr build is setup as a multi-project build, information such as the publication declaration is spread across different build scripts. Depending on the size of your project, it usually makes sense to start with a single Gradle script, instead of setting up a multi-project build up front, which requires more effort and knowledge about Gradle. The code snippet below shows the repository declaration that can be found in another Gradle script (located at the following file system location: ```mbeddr.core/build/thirdparty/build.gradle```). In this code snippet, we declare a **maven** repository and register credentials for it, if they are provided at build time (e.g., by invoking the Gradle script with ```-PnexusUserName='John Doe' -PnexusUserName='<password>'```). The repository URL is stored in the variable **releaseRepository** that is declared in another Gradle script (located at the following file system location: ```mbeddr.core/build.gradle```). 
+
+```publishing {
+	repositories {
+		maven {
+			if (project.hasProperty('nexusUsername')) {
+				credentials {
+					username project.getProperty('nexusUsername')
+					password project.getProperty('nexusPassword')
+				}
+			}
+			url project.releaseRepository
+		}
+	}
+}```
+
+To publish artifacts, Gradle provides for each publication, e.g., *mps*, a dedicated **task**. You can see the list of available tasks by typing ```gradle tasks``` on the command line. For the script above, you will see a task *publishMpsPublicationToMavenRepository* in the list. If you have the required credentials, you can simply type ```gradle publishMpsPublicationToMavenRepository``` on the command line to download MPS and publish the resulting artifact in the mbeddr Nexus.
 
 # <a name="customRCP"></a> Packaging a custom RCP
 
@@ -282,9 +460,10 @@ The channel chosen from the update.xml.
 
 Once you have your custom RCP build of MPS you will notice that it will still interfere with a normal MPS installation. For instance plugins, settings and cache are stored in the same location as for a normal MPS.  You can control the location of these with an idea.properties file which has to be placed in the `bin` directory of your RCP. A sample file might look like this:
 
-```INI
+```
+INI
 #---------------------------------------------------------------------
-# Uncomment this option if you want to customize path to MPS config folder
+# Uncomment if you want to customize path to MPS config folder
 #---------------------------------------------------------------------
 idea.config.path=${user.home}/.mbeddr/config
 
@@ -329,7 +508,7 @@ Replacing an older MPS version with a newer version of MPS by manually copying t
 
 #### In TestInfo, path variables fail to denote project path
 
-For being able to run tests on different machines, paths are usually encoded with patch variables (e.g., myproject.code), instead of using absolute paths (e.g., C:/myproject/code). For type system and editor tests, these paths are specified in a **TestInfo** file that lives inside a model where tests are located. Because the command line build requires information about these paths as well, you must specify them in build scripts that execute tests. This is achieved by declaring a folder **macro** that is prefixed with the name *mps.macro.*, e.g. declaring for a **path variable** *myproject.code* a folder **macro** *mps.macro.myproject.code*. Thus, while executing the ant script generated from your test build script, MPS instantiates the specified **path variables** with their respective values (file system paths).
+For being able to run tests on different machines, paths are usually encoded with patch variables (e.g., myproject.code), instead of using absolute paths (e.g., C:/myproject/code). For type system and editor tests, these paths are specified in a **TestInfo** file that lives inside a model where tests are located. Because the command line build requires information about these paths as well, you must specify them in build scripts that execute tests. This is achieved by declaring a folder **macro** that is prefixed with the name *mps.macro.*, e.g. declaring for a **path variable** *myproject.code* a folder **macro** *mps.macro.myproject.code*. Thus, while executing the Ant script generated from your test build script, MPS instantiates the specified **path variables** with their respective values (file system paths).
 
 #### Missing JAR dependency in build scripts
 

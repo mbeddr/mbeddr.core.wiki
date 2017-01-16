@@ -306,19 +306,24 @@ This template contains a couple of variable parts enclosed in angle brackets tha
 
 So far we have described how you can resolve dependencies such as mbeddr or the mbeddr platform from an artifact repository, and how MPS build scripts are written and executed. Setting up such a build chain is sufficient for many projects, however, in your own project you might get to the point where you have to publish your build artifacts to a repository, e.g., a Nexus. This is usually the case for software components that are used by other projects as a platform (e.g., the mbeddr platform). In this section, we describe the parts of a Gradle script that we use to publish different MPS versions to our own Nexus repository. You can use this build script (located at the following location: ```mbeddr.core/build/thirdparty/mps/build.gradle```) as a basis to introduce publishing rules in your own Gradle script. This script downloads a specific version of MPS from the web and publishes this artifact to our Nexus repository. We do not describe the code from line 1 to 29, since it is just responsible for downloading MPS. What is interesting for us is the *publishMPS* **task** (see code snippet below) that is executed after unzipping the downloaded MPS (**dependsOn: unzipMPS**) and is of **type** *Zip*, thus providing a zip file (the downloaded MPS) as output:
 
-```task publishMPS(type: Zip, dependsOn: unzipMPS) {
+```
+task publishMPS(type: Zip, dependsOn: unzipMPS) {
     from mpsUnpackedDir
-}```
+}
+```
 
 Further, we define on line 36 an **artifact** representing the file output of *publishMPS* and being of **type** *default* (describes the file structure, e.g. **archives**, **text** or **default**):
 
-```artifacts {
+```
+artifacts {
     'default' publishMPS
-}```
+}
+```
 
 At the end of the file, we define the publication to be of type **MavenPublication** and provide meta information such as a **groupId**, an **artifactId** and a **version** number. Further, we specify *publishMPS* as *artifact* to be published, hence, Gradle will publish the output that the **task** *publishMPS* provides:
 
-```publishing {
+```
+publishing {
 	publications {
 		mps(MavenPublication) {
 			groupId 'com.jetbrains'
@@ -327,11 +332,13 @@ At the end of the file, we define the publication to be of type **MavenPublicati
 			artifact publishMPS
 		}
 	}
-}```
+}
+```
 
 Finally, what is missing in this build script is the declaration of the repository to which artifacts get published. Because the mbeddr build is setup as a multi-project build, information such as the publication declaration is spread across different build scripts. Depending on the size of your project, it usually makes sense to start with a single Gradle script, instead of setting up a multi-project build up front, which requires more effort and knowledge about Gradle. The code snippet below shows the repository declaration that can be found in another Gradle script (located at the following file system location: ```mbeddr.core/build/thirdparty/build.gradle```). In this code snippet, we declare a **maven** repository and register credentials for it, if they are provided at build time (e.g., by invoking the Gradle script with ```-PnexusUserName='John Doe' -PnexusUserName='<password>'```). The repository URL is stored in the variable **releaseRepository** that is declared in another Gradle script (located at the following file system location: ```mbeddr.core/build.gradle```). 
 
-```publishing {
+```
+publishing {
 	repositories {
 		maven {
 			if (project.hasProperty('nexusUsername')) {
@@ -343,7 +350,8 @@ Finally, what is missing in this build script is the declaration of the reposito
 			url project.releaseRepository
 		}
 	}
-}```
+}
+```
 
 To publish artifacts, Gradle provides for each publication, e.g., *mps*, a dedicated **task**. You can see the list of available tasks by typing ```gradle tasks``` on the command line. For the script above, you will see a task *publishMpsPublicationToMavenRepository* in the list. If you have the required credentials, you can simply type ```gradle publishMpsPublicationToMavenRepository``` on the command line to download MPS and publish the resulting artifact in the mbeddr Nexus.
 

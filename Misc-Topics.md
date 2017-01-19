@@ -94,4 +94,4 @@ Tamas made a good video to set up IntelliJ for remote debugging of MPS on Mac (s
 
     set ADDITIONAL_JVM_ARGS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
 
-(line 39 in my casee)
+(line 39 in my case)

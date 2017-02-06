@@ -185,43 +185,6 @@ java options <project default>
   copy resources false 
 ```
 
-### Build Script Generation
-
-At this time, you have a `BuildProject` with all required `BuildFolderMacros` and `Configurations` in it (see section above). Further, you are able to generate the respective ant script from it: generating the ant script within MPS should not fail. Due to versioning-related reasons, we do not check-in generated ant scripts, but use a special script for build script generation, which is executed as a first build step. You have to make sure code generation does not fail on your machine, otherwise it will fail on the build server as well. 
-The `BuildProject` for the build script generation is named "com.mbeddr.allScripts.build", located in 'mbeddr.core/code/languages/com.mbeddr.build/solutions/com.mbeddr.allScripts'. In case you created your `BuildProject` inside a build solution already listed in "com.mbeddr.allScripts.build", then build script generation is already enabled and no further work is necessary. Otherwise, please add your build solution to this `BuildProject` according to the other already contained build solutions.
-
-### Build Server Integration
-
-To make sure the build server executes your script, you have to add it to our global 'build.xml', located in 'mbeddr.core/code/languages'. We do this in three steps: first of all create a bunch of properties that specify the name of the generated ant script and where it is located. Next, create a new target that invokes our ant script and finally call this target either from run-tests or in build-languages - this depends on the kind of script you have written.
-
-We start by creating the required ant properties. In the code snippet below you can see them for our example `BuildProject` "com.mbeddr.misc": the first property '<name>.build-file.location' points to the file system location where "com.mbeddr.allScripts.build" will generate your ant script to. The path is prefixed with "${mbeddr.scripts.base-path}" (the base path for all generated scripts), followed by the name of your `BuildProject` (a folder to which the ant script will be generated). Next, the second property '<name>.build-file.name' holds the name of the generated ant script.
-
-```
-<!-- mbeddr.misc -->
-<property name="com.mbeddr.misc.build-file.location" value="${mbeddr.scripts.base-path}/com.mbeddr.misc" />    
-<property name="com.mbeddr.misc.build-file.name" value="build.xml" /> 
-```
-
-After creating the properties, we now setup an ant target that invokes the ant script generated from your `BuildProject`. The ant target's name should start with "build-" in case your script builds languages, otherwise with "test-". In the code snippet below you can see how we would setup the target for our example language-building build script "com.mbeddr.misc": 'antfile' retrieves the name of the generated ant script from our previously defined property "com.mbeddr.misc.build-file.name" and 'dir' uses the other property for getting the file system location. We call two targets on this script: 'generate-code.task' triggers code generation and 'build-plugin.task' packages a plugin from the generated code. In case your script is used for executing tests, please add an additional antcall invoking the target '${run-tests.task}', which executes the tests.
-
-```
-<target name="build-misc">
-	<ant antfile="${com.mbeddr.misc.build-file.name}" dir="${com.mbeddr.misc.build-file.location}" target="${generate-code.task}" />	 			
-	<ant antfile="${com.mbeddr.misc.build-file.name}" dir="${com.mbeddr.misc.build-file.location}" target="${build-plugin.task}" />
-</target>
-```
-
-Finally, we have to make sure our script/target is invoked. This is achieved by calling it from one of mbeddr's main targets 'build-languages' or 'build-and-run-tests'. The actual decision from where to call it depends on wether your build script builds a language or executes tests. Further, you have to make sure your script is invoked after your dependencies have been built. The languages built by our example build script "com.mbeddr.misc" depend on mbeddr. Hence, we invoke our newly created ant target after "build-platform-and-mbeddr" has been built (see code snippet below).
-
-```	
-<target name="build-languages" >
-	<antcall target="build-sl-all" />
-	<antcall target="build-platform-and-mbeddr" />
-	<antcall target="build-misc" />
-</target> 	
-```
-
-After adding in 'build-languages' or 'build-and-run-tests' an antcall to your target, it will be invoked locally when executing mbeddr's buildLanguages.sh and on the build server as well.
 
 ### Building a Release
 

@@ -36,6 +36,9 @@ Currently this will rebuild some of the plugins no matter if they have been buil
 Running tests and using all of mbeddr like the debugger and `Makefile` execution, requires some additional tools. There are different ways to get theses tool depending on the platform that you work on. We currently officially support Windows and macOS. Linux support is provided on a best afford bases (Pull requests are always welcome!). On Linux simply use the normal way of your distro to install the tool mentioned above.
 
 #### Windows
+
+* If you have already used mbeddr with the windows installer we provde the only thing you need to install is ant!*
+
 We recommend to use [mingw](http://www.mingw.org) to install the needed tools. The packages to install are:
 
 * mingw32-gcc (v 4.8.1)
@@ -69,6 +72,32 @@ brew update
 brew install gdb76
 ```
 
+** homebew will print some additional instructions to be performed, please follow them otherwise GDB will not work and mbeddr will not be able to debug!**
 
 ### Running tests
 
+To run all of the tests, especially the analyses tests you will need CBMC as a additional tool. CBMC can be obtained from [here](http://www.cprover.org/cbmc/). 
+
+After CBMC has been installed running:
+
+```
+# On macOS/Linux
+./gradlew test_mbeddr
+
+# On Windows
+gradlew.bat test_mbeddr
+```
+
+Will build and execute all the tests of mbeddr. 
+
+### Tool versions
+If not otherwise stated in one of the platform specific sections above the minimum required versions for mbeddr are:
+
+* Ant: 1.9
+* CBMC: 5.6
+* GCC: 4.8
+* GDB: 7.6
+* Graphviz: 2.30
+* Java: 1.8
+* Make: 3.81
+* MPS: 3.4.3

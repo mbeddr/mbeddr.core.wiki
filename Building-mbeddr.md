@@ -37,7 +37,7 @@ Running tests and using all of mbeddr like the debugger and `Makefile` execution
 
 #### Windows
 
-* If you have already used mbeddr with the windows installer we provde the only thing you need to install is ant!*
+*If you have already used mbeddr with the windows installer we provide, the only thing you need to install is [ant](https://wiki.apache.org/ant/AntOnWindows)!*
 
 We recommend to use [mingw](http://www.mingw.org) to install the needed tools. The packages to install are:
 
@@ -72,7 +72,7 @@ brew update
 brew install gdb76
 ```
 
-** homebew will print some additional instructions to be performed, please follow them otherwise GDB will not work and mbeddr will not be able to debug!**
+** homebrew will print some additional instructions to be performed, please follow them otherwise GDB will not work and mbeddr will not be able to debug!**
 
 ### Running tests
 

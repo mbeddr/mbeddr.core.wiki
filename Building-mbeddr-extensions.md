@@ -533,6 +533,10 @@ To make specified modules available in the completion menu of your **test module
 
 ### Command-Line Build
 
+#### Self-packaging Build Solutions
+
+Due to a bug in MPS' build language, MPS build scripts packaging themselves (e.g., mbeddr platform build script packages its build solution) need to have a dependency on the jetbrains.mps.build.workflow.preset solution. Not adding this dependency will result in an IllegalArgumentException when executing the ANT script that has been generated from such an MPS build script. This bug is logged in the MPS Youtrack: https://youtrack.jetbrains.com/issue/MPS-25921
+
 #### Running tests aborts with errors
 
 This may be due to the permission limit of MPS. To get over this, please modify the permission as *modifiable*.

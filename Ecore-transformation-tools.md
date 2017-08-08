@@ -2,7 +2,8 @@ Ecore transformation tools is a set of plugins and APIs that permit transformati
 
 # User- Perspective
 
-     From the user-perspective, the Ecore transformation tools are available as a pop-up menu within the respective contexts. 
+From the user-perspective, the Ecore transformation tools are available as a pop-up menu within the respective contexts.
+     
 
 1. Upon right-clicking the "Structure" aspect of a new Language, the "Import Ecore meta-model into MPS" is available as an option. The user simply chooses the corresponding meta-model file which will be imported as concepts(class, interface, and enums) inside the language.
 

@@ -21,7 +21,7 @@ From the developer perspective, the Ecore transformation tools are all in the _m
 
 Meta-model importer
 
-    The meta-model importer gets as input an Ecore/Xcore file representing an EMF meta-model. Both Ecore and Xcore files have the capability to represent the same EMF meta-model in different fashions. The ecore file uses an XML representation, whereas an XCORE file uses a java-interface like representation. Thanks to the EMF API and resource loaders, our importer is able to process both types of files without issues. The meta-model performs the following (on a high level):
+The meta-model importer gets as input an Ecore/Xcore file representing an EMF meta-model. Both Ecore and Xcore files have the capability to represent the same EMF meta-model in different fashions. The ecore file uses an XML representation, whereas an XCORE file uses a java-interface like representation. Thanks to the EMF API and resource loaders, our importer is able to process both types of files without issues. The meta-model performs the following (on a high level):
 
     * Import all non-abstract classes as concepts.
     * Import all abstract classes as interface concepts.
@@ -41,7 +41,7 @@ Meta-model importer
 
 The Model Importer/Exporter
 	
-	Both the model importer and exporter work in similar fashion. The model exporter exports the model instance of MPS meta-models as xml and the model importer uses the xml file to generate model instances. Both the model importer and exporter use the SModel API (MPS) and EMF API(EMF) to create nodes, parse the xml files and so on. The implementation is pretty straight forward. 
+Both the model importer and exporter work in similar fashion. The model exporter exports the model instance of MPS meta-models as xml and the model importer uses the xml file to generate model instances. Both the model importer and exporter use the SModel API (MPS) and EMF API(EMF) to create nodes, parse the xml files and so on. The implementation is pretty straight forward. 
 
 	* The model importer parses the xml file, and for every node in the xml it searches for corresponding class in the meta-model and creates an instance of the corresponding concept in MPS. The mapping between the class in EMF and the concept in MPS is performed using simple class name search and this assumes that the imported meta-model in EMF and MPS share the same class names. This is currently ensured by the meta-model importer.
 

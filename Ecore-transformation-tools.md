@@ -56,11 +56,11 @@ The testing framework includes a runtime and two language extensions.
 
 1. The first language extension allows testers to specify the meta-model file in EMF(ecore/xcore file) and the expected meta-model. These are then used by the testing runtime to invoke the meta-model importer and assert if the imported meta-model and the expected meta-model are equal. This internally uses the MPS Node Comparator framework.
 
-        ![meta model test](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/meta-modeltest.PNG)
+![meta model test](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/meta-modeltest.PNG)
 
 2. The second language extension allows testers to simultaneously test the model-importer and model-exporter. The tester simply needs to specify the two meta-models (MPS language and EMF ecore file) and the model instance to be tested. The testing framework internally uses the model-exporter to export this model as an xml file, store it in a temporary location, then use the model-importer to import this xml file as a temporary model and finally assert if the imported model and the original model are equal using the MPS Node Comparator. 
 
-         ![model test ](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/modeltest.PNG)
+![model test ](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/modeltest.PNG)
 
 Future directions:
 

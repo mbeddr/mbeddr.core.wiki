@@ -66,27 +66,27 @@ And here is a newer version of the Makefile for the same model which is parallel
 
 `$(OBJODIR)/TestExternalOFiles.o: TestExternalOFiles.c  $(ALL_INCS_ExternalOFile) | $(OBJODIR)`
 
-	`$(vecho) "  CC $<"`
+`      $(vecho) "  CC $<"`
 
-	`$(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
+`      $(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
 
 `$(OBJODIR)/Unittest_Helper.o: Unittest_Helper.c  $(ALL_INCS_ExternalOFile) | $(OBJODIR)`
 
-	`$(vecho) "  CC $<"`
+`      $(vecho) "  CC $<"`
 
-	`$(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
+`      $(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
 
 `$(OBJODIR)/Unittest_Helper_NonIsolated.o: Unittest_Helper_NonIsolated.c  $(ALL_INCS_ExternalOFile) | $(OBJODIR)`
 
-	`$(vecho) "  CC $<"`
+`      $(vecho) "  CC $<"`
 
-	`$(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
+`      $(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
 
 `$(OBJODIR)/UnitTestMessages.o: UnitTestMessages.c  $(ALL_INCS_ExternalOFile) | $(OBJODIR)`
 
-	`$(vecho) "  CC $<"`
+`      $(vecho) "  CC $<"`
 
-	`$(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
+`      $(Q) $(CC) $(CFLAGS) $(ALL_INCDIR_FLAGS_ExternalOFile) -c -o $@ $<`
 
 
 `CompileSources: $(OBJODIR)/TestExternalOFiles.o  $(OBJODIR)/Unittest_Helper.o  $(OBJODIR)/Unittest_Helper_NonIsolated.o  $(OBJODIR)/UnitTestMessages.o`
@@ -97,13 +97,13 @@ And here is a newer version of the Makefile for the same model which is parallel
 
 `ExternalOFile$(EXEXT):    CompileSources`
 
-	`$(vecho) "  LD $@"`
+`      $(vecho) "  LD $@"`
 
-	`$(Q) $(CC) $(LDFLAGS) -o $@ $^ $(EXT_LIBDIR_FLAGS_ExternalOFile) $(EXT_LIB_FLAGS_ExternalOFile)`
+`      $(Q) $(CC) $(LDFLAGS) -o $@ $^ $(EXT_LIBDIR_FLAGS_ExternalOFile) $(EXT_LIB_FLAGS_ExternalOFile)`
 
 `else`
 
-	`$(vecho) "Cannot build $(TARGET_ExternalOFile)-specific 'ExternalOFile$(EXEXT)' application under $(HOST)."`
+`      $(vecho) "Cannot build $(TARGET_ExternalOFile)-specific 'ExternalOFile$(EXEXT)' application under $(HOST)."`
 
 `endif`
 

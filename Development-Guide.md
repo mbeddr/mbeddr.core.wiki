@@ -4,7 +4,7 @@ This document describes how we use git in the mbeddr project for contributing ch
 
 ## Commit messages
 
-In general our commit messages follow [this guide](https://chris.beams.io/posts/git-commit/) with some exceptions for minor changes that have no issue:
+In general we try to follow [this guide](https://chris.beams.io/posts/git-commit/) with some exceptions for minor changes:
 
 In case you commit a major change that relates to a GitHub issue, then your commit message should always start with a short title (less than 50 char), ideally it contains the title of the Github issue if it fits. If you can't fit the issue title please reference the issue Id with `#4711` notation in the title. The title is  followed by a **short** optional paragraph (not longer than 80 chars) describing the change:
 ```

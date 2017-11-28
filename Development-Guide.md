@@ -22,6 +22,8 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
 The optional paragraph at the end of your commit message contains further information about the change: tests were added or describe why the fix was necessary, maybe there are special conditions when the issue surfaces. This is also the place where you can put Github [issue command](https://help.github.com/articles/closing-issues-via-commit-messages/) to close or reference other issues.
 
+Further information and ideas how to write good commit messages can be [here](https://github.com/erlang/otp/wiki/writing-good-commit-messages) and [here](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
+
 ## Branches
 In our development process we make heavy use of branches. You should commit your changes on a branch, if your task requires more than one commit.
 

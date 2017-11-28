@@ -4,7 +4,9 @@ This document describes how we use git in the mbeddr project for contributing ch
 
 ## Commit messages
 
-In case you commit a major change that relates to a GitHub issue, then your commit message should always start with the issue title, followed by a **short** optional paragraph (not longer than 80 chars) describing the change:
+In general our commit messages follow [this guide](https://chris.beams.io/posts/git-commit/) with some exceptions for minor changes that have no issue:
+
+In case you commit a major change that relates to a GitHub issue, then your commit message should always start with a short title (less than 50 char), ideally it contains the title of the Github issue if it fits. If you can't fit the issue title please reference the issue Id with `#4711` notation in the title. The title is  followed by a **short** optional paragraph (not longer than 80 chars) describing the change:
 ```
 ClassCastException on FilteringActionManager #1207
 
@@ -193,7 +195,6 @@ For preparing a mbeddr release, you can modify the version number that is set fo
 ``` -PmajorVersion=1 -PbuildVersion=0 -PminorVersion=0000 build_mbeddr publishMbeddrAllInOnePublicationToMavenRepository``` 
 
 ![version numbers in MPS build scripts](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/versionnumbers.png)
-
 
 
 

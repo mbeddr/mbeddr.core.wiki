@@ -5,10 +5,10 @@ After cloning the repository, the only thing you need to do is to run:
 
 ```
 # on Mac/Linux
-./gradlew
+./gradlew build_mbeddr
 
 # on Windows
-gradlew.bat
+gradlew.bat build_mbeddr
 ```
 
 This will start the build; it will build the complete mbeddr platform and the mbeddr C languages on top of it. It will NOT run any of the tests!

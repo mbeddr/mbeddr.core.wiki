@@ -33,7 +33,7 @@ Currently, this will rebuild some of the plugins no matter whether they have bee
 
 
 ### Installing additional tools
-Running tests and using all of mbeddr like the debugger and `Makefile` execution requires some additional tools. There are different ways to get theses tool depending on the platform that you work on. We currently officially support Windows and macOS. Linux support is provided on a best effort basis (Pull requests are always welcome!). On Linux, simply use the normal way of your distribution to install the tool mentioned above.
+Running tests and using all of mbeddr like the debugger and `Makefile` execution requires some additional tools. There are different ways to get these tools depending on the platform that you work on. We currently officially support Windows and macOS. Linux support is provided on a best effort basis (Pull requests are always welcome!). On Linux, simply use the normal way of your distribution to install the tool mentioned above.
 
 #### Windows
 

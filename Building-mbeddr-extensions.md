@@ -6,7 +6,7 @@ This section explains how you can setup a build for an MPS project that depends 
 
 ![Build Setup](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/build-setup.png)
 
-## <a name"ExamplePlatformProject"></a> Example Base Language Extension
+## <a name="ExamplePlatformProject"></a>Example Base Language Extension
 
 In this section, we describe an example Base Language (MPS' Java implementation) extension that we have built on top of the mbeddr platform. The complete source code for this example is located in the language module *com.baselanguage.unless* that is part of the mbeddr.core repository and can be found at the following file system location:
 

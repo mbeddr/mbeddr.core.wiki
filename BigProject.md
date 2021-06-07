@@ -20,5 +20,5 @@ A better approach is to use the BigProject containted in the mbeddr repository. 
 4) Open project `mbeddr.core\tools\BigProject` with MPS (currently 2020.3.3)
 5) Wenn the migration wizards starts automatically, execute migrations, otherwise  
   a) Check for the popup "Migration suspended" in the right bottom corner. It will tell you, which languages are not build/deployed  
-  b) (Re-)build all languages in that list (usually all languages and a set of solutions need to be build for the wizard to start automatically
+  b) (Re-)build all languages in that list (usually all languages and a set of solutions need to be build for the wizard to start automatically)
 		

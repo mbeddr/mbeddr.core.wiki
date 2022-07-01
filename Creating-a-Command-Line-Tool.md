@@ -11,7 +11,8 @@ public class CommandLineTool {
       .withDefaultPlugins()
       .withBootstrapLibraries();
     config.addPlugin("http-support", "jetbrains.mps.ide.httpsupport");
-    final Environment env = IdeaEnvironment.getOrCreate(config);
+    final IdeaEnvironment env = new IdeaEnvironment(config);
+    env.init();
 
     final Project project = env.openProject(new File(projectPath));
     Throwable thrown = null;
@@ -53,5 +54,15 @@ task runCommandLineTool(type: JavaExec) {
     main = 'CommandLineTool' 
     classpath file('solutions/commandlinetool/classes_gen') // Location of CommandLineTool.class
     classpath fileTree("$mps_home/lib") // $mps_home points to the MPS installation
+}
+```
+
+Alternatively, MSP can be added to de gradle dependencies block: 
+
+```groovy
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.2'
+    implementation fileTree("$mps_home/lib")
 }
 ```

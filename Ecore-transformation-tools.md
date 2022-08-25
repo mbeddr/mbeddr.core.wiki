@@ -28,12 +28,11 @@ The meta-model importer gets as input an Ecore/Xcore file representing an EMF me
 * Import all enums as enumeration concepts. EMF permits enums with non-unique representations which is not permitted in MPS. To handle this issue, our importer simply generates unique values starting from 0 with increments of 1 for enums which donot have unique values.
 * Import all properties of classes as attributes. The properties of type int, char and string are imported as is with the corresponding EMF primitive types. The properties of enum types are also mapped accordingly. The properties of any EMF type that is not one of the previously explained types is mapped to a string type with an annotation _EMFDatatype_. The value of this annotation is set to a _concept_ from the _ecore_ language which contains a concept for each EMF data type permissible. We acquired this list of data types from the EMF api. 
 
-    ![enum import](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/enum.PNG)
+    ![enum import](https://user-images.githubusercontent.com/88385944/186699854-52464c56-096f-4000-927e-b53a9512ff47.png)
 
 * Import all sub-class -> super-class/interface relationship as is, except for cases of multiple inheritance. Whenever there is a case of multiple inheritance, our importer creates interfaces that correspond to the superclasses and map the sub-class to the corresponding generated super-class. This is a popular method of mapping multiple inheritance to single inheritance systems. 
 
-    ![multiple inheritance import](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/multipleinheritance.PNG)
-
+    ![multiple inheritance import](https://user-images.githubusercontent.com/88385944/186700153-17ffff12-addd-41b2-be81-cd990aadfe40.png)
 
 In addition to the above mentioned steps, the meta-model importer also creates a copy of the imported Ecore/Xcore file into the folder of the imported language and creates a new node called EcoreFileInfo which points to the copied file.
 
@@ -56,11 +55,11 @@ The testing framework includes a runtime and two language extensions.
 
 1. The first language extension allows testers to specify the meta-model file in EMF(ecore/xcore file) and the expected meta-model. These are then used by the testing runtime to invoke the meta-model importer and assert if the imported meta-model and the expected meta-model are equal. This internally uses the MPS Node Comparator framework.
 
-![meta model test](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/meta-modeltest.PNG)
+![meta model test](https://user-images.githubusercontent.com/88385944/186700400-83da3400-4c07-4b4a-a9cd-9cbd24231df1.png)
 
 2. The second language extension allows testers to simultaneously test the model-importer and model-exporter. The tester simply needs to specify the two meta-models (MPS language and EMF ecore file) and the model instance to be tested. The testing framework internally uses the model-exporter to export this model as an xml file, store it in a temporary location, then use the model-importer to import this xml file as a temporary model and finally assert if the imported model and the original model are equal using the MPS Node Comparator. 
 
-![model test ](https://github.com/mbeddr/mbeddr.core/blob/master/ecore_wiki/modeltest.PNG)
+![model test ](https://user-images.githubusercontent.com/88385944/186700475-94f5bb70-d0bf-47b6-9197-f7b6b9577f73.png)
 
 Future directions:
 

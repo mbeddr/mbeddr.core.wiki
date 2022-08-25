@@ -4,7 +4,7 @@ This page describes how you can setup a build for your MPS projects that either 
 
 This section explains how you can setup a build for an MPS project that depends on the mbeddr platform. Such a dependency can arise if you have concepts in your languages that extend concepts from the mbeddr platform, or if you use languages from the mbeddr platform to implement your languages. In this section, we illustrate an example language extension that is implemented by using languages from the mbeddr platform, and define a build setup for this language according to the structure shown in the figure below: (1) we write an MPS build script for this language and generate an Ant script from it (bottom boxes), (2) write and Ant script that is responsible for executing the generated Ant script (box in the middle), and a Gradle script (box on top) that takes care of dependency resolving by downloading these from an artifact repository (boxes on the right) and invokes this manually written Ant script to build a plugin for the language.
 
-![Build Setup](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/build-setup.png)
+![Build Setup](https://user-images.githubusercontent.com/88385944/186705179-7c3dc88c-5a3b-402c-b98d-4224a83c80b4.png)
 
 ## <a name="ExamplePlatformProject"></a>Example Base Language Extension
 
@@ -34,7 +34,7 @@ In this section, we use this template to setup a build script for the previously
 
 The screenshot below shows the build script *[com.baselanguage.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* that we have written for our language module *com.baselanguage.unless* by using the template that we have described before ([platform-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)). You can find this MPS build script in the MPS project *com.mbeddr.build-examples* (described above). In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains an **mps group** *com.baselanguage.unless* that contains a **lanuage** *com.baselanguage.unless*, referring to the .mpl file via the **macro** *mbeddr.github.core.home*. Running code generation on the build solution will generate an Ant script that we can directly invoke from the command-line.
 
-![Build script for the *UnlessStatement*](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unless-baselanguage.png)
+![Build script for the *UnlessStatement*](https://user-images.githubusercontent.com/88385944/186705397-a12969dc-9eed-4835-b2a7-e05557424254.png)
 
 After running code generation on the build solution that contains our build script, you will find at the file system location shown below a generated file *build.xml* representing an Ant script:
 
@@ -210,7 +210,7 @@ mbeddr.core
 
 The notion behind this example is to illustrate based on an *UnlessStatement* that we have written as an mbeddr extension how the previously described build script templates are used for writing a real-world build script. The language depends on mbeddr, because *UnlessStatement* extends mbeddr *Statement* and holds an *Expression*. More specifically, our implementation depends on the language module **com.mbeddr.statement** (contains *Statement*) and **com.mbeddr.expression** (contains *Expression*). The build script *[com.mbeddr.unless.build](http://localhost:8080/select/com.mbeddr.build-examples/r:d7c14aa9-9080-4a29-893b-3b99c2ad5121/6015510775739874575/)* (shown in the screenshot below) for our language *com.mbeddr.unless* reflects this dependency and is based on the template build script for the mbeddr platform ([mbeddr-extension.template](http://localhost:8080/select/com.mbeddr.build/r:fdbb1bf0-18e7-434d-a58c-3f2b4dbf847d/4938592026144194254/)) that we have described before. In addition to content from the template, this build script contains a **macro** *mbeddr.github.core.home* that points to the *repository root* and specifies the value of *artifacts.root* to point to a folder *artifacts* located right underneath the repository root. Further, the script enriches the **idea plugin** from the template with additional information and contains a **mps group** *com.mbeddr.unless* that contains a **lanuage** *com.mbeddr.unless*, referring to the .mpl file via the macro *mbeddr.github.core.home*. Running code generation on the build solution will generate the Ant script that we can directly invoke from the command-line.
 
-![Build script for the *UnlessStatement*](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/unlessBuild.png)
+![Build script for the *UnlessStatement*](https://user-images.githubusercontent.com/88385944/186705566-11789555-e5f2-4a34-9d14-7fdb8ffa6391.png)
 
 After running code generation on the build solution that contains our build script, we will find a generated build.xml representing an Ant script at the following file system location:
 
@@ -242,11 +242,11 @@ Finally, the build solution contains the build script [com.mbeddr.unless.sandbox
 
 Build scripts declare on top (see screenshot below) a set of **macros** that we use for resolving paths during the build, e.g., *mps.home* refers to your MPS installation, *artifacts.root* points to a file system location where all of your dependencies will be located. In the screenshot below, we specify a **macro** *platform.distribution.artifacts* that refers to the location of the mbeddr platform distribution, a build artifact representing the compiled and packaged mbeddr platform release. In case you write a build script using the mbeddr template, then you will have a **macro** for the mbeddr build script, e.g., *mbeddr.allInOne.artifacts*.
 
-![Macros defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/macros.png)
+![Macros defined in build script template](https://user-images.githubusercontent.com/88385944/186705704-8120f206-2eb3-4607-a657-7e1fb59f0aab.png)
 
 Below the **macros** section is the **dependencies** section (see screenshot below) that defines through referenced build scripts a set of artifacts that have to be present at build time. In our templates we define dependencies on *mps*, *mpsBuild* and *mpsDebuggerPlugin*, all three coming with MPS. Further, we use the previously described *mps.home* **macro** to resolve these artifacts from the MPS installation. You can specify **artifact locations** by typing an opening parenthesis behind the build script name. It's good practice to have such an **artifact locations** for each dependency. Besides MPS, we define in build scripts dependencies on build scripts that bundle plugins on which we base our languages or solutions. In case of the build script examples discussed in this guide, this is either *com.mbeddr.platform.distribution* or  *com.mbeddr.allInOne*. The screenshot below demonstrates an example dependency on *com.mbeddr.platform.distribution*.
 
-![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/dependencies.png)
+![Build time Dependencies defined in build script template](https://user-images.githubusercontent.com/88385944/186705851-241ab2ac-c561-4393-9b8e-5a4733386980.png)
 
 The **project structure** is used for configuring the build, describing plugin descriptors and listing all solutions and languages that should be built. On top of this section (see screenshot below), we usually have **generator options** being used for configuring the code generator with the same options that we use in mbeddr. Next, **java options** configures the Java compiler being used for compiling languages, and solutions containing Base Language code. Next, is a template for an **idea plugin** (see screenshot below) that contains dummy names, which you should replace with project-specific names. Each **idea plugin** ends up in an idea plugin descriptor, serialized to xml and packaged with the compiled plugin code. While these plugin descriptors specify a set of **names**, they additionally require a **version number**, optional **vendor information**, **content** referring to solutions and language described in same section and being packaged with the plugin. Finally, **runtime dependencies** lists other plugins that should be available in the MPS target environment where your plugin is deployed.
 
@@ -255,7 +255,7 @@ Below the **idea plugin** is a **mps group** *<your solutions/languages group>* 
 Next, in **default layout**, we describe the structure of our packaged artifacts. Inside our template, we configure the build to package our compiled plugin (*yourplugin*) inside a zip file (*&lt;your plugin.zip&gt;*). Finally, below this section, we configure via **mps settings** the headless MPS instance being used throughout the build. In this configuration, first, we enable **bootstrapping** allowing MPS to break up modules (solutions/languages) into multiple smaller chunks while running code generation and compilation. This option is used in case of cyclic dependencies, and is only relevant for code generation and  compilation, it does not influence the layout of classes or packaging of plugins. It's good practice to leave this options disabled, because MPS will interrupt code generation for your build script with an error message, pointing you to cycles
 between your **modules**. Finally, both heap-related options at the bottom of this configuration are important, if you run into out of memory issues during code generation.
 
-![Build time Dependencies defined in build script template](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/projectStructure.png)
+![Build time Dependencies defined in build script template](https://user-images.githubusercontent.com/88385944/186705956-dcbebd0e-2bb9-47df-88fc-33c465289e5b.png)
 
 # <a name="antScript"></a>Ant Script Template
 
@@ -522,14 +522,14 @@ For being able to run tests on different machines, paths are usually encoded wit
 
 If a JAR file is extracted as dependency of a runtime solution, a **file** has to be declared within the **default layout** of the respective build script to indicate where this JAR file should be stored in the assembled plugin. Please make sure you resolve this JAR file on the file system by using the same folder **macro** that is used to resolve the .msd file of the runtime solution that depends on this JAR file.
 
-![Resolving a JAR in the **default layout**](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/jarresolving.png)
+![Resolving a JAR in the **default layout**](https://user-images.githubusercontent.com/88385944/186706404-16664023-3a82-4b20-800b-2002bfdb7b92.png)
 
 
 #### In build script, already specified modules are not available as items of test modules configuration
 
 To make specified modules available in the completion menu of your **test modules configuration**, please open the inspector for these **modules** and replace **sources** with **sources and tests** in the **content** part (see figure below).
 
-![Changing notion of **modules**](https://github.com/mbeddr/mbeddr.core/blob/master/documentation/wiki/build/images/testconig.png)
+![Changing notion of **modules**](https://user-images.githubusercontent.com/88385944/186706527-a056889d-ad0b-40ee-8328-e81ea37d5be7.png)
 
 ### Command-Line Build
 

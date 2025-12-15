@@ -1,4 +1,3 @@
-* [Reading List](https://github.com/mbeddr/mbeddr.core/wiki/Language-Engineering-Reading-List)
 * [Building mbeddr](Building-mbeddr)
 * [Building mbeddr extensions](Building-mbeddr-extensions)
 * [Development Guide](Development-Guide)

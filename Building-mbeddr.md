@@ -1,36 +1,6 @@
-Building mbeddr is pretty easy. It requires only a working Java 8 installation on your machine. Except, if you want to build and run the tests, but more on that later.
+# Building Mbeddr Locally
 
-After cloning the repository, the only thing you need to do is to run:
-
-
-```
-# on Mac/Linux
-./gradlew build_mbeddr
-
-# on Windows
-gradlew.bat build_mbeddr
-```
-
-This will start the build; it will build the complete mbeddr platform and the mbeddr C languages on top of it. It will NOT run any of the tests!
-
-### Setting up your local MPS
-As you might have noticed, the build will download its own MPS version to run the build. It will not touch any of your locally installed MPS version(s), unless you tell it to do so.
-
-In order to use mbeddr, some plugins need to be deployed into your local MPS. 
-
-To do so you need to run:
-
-```
-# On Mac/Linux
-./gradlew install "-PMPS_Installation=<path to MPS>"
-# Don't forget that on MAC this has to point to the Contents subdirectory instead of the MPS.app directory!
-
-# On Windows
-gradlew.bat install "-PMPS_Installation=<path to MPS>"
-```
-
-Currently, this will rebuild some of the plugins no matter whether they have been built before or not, and it takes about 4 minutes.
-
+See: https://mbeddr.com/mps-platform-docs/mbeddr/building_mbeddr_locally/
 
 ### Installing additional tools
 Running tests and using all of mbeddr like the debugger and `Makefile` execution requires some additional tools. There are different ways to get these tools depending on the platform that you work on. We currently officially support Windows and macOS. Linux support is provided on a best effort basis (Pull requests are always welcome!). On Linux, simply use the normal way of your distribution to install the tool mentioned above.

@@ -1,1 +1,0 @@
-This content has [moved](http://mbeddr.github.io/mps-platform-docs/reference/reading_list).

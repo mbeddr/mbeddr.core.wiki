@@ -1,1 +1,0 @@
-This content has [moved](Building-mbeddr-extensions).

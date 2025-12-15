@@ -1,1 +1,0 @@
-This content has [moved](http://mbeddr.github.io/mps-platform-docs/mbeddr/development_guide).
